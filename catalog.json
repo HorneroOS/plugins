@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "0c1e061f3e3120a1a47b71647d5148875d57d56f",
+  "generatedFrom": "6d115329129a4e4d481656908e0b2227c8a5fa6c",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "0c1e061f3e3120a1a47b71647d5148875d57d56f"
+    "rev": "6d115329129a4e4d481656908e0b2227c8a5fa6c"
   },
   "plugins": [
     {
@@ -1491,6 +1491,38 @@
           "es": "Guarda solo su propia configuración (maxPullRequests, maxRepositories, refreshMinutes, repositories, showPullRequests)."
         }
       ]
+    },
+    {
+      "id": "hornero-frieren",
+      "name": "Frieren",
+      "version": "0.1.0",
+      "description": "A calm elven mage companion for a quiet desktop.",
+      "author": "jd-apprentice",
+      "license": "MIT",
+      "homepage": "https://github.com/HorneroOS/plugins",
+      "placement": "background",
+      "category": "companions",
+      "capabilities": {
+        "processCommands": [],
+        "networkHosts": [],
+        "settings": {}
+      },
+      "trust": "official",
+      "path": "plugins/hornero-frieren",
+      "sha256": "40762d82bcad2248f077b1fbacde9bf2e21eb9aef3891a6c90e0553d2f5f4f8f",
+      "pluginKit": 6,
+      "marketplace": {
+        "compatibility": {
+          "minShellVersion": "1.3.7"
+        },
+        "changelog": [
+          {
+            "version": "0.1.0",
+            "notes": "First data-only Frieren companion pack (default + nocturna skins, PluginKit 6)."
+          }
+        ]
+      },
+      "permissions": []
     },
     {
       "id": "hornero-git-board",
