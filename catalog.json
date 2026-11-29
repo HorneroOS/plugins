@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "80405297137d18111a17494a46cdaeae16dee19f",
+  "generatedFrom": "5ed7713319152e3bc025b59b75b1ce217a0e4a36",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "80405297137d18111a17494a46cdaeae16dee19f"
+    "rev": "5ed7713319152e3bc025b59b75b1ce217a0e4a36"
   },
   "plugins": [
     {
@@ -2281,7 +2281,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "0f6b4d1486d72c6d55fee5ab72e75ea2a96eb94710c08193a7e1a4c575d16506",
+      "sha256": "2ba0f94517a9e4043dc159fe07ea71cb1fc3577c24a7bb4f91659b75100ade85",
       "pluginKit": 4,
       "marketplace": {
         "changelog": [
@@ -2585,7 +2585,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "064475828e216e5857eeb052a1ac954f93e177756c6dc370563f23f0f8bdd766",
+      "sha256": "ef04ff4fd2c3922cac07129b5ae301c096fbbc118e97eceef7c5c0fe44f09b57",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -2658,8 +2658,8 @@
         {
           "kind": "program",
           "value": "horneroctl",
-          "en": "Reads the Studio audio mode with horneroctl studio mode (read-only).",
-          "es": "Lee el modo de audio de Studio con horneroctl studio mode (solo lectura)."
+          "en": "Reads the Studio audio mode with horneroctl studio mode, and toggles Temporary Performance (performance --yes / restore) when triggered from the quick-setting tile.",
+          "es": "Lee el modo de audio de Studio con horneroctl studio mode y alterna Rendimiento temporal (performance --yes / restore) cuando se activa desde el mosaico rápido."
         },
         {
           "kind": "data",
@@ -2917,7 +2917,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "5f46058a7d4c7fe92c4e306f0c3f0653d5109dfe7e7a55374b3aab4465ad6114",
+      "sha256": "30c6848292f76211e8d0b9d517f7dab6eed282d788530627816686978431de75",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
