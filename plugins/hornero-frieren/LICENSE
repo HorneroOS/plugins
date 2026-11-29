@@ -2,6 +2,14 @@ MIT License
 
 Copyright (c) 2026 jd-apprentice
 
+Scope: this license covers the plugin code (Main.qml), the manifests and
+the JSON metadata in this package. It does not cover the character
+artwork in companions/frieren/frames/*.png. That artwork is fan art of
+Frieren, character (c) Kanehito Yamada / Tsukasa Abe / Shogakukan, and
+ships at the upstream maintainer's request without a cleared license
+from the rights holders. Do not redistribute the frames as if they were
+MIT-licensed.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
