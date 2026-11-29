@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 4,
   "id": "hornero-studio-audio",
   "name": "Hornero Studio Audio",
-  "version": "3.0.4",
+  "version": "3.1.0",
   "description": "Bar indicator, popover and dashboard card for the Studio audio mode and Temporary Performance state from the typed horneroctl contract. Read-only; mode changes stay in the CLI and Control Center.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -18,7 +19,20 @@
       "entrypoint": "Dashboard.qml",
       "size": "standard",
       "category": "Audio"
+    },
+    "quickSetting": {
+      "entrypoint": "Tile.qml"
     }
+  },
+  "contributes": {
+    "quickSettings": [
+      {
+        "id": "performance",
+        "title": "Studio Perf",
+        "glyph": "gauge",
+        "kind": "toggle"
+      }
+    ]
   },
   "translations": {
     "sourceLocale": "en",
@@ -32,6 +46,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Add PluginKit 4 Temporary Performance quick-setting tile, loading state, and missing-executable watchdogs"
+      },
       {
         "version": "3.0.4",
         "notes": "Check exit codes, handle boolean performance flag, and remove horneroctl jargon from copy"
@@ -85,6 +103,7 @@
   "files": [
     "Main.qml",
     "Dashboard.qml",
+    "Tile.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"

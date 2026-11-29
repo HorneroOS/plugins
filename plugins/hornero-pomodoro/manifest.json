@@ -1,14 +1,30 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 4,
   "id": "hornero-pomodoro",
   "name": "Hornero Pomodoro",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
   "entrypoint": "Main.qml",
   "placement": "bar",
+  "surfaces": {
+    "quickSetting": {
+      "entrypoint": "Tile.qml"
+    }
+  },
+  "contributes": {
+    "quickSettings": [
+      {
+        "id": "pomodoro",
+        "title": "Pomodoro",
+        "glyph": "hourglass",
+        "kind": "toggle"
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -18,6 +34,7 @@
   },
   "files": [
     "Main.qml",
+    "Tile.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -74,6 +91,7 @@
         "type": "integer",
         "default": 0,
         "minimum": 0,
+        "hidden": true,
         "description": "Saved running deadline in epoch milliseconds (0 when not running). Managed by the timer; do not edit."
       },
       "remainingSeconds": {
@@ -81,6 +99,7 @@
         "default": 0,
         "minimum": 0,
         "maximum": 10800,
+        "hidden": true,
         "description": "Saved paused time remaining in seconds (0 means a full session). Managed by the timer; do not edit."
       },
       "phase": {
@@ -91,6 +110,7 @@
           "short",
           "long"
         ],
+        "hidden": true,
         "description": "Saved current phase. Managed by the timer; do not edit."
       },
       "setCount": {
@@ -98,12 +118,17 @@
         "default": 0,
         "minimum": 0,
         "maximum": 8,
+        "hidden": true,
         "description": "Saved focus sessions finished in this set. Managed by the timer; do not edit."
       }
     }
   },
   "marketplace": {
     "changelog": [
+      {
+        "version": "4.1.0",
+        "notes": "Adopt PluginKit 4: hide internal timer persistence keys and add a quick-setting tile"
+      },
       {
         "version": "4.0.2",
         "notes": "Replace idle settings polling Timer with reactive PluginKit Settings.changed signal (HorneroOS/plugins#112)."

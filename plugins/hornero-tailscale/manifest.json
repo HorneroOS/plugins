@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 4,
   "id": "hornero-tailscale",
   "name": "Hornero Tailscale",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -18,7 +19,20 @@
     "bar": {
       "entrypoint": "Bar.qml",
       "section": "status"
+    },
+    "quickSetting": {
+      "entrypoint": "Tile.qml"
     }
+  },
+  "contributes": {
+    "quickSettings": [
+      {
+        "id": "tailscale",
+        "title": "Tailscale",
+        "glyph": "shield-lock",
+        "kind": "toggle"
+      }
+    ]
   },
   "translations": {
     "sourceLocale": "en",
@@ -33,6 +47,10 @@
     },
     "changelog": [
       {
+        "version": "1.1.0",
+        "notes": "Add PluginKit 4 quick-setting tile and missing-executable watchdogs on tailscale processes"
+      },
+      {
         "version": "1.0.1",
         "notes": "Gate Tailscale polling timers on root.visible and refresh dashboard card on show (HorneroOS/plugins#112)."
       },
@@ -45,6 +63,7 @@
   "files": [
     "Main.qml",
     "Bar.qml",
+    "Tile.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"

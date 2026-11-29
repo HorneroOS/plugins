@@ -3,7 +3,7 @@
   "pluginKit": 5,
   "id": "hornero-ai-usage",
   "name": "Hornero AI Usage",
-  "version": "4.2.4",
+  "version": "4.2.5",
   "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -83,6 +83,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "4.2.5",
+        "notes": "Add missing-executable watchdogs to UsageData processes"
+      },
       {
         "version": "4.2.4",
         "notes": "Guard process exit codes, combo bounds, vertical bar layout, and user-facing copy"

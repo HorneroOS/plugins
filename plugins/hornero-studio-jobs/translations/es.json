@@ -1,4 +1,6 @@
 {
+  "%1, %2": "%1, %2",
+  "Loading Studio jobs…": "Cargando trabajos de Studio…",
   "No Studio jobs yet.": "Todavía no hay trabajos de Studio.",
   "Studio jobs": "Trabajos de Studio",
   "Studio jobs are unavailable.": "Los trabajos de Studio no están disponibles.",

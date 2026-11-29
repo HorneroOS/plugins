@@ -42,6 +42,8 @@ Item {
     property int onlineCount: 0
     property int totalCount: 0
     property string buffer: ""
+    property bool _statusPending: false
+    property bool _togglePending: false
 
     readonly property bool isConnected: backendState === "Running"
 
@@ -88,6 +90,7 @@ Item {
         if (statusProc.running || toggleProc.running)
             return;
         buffer = "";
+        _statusPending = true;
         statusProc.running = true;
     }
 
@@ -95,20 +98,45 @@ Item {
         if (toggleProc.running || failed)
             return;
         busy = true;
+        _togglePending = true;
         toggleProc.command = isConnected ? ["tailscale", "down"] : ["tailscale", "up"];
         toggleProc.running = true;
+    }
+
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._statusPending && !statusProc.running) {
+                root._statusPending = false;
+                root.failed = true;
+                root.loaded = true;
+            }
+            if (root._togglePending && !toggleProc.running) {
+                root._togglePending = false;
+                root.busy = false;
+                root.refresh();
+            }
+        }
     }
 
     Process {
         id: statusProc
 
         command: ["tailscale", "status", "--json"]
+        // A missing executable never reports an exit: reach error state cleanly.
+        onRunningChanged: if (!running && root._statusPending)
+            lostExit.restart()
         stdout: SplitParser {
             onRead: data => {
                 root.buffer += data + "\n";
             }
         }
         onExited: (code, status) => {
+            if (!root._statusPending)
+                return;
+            root._statusPending = false;
             root.failed = !(code === 0 && root.parseStatus(root.buffer));
             root.loaded = true;
         }
@@ -118,7 +146,12 @@ Item {
         id: toggleProc
 
         command: ["tailscale", "up"]
+        onRunningChanged: if (!running && root._togglePending)
+            lostExit.restart()
         onExited: (code, status) => {
+            if (!root._togglePending)
+                return;
+            root._togglePending = false;
             root.busy = false;
             root.refresh();
         }
@@ -157,6 +190,13 @@ Item {
             UiText {
                 role: "subtitle"
                 text: i18n.tr("Tailscale")
+            }
+
+            UiState {
+                visible: !root.loaded
+                width: parent.width
+                kind: "loading"
+                message: i18n.tr("Checking Tailscale status…")
             }
 
             UiState {

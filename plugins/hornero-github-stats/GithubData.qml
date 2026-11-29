@@ -32,6 +32,9 @@ Item {
     property string _inboxBuffer: ""
     property string _agentBuffer: ""
     property int _pending: 0
+    property bool _statsPending: false
+    property bool _inboxPending: false
+    property bool _agentPending: false
     property bool _statsOk: false
     property bool _inboxOk: false
     property int _backoff: 1
@@ -144,9 +147,37 @@ Item {
         statsProc.command = force ? ["horneroctl", "github", "stats", "--days", days, "--org", root.orgFilter, "--repo", root.repoFilter, "--force-refresh", "--json"] : ["horneroctl", "github", "stats", "--days", days, "--org", root.orgFilter, "--repo", root.repoFilter, "--json"];
         inboxProc.command = ["horneroctl", "github", "inbox", "--org", root.orgFilter, "--repo", root.repoFilter, "--json"];
         agentProc.command = ["horneroctl", "agent", "usage", "--json"];
+        root._statsPending = true;
+        root._inboxPending = true;
+        root._agentPending = true;
         statsProc.running = true;
         inboxProc.running = true;
         agentProc.running = true;
+    }
+
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: root._reapLostExits()
+    }
+
+    function _reapLostExits(): void {
+        if (root._statsPending && !statsProc.running) {
+            root._statsPending = false;
+            root._statsOk = false;
+            root._done();
+        }
+        if (root._inboxPending && !inboxProc.running) {
+            root._inboxPending = false;
+            root._inboxOk = false;
+            root._done();
+        }
+        if (root._agentPending && !agentProc.running) {
+            root._agentPending = false;
+            root.agentRecords = [];
+            root._done();
+        }
     }
 
     function _done(): void {
@@ -226,12 +257,20 @@ Item {
 
         command: ["horneroctl", "github", "stats", "--json"]
 
+        // A missing executable never reports an exit: reap stopped processes
+        // so loading never hangs forever.
+        onRunningChanged: if (!running && root._statsPending)
+            lostExit.restart()
+
         stdout: SplitParser {
             onRead: data => {
                 root._statsBuffer += data;
             }
         }
         onExited: exitCode => {
+            if (!root._statsPending)
+                return;
+            root._statsPending = false;
             let ok = false;
             try {
                 const recordsIn = exitCode === 0 ? root._parse(root._statsBuffer.trim()) : null;
@@ -256,12 +295,18 @@ Item {
 
         command: ["horneroctl", "github", "inbox", "--json"]
 
+        onRunningChanged: if (!running && root._inboxPending)
+            lostExit.restart()
+
         stdout: SplitParser {
             onRead: data => {
                 root._inboxBuffer += data;
             }
         }
         onExited: exitCode => {
+            if (!root._inboxPending)
+                return;
+            root._inboxPending = false;
             let ok = false;
             try {
                 const recordsIn = exitCode === 0 ? root._parse(root._inboxBuffer.trim()) : null;
@@ -282,12 +327,18 @@ Item {
 
         command: ["horneroctl", "agent", "usage", "--json"]
 
+        onRunningChanged: if (!running && root._agentPending)
+            lostExit.restart()
+
         stdout: SplitParser {
             onRead: data => {
                 root._agentBuffer += data;
             }
         }
         onExited: exitCode => {
+            if (!root._agentPending)
+                return;
+            root._agentPending = false;
             // Optional: Agent Deck data may be absent entirely.
             try {
                 const recordsIn = exitCode === 0 ? root._parse(root._agentBuffer.trim()) : null;

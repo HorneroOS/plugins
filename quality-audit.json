@@ -87,7 +87,7 @@
         },
         "loadingErrorStates": {
           "status": "unverified",
-          "note": "UiState loading/error placeholders and per-provider unavailable labels exist in QML; presentation has not been verified graphically in a live shell."
+          "note": "UiState loading/error placeholders, per-provider unavailable labels, and missing-executable watchdogs on UsageData processes exist in QML; presentation has not been verified graphically in a live shell."
         },
         "performance": {
           "status": "pass",
@@ -357,7 +357,7 @@
         },
         "settings": {
           "status": "pass",
-          "note": "Typed defaultMinutes setting (integer 1-180, default 5 = previous initial preset) plus timer-managed saved-state keys, all read/written via PluginKit Settings (static probe)."
+          "note": "Typed defaultMinutes/showTenths/defaultMode settings plus PluginKit 4 hidden: true on internal timer/stopwatch persistence keys (deadlineEpochMs, totalSeconds, remainingSeconds, accumulatedMs, startedEpochMs), all read/written via PluginKit Settings (static probe)."
         },
         "themeTokens": {
           "status": "pass",
@@ -925,7 +925,7 @@
         },
         "settings": {
           "status": "pass",
-          "note": "Typed focusMinutes setting (integer 1-180, default 25 = previous hardcoded length) plus timer-managed saved-state keys, all read/written via PluginKit Settings (static probe)."
+          "note": "Typed focusMinutes/shortBreakMinutes/longBreakMinutes/cyclesBeforeLongBreak/autoStartNext/experienceHook settings plus PluginKit 4 hidden: true on internal persistence keys (deadlineEpochMs, remainingSeconds, phase, setCount), all read/written via PluginKit Settings (static probe)."
         },
         "themeTokens": {
           "status": "pass",
@@ -1084,7 +1084,7 @@
         },
         "loadingErrorStates": {
           "status": "pass",
-          "note": "QA VM: with no matching device/service the surface renders its empty/unavailable state instead of failing (observed in the dashboard Extensions tab and bar, 2026-11-17)."
+          "note": "UiState loading/error placeholders and missing-executable watchdogs on horneroctl processes exist across Bar, Dashboard, and Tile surfaces (not yet verified graphically for Tile)."
         },
         "performance": {
           "status": "pass",
@@ -1109,7 +1109,7 @@
         },
         "accessibility": {
           "status": "na",
-          "note": "No interactive controls in the entrypoint; static text only (static probe)."
+          "note": "UiCard and job Row delegates carry Accessible.name; no interactive controls exist in the entrypoint (static probe)."
         },
         "translation": {
           "status": "pass",
@@ -1133,7 +1133,7 @@
         },
         "loadingErrorStates": {
           "status": "unverified",
-          "note": "Static probe finds error/empty-state text in the QML, but loading and error presentation have not been verified graphically."
+          "note": "UiState loading, error, and empty placeholders plus a missing-executable watchdog Timer exist in QML; loading and error presentation have not been verified graphically."
         },
         "performance": {
           "status": "pass",
@@ -1219,7 +1219,7 @@
         },
         "themeTokens": {
           "status": "pass",
-          "note": "Colours come from Ui* primitives and Theme.palette tokens (static probe)."
+          "note": "Colours come from Ui* primitives and Theme.palette tokens including Theme.palette.signal for the defaultHex fallback (static probe)."
         },
         "screenshots": {
           "status": "pass",
@@ -1558,7 +1558,7 @@
         },
         "loadingErrorStates": {
           "status": "unverified",
-          "note": "UiState loading/error and stale banner exist in QML; not yet verified graphically in a live shell."
+          "note": "UiState loading/error, stale banner, and missing-executable watchdogs on GithubData processes exist in QML; not yet verified graphically in a live shell."
         },
         "performance": {
           "status": "unverified",
@@ -1607,7 +1607,7 @@
         },
         "loadingErrorStates": {
           "status": "unverified",
-          "note": "UiState loading and error states exist in QML; not yet verified graphically in a live shell."
+          "note": "UiState loading/error states and missing-executable watchdogs on tailscale processes exist in QML; not yet verified graphically in a live shell."
         },
         "performance": {
           "status": "unverified",

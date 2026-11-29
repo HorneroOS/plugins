@@ -37,6 +37,8 @@ Item {
     property double _prevWorst: -1
     property string _agentBuffer: ""
     property string _legacyBuffer: ""
+    property bool _agentPending: false
+    property bool _legacyPending: false
     property int _backoff: 1
 
     Translations {
@@ -236,8 +238,48 @@ Item {
             return;
         root._agentBuffer = "";
         root.loading = true;
+        root._agentPending = true;
         agentProc.command = force ? ["horneroctl", "agent", "usage", "--force-refresh", "--json"] : ["horneroctl", "agent", "usage", "--json"];
         agentProc.running = true;
+    }
+
+    function _finishAgent(exitCode: int): void {
+        if (!root._agentPending)
+            return;
+        root._agentPending = false;
+        let recordsIn = null;
+        if (exitCode === 0) {
+            try {
+                recordsIn = root._parseNormalized(root._agentBuffer.trim());
+            } catch (e) {
+                recordsIn = null;
+            }
+        }
+        if (recordsIn) {
+            root._apply(recordsIn, "normalized");
+        } else {
+            root._legacyBuffer = "";
+            root._legacyPending = true;
+            legacyProc.running = true;
+        }
+    }
+
+    function _finishLegacy(exitCode: int): void {
+        if (!root._legacyPending)
+            return;
+        root._legacyPending = false;
+        let recordsIn = null;
+        if (exitCode === 0) {
+            try {
+                recordsIn = root._parseLegacy(root._legacyBuffer.trim());
+            } catch (e) {
+                recordsIn = null;
+            }
+        }
+        if (recordsIn)
+            root._apply(recordsIn, "legacy");
+        else
+            root._fail();
     }
 
     function _apply(recordsIn: var, kind: string): void {
@@ -378,32 +420,33 @@ Item {
         onTriggered: root.refresh(false)
     }
 
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._agentPending && !agentProc.running)
+                root._finishAgent(-1);
+            if (root._legacyPending && !legacyProc.running)
+                root._finishLegacy(-1);
+        }
+    }
+
     Process {
         id: agentProc
 
         command: ["horneroctl", "agent", "usage", "--json"]
+
+        // A missing executable never reports an exit: fall back and fail cleanly.
+        onRunningChanged: if (!running && root._agentPending)
+            lostExit.restart()
 
         stdout: SplitParser {
             onRead: data => {
                 root._agentBuffer += data;
             }
         }
-        onExited: exitCode => {
-            let recordsIn = null;
-            if (exitCode === 0) {
-                try {
-                    recordsIn = root._parseNormalized(root._agentBuffer.trim());
-                } catch (e) {
-                    recordsIn = null;
-                }
-            }
-            if (recordsIn) {
-                root._apply(recordsIn, "normalized");
-            } else {
-                root._legacyBuffer = "";
-                legacyProc.running = true;
-            }
-        }
+        onExited: exitCode => root._finishAgent(exitCode)
     }
 
     Process {
@@ -411,24 +454,14 @@ Item {
 
         command: ["horneroctl", "assistant", "usage", "--json"]
 
+        onRunningChanged: if (!running && root._legacyPending)
+            lostExit.restart()
+
         stdout: SplitParser {
             onRead: data => {
                 root._legacyBuffer += data;
             }
         }
-        onExited: exitCode => {
-            let recordsIn = null;
-            if (exitCode === 0) {
-                try {
-                    recordsIn = root._parseLegacy(root._legacyBuffer.trim());
-                } catch (e) {
-                    recordsIn = null;
-                }
-            }
-            if (recordsIn)
-                root._apply(recordsIn, "legacy");
-            else
-                root._fail();
-        }
+        onExited: exitCode => root._finishLegacy(exitCode)
     }
 }
