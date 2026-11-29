@@ -68,11 +68,11 @@ Item {
     }
 
     function toggle(): void {
-        if (toggleProc.running || failed)
+        if (root.busy || statusProc.running || toggleProc.running || failed)
             return;
         busy = true;
         _togglePending = true;
-        toggleProc.command = checked ? ["tailscale", "down"] : ["tailscale", "up"];
+        toggleProc.command = checked ? ["tailscale", "down"] : ["tailscale", "up", "--timeout=5s"];
         toggleProc.running = true;
     }
 
@@ -85,11 +85,13 @@ Item {
                 root._statusPending = false;
                 root.failed = true;
                 root.loaded = true;
+                root.busy = false;
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
-                root.busy = false;
                 root.refresh();
+                if (!root._statusPending)
+                    root.busy = false;
             }
         }
     }
@@ -111,21 +113,23 @@ Item {
             root._statusPending = false;
             root.failed = !(code === 0 && root.parseStatus(root.buffer));
             root.loaded = true;
+            root.busy = false;
         }
     }
 
     Process {
         id: toggleProc
 
-        command: ["tailscale", "up"]
+        command: ["tailscale", "up", "--timeout=5s"]
         onRunningChanged: if (!running && root._togglePending)
             lostExit.restart()
         onExited: (code, status) => {
             if (!root._togglePending)
                 return;
             root._togglePending = false;
-            root.busy = false;
             root.refresh();
+            if (!root._statusPending)
+                root.busy = false;
         }
     }
 

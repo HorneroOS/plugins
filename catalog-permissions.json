@@ -74,8 +74,8 @@
     },
     "hornero-studio-audio": {
       "program:horneroctl": {
-        "en": "Reads the Studio audio mode with horneroctl studio mode (read-only).",
-        "es": "Lee el modo de audio de Studio con horneroctl studio mode (solo lectura)."
+        "en": "Reads the Studio audio mode with horneroctl studio mode, and toggles Temporary Performance (performance --yes / restore) when triggered from the quick-setting tile.",
+        "es": "Lee el modo de audio de Studio con horneroctl studio mode y alterna Rendimiento temporal (performance --yes / restore) cuando se activa desde el mosaico rápido."
       }
     },
     "hornero-studio-jobs": {

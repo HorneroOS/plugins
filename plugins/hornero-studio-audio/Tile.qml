@@ -55,7 +55,7 @@ Item {
     }
 
     function toggle(): void {
-        if (!root.available || actionProc.running)
+        if (!root.available || root.busy || modeProc.running || actionProc.running)
             return;
         root.busy = true;
         root._actionPending = true;
@@ -68,6 +68,7 @@ Item {
             return;
         root._modePending = false;
         root.loaded = true;
+        root.busy = false;
         if (code !== 0) {
             root.available = false;
             root.mode = "";
@@ -96,8 +97,9 @@ Item {
                 root.finishMode(-1);
             if (root._actionPending && !actionProc.running) {
                 root._actionPending = false;
-                root.busy = false;
                 root.refresh();
+                if (!root._modePending)
+                    root.busy = false;
             }
         }
     }
@@ -126,8 +128,9 @@ Item {
             if (!root._actionPending)
                 return;
             root._actionPending = false;
-            root.busy = false;
             root.refresh();
+            if (!root._modePending)
+                root.busy = false;
         }
     }
 

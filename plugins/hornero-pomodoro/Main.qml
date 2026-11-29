@@ -271,6 +271,18 @@ Item {
         const deadline = Number(pluginSettings.value("deadlineEpochMs", 0));
         const stored = Number(pluginSettings.value("remainingSeconds", 0));
         if (isFinite(deadline) && deadline > Date.now()) {
+            if (root.finished || root.flashes > 0) {
+                const n = root.nextPhase(root.phase, root.setCount, root.cycles);
+                root.phase = n.phase;
+                root.setCount = n.setCount;
+                root._writingState = true;
+                try {
+                    pluginSettings.setValue("phase", root.phase);
+                    pluginSettings.setValue("setCount", root.setCount);
+                } finally {
+                    root._writingState = false;
+                }
+            }
             root.deadlineMs = deadline;
             root.running = true;
             root.finished = false;
