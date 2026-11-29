@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "pluginKit": 6,
   "dataOnly": true,
-  "id": "frieren",
+  "id": "hornero-frieren",
   "name": "Frieren",
   "version": "0.1.0",
   "description": "A calm elven mage companion for a quiet desktop.",

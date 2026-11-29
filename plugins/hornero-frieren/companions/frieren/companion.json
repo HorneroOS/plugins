@@ -13,8 +13,9 @@
   "archetype": "elf",
   "provenance": {
     "author": "jd-apprentice",
-    "license": "Fan art of Frieren, character (c) Kanehito Yamada / Tsukasa Abe / Shogakukan. Submitted to the Hornero catalogue at the upstream maintainer's request.",
-    "tool": "Sprites reframed from 228x256 poses to a shared 512x512 canvas (content bottom-aligned to ground); walk/blink/greet/talk/listen/appear/leave/deny/look/nocturna frames generated with Muse image generation from the idle pose"
+    "license": "Fan art; character (c) Yamada / Abe / Shogakukan. Artwork is not MIT-licensed.",
+    "tool": "Muse image generation; 228x256 poses reframed to a shared 512x512 canvas, ground-aligned",
+    "attribution": "Fan art of Frieren, character (c) Kanehito Yamada / Tsukasa Abe / Shogakukan. Submitted to the Hornero catalogue at the upstream maintainer's request. The plugin code, manifest and JSON metadata are MIT; the character artwork is not covered by that license."
   },
   "preview": "companions/frieren/frames/idle-01.png",
   "canvas": {
@@ -36,13 +37,19 @@
     "grounded",
     "walk",
     "sleep",
-    "greet"
+    "greet",
+    "talk",
+    "listen",
+    "think",
+    "work",
+    "celebrate",
+    "concern"
   ],
   "skins": {
     "default": {
       "names": {
         "en": "White and gold robe",
-        "es": "Tunica blanca y dorada"
+        "es": "Túnica blanca y dorada"
       },
       "animations": {
         "idle": {
@@ -238,7 +245,7 @@
     "nocturna": {
       "names": {
         "en": "Nocturne indigo",
-        "es": "Indigo nocturno"
+        "es": "Índigo nocturno"
       },
       "animations": {
         "idle": {

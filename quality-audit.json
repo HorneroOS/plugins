@@ -1527,10 +1527,10 @@
       }
     },
     {
-      "id": "frieren",
+      "id": "hornero-frieren",
       "classification": "needs-upgrade",
       "issue": "https://github.com/HorneroOS/plugins/issues/100",
-      "valueProposition": "Data-only elven mage companion (default + nocturna skins) with a calm 19-animation vocabulary; fan art submitted at the maintainer's request.",
+      "valueProposition": "Data-only elven mage companion (default + nocturna skins) with a calm 17-animation vocabulary; fan art submitted at the maintainer's request.",
       "nativeOverlap": "Rendered by the shell's native data-companion host (PluginKit 6); no package code runs.",
       "dimensions": {
         "tooltips": {
