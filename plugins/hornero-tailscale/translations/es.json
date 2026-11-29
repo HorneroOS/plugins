@@ -25,5 +25,6 @@
   "Tailscale connected": "Tailscale conectado",
   "Tailscale disconnected": "Tailscale desconectado",
   "Status": "Estado",
-  "Tailscale IP": "IP de Tailscale"
+  "Tailscale IP": "IP de Tailscale",
+  "Unavailable": "No disponible"
 }

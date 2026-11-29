@@ -10,7 +10,12 @@ Item {
     id: root
 
     property string hostOrientation: "horizontal"
+    property string hostEdge: "top"
+    property string hostSurface: "bar"
+    property int hostAvailableWidth: 0
+    property int hostAvailableHeight: 0
     property bool hostCompact: false
+    property string hostScreenName: ""
 
     implicitWidth: pulse.hasData ? indicator.implicitWidth : 0
     implicitHeight: pulse.hasData ? indicator.implicitHeight : 0

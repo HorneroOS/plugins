@@ -25,8 +25,10 @@ Item {
 
     property string mode: ""
     property bool performance: false
+    property bool loaded: false
     property bool available: false
     property string buffer: ""
+    property bool _modePending: false
 
     readonly property bool showWhenUnavailable: pluginSettings.value("showWhenUnavailable", true) !== false
     readonly property bool shown: available || showWhenUnavailable
@@ -53,7 +55,33 @@ Item {
     function refresh(): void {
         if (!modeProc.running) {
             root.buffer = "";
+            root._modePending = true;
             modeProc.running = true;
+        }
+    }
+
+    function finishMode(code: int): void {
+        if (!root._modePending)
+            return;
+        root._modePending = false;
+        lostExit.stop();
+        root.loaded = true;
+        if (code !== 0) {
+            root.available = false;
+            root.mode = "";
+            root.performance = false;
+            return;
+        }
+        try {
+            const env = JSON.parse(root.buffer.trim());
+            const data = (env && env.data) || {};
+            root.mode = String(data.audio_mode || "");
+            root.performance = data.performance_active === "true" || data.performance_active === true;
+            root.available = env.ok === true && root.mode.length > 0;
+        } catch (e) {
+            root.available = false;
+            root.mode = "";
+            root.performance = false;
         }
     }
 
@@ -76,6 +104,16 @@ Item {
     }
 
     Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._modePending && !modeProc.running)
+                root.finishMode(-1);
+        }
+    }
+
+    Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
@@ -87,30 +125,16 @@ Item {
 
         command: ["horneroctl", "--json", "studio", "mode"]
 
+        // A missing executable never reports an exit: degrade cleanly to unavailable.
+        onRunningChanged: if (!running && root._modePending)
+            lostExit.restart()
+
         stdout: SplitParser {
             onRead: data => {
                 root.buffer += data;
             }
         }
-        onExited: (code, status) => {
-            if (code !== 0) {
-                root.available = false;
-                root.mode = "";
-                root.performance = false;
-                return;
-            }
-            try {
-                const env = JSON.parse(root.buffer.trim());
-                const data = (env && env.data) || {};
-                root.mode = String(data.audio_mode || "");
-                root.performance = data.performance_active === "true" || data.performance_active === true;
-                root.available = env.ok === true && root.mode.length > 0;
-            } catch (e) {
-                root.available = false;
-                root.mode = "";
-                root.performance = false;
-            }
-        }
+        onExited: (code, status) => root.finishMode(code)
     }
 
     function modeGlyph() {
@@ -173,7 +197,14 @@ Item {
             }
 
             UiState {
-                visible: !root.available
+                visible: !root.loaded
+                width: parent.width
+                kind: "loading"
+                message: i18n.tr("Checking Studio mode…")
+            }
+
+            UiState {
+                visible: root.loaded && !root.available
                 width: parent.width
                 kind: "error"
                 message: i18n.tr("Studio mode is unavailable.")

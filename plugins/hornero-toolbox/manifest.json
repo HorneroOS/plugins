@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-toolbox",
   "name": "Hornero Toolbox",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Seven everyday tools in one Signal card: calculator, unit converter (with data sizes), base converter, colour with WCAG contrast, date maths, JSON format/minify and text transforms. Local arithmetic only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.2",
+        "notes": "Replace hardcoded hex fallback in Main.qml with Theme.palette.signal"
+      },
       {
         "version": "1.0.1",
         "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"

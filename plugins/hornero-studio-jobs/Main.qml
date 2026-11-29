@@ -10,16 +10,27 @@ import Hornero.PluginKit
 Item {
     id: root
 
+    property string hostSurface: "dashboard"
+    property int hostAvailableWidth: 0
+    property int hostAvailableHeight: 0
+    property bool hostCompact: false
+    property string hostScreenName: ""
+
     property var jobs: []
+    property bool loaded: false
     property bool available: true
     property string buffer: ""
+    property bool _pendingRun: false
 
-    implicitWidth: 320
+    readonly property int contentWidth: hostAvailableWidth > 0 ? hostAvailableWidth : 320
+
+    implicitWidth: contentWidth
     implicitHeight: content.implicitHeight
 
     function refresh(): void {
         if (!listProc.running) {
             root.buffer = "";
+            root._pendingRun = true;
             listProc.running = true;
         }
     }
@@ -60,46 +71,68 @@ Item {
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
         refresh()
 
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._pendingRun && !listProc.running)
+                root.finishRun(-1);
+        }
+    }
+
+    function finishRun(code: int): void {
+        if (!root._pendingRun)
+            return;
+        root._pendingRun = false;
+        lostExit.stop();
+        root.loaded = true;
+        if (code !== 0) {
+            root.jobs = [];
+            root.available = false;
+            return;
+        }
+        try {
+            const env = JSON.parse(root.buffer.trim());
+            const data = (env && env.data) || {};
+            const count = parseInt(data.count || "0", 10);
+            const rows = [];
+            for (let i = 0; i < count && rows.length < root.maxRows; i++) {
+                const parts = String(data["job_" + i] || "").split("\t");
+                const finished = parts[1] === "succeeded" || parts[1] === "failed" || parts[1] === "cancelled";
+                if (parts.length === 5 && (root.showFinished || !finished)) {
+                    rows.push({
+                        "id": parts[0],
+                        "state": parts[1],
+                        "adapter": parts[2],
+                        "output": parts[4]
+                    });
+                }
+            }
+            root.jobs = rows;
+            root.available = env.ok === true;
+        } catch (e) {
+            root.jobs = [];
+            root.available = false;
+        }
+    }
+
     Process {
         id: listProc
 
         command: ["horneroctl", "--json", "studio", "jobs", "list"]
+
+        // A missing executable never reports an exit: treat a stop without
+        // one as a failed run so the card reaches its error state cleanly.
+        onRunningChanged: if (!running && root._pendingRun)
+            lostExit.restart()
 
         stdout: SplitParser {
             onRead: data => {
                 root.buffer += data;
             }
         }
-        onExited: (code, status) => {
-            if (code !== 0) {
-                root.jobs = [];
-                root.available = false;
-                return;
-            }
-            try {
-                const env = JSON.parse(root.buffer.trim());
-                const data = (env && env.data) || {};
-                const count = parseInt(data.count || "0", 10);
-                const rows = [];
-                for (let i = 0; i < count && rows.length < root.maxRows; i++) {
-                    const parts = String(data["job_" + i] || "").split("\t");
-                    const finished = parts[1] === "succeeded" || parts[1] === "failed" || parts[1] === "cancelled";
-                    if (parts.length === 5 && (root.showFinished || !finished)) {
-                        rows.push({
-                            "id": parts[0],
-                            "state": parts[1],
-                            "adapter": parts[2],
-                            "output": parts[4]
-                        });
-                    }
-                }
-                root.jobs = rows;
-                root.available = env.ok === true;
-            } catch (e) {
-                root.jobs = [];
-                root.available = false;
-            }
-        }
+        onExited: (code, status) => root.finishRun(code)
     }
 
     function stateName(state: string): string {
@@ -143,20 +176,28 @@ Item {
         title: i18n.tr("Studio jobs")
         glyph: "movie"
         channel: 7
+        Accessible.name: i18n.tr("Studio jobs")
 
         Column {
             width: parent.width
             spacing: Theme.spacing.small
 
             UiState {
-                visible: !root.available
+                visible: !root.loaded
+                width: parent.width
+                kind: "loading"
+                message: i18n.tr("Loading Studio jobs…")
+            }
+
+            UiState {
+                visible: root.loaded && !root.available
                 width: parent.width
                 kind: "error"
                 message: i18n.tr("Studio jobs are unavailable.")
             }
 
             UiState {
-                visible: root.available && root.jobs.length === 0
+                visible: root.loaded && root.available && root.jobs.length === 0
                 width: parent.width
                 kind: "empty"
                 message: i18n.tr("No Studio jobs yet.")
@@ -170,6 +211,7 @@ Item {
 
                     width: parent.width
                     spacing: Theme.spacing.small
+                    Accessible.name: i18n.tr("%1, %2").arg(root.basename(modelData.output)).arg(root.stateName(modelData.state))
 
                     UiIcon {
                         anchors.verticalCenter: parent.verticalCenter

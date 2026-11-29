@@ -44,6 +44,7 @@ Item {
     property bool finished: false
     property int flashes: 0
     property bool flashOn: true
+    property bool _writingState: false
 
     readonly property int totalSeconds: phaseMinutes(phase) * 60
     readonly property bool onBreak: phase !== "focus"
@@ -106,10 +107,15 @@ Item {
     }
 
     function persistState() {
-        pluginSettings.setValue("deadlineEpochMs", Math.round(root.deadlineMs));
-        pluginSettings.setValue("remainingSeconds", root.running || root.finished ? 0 : root.remainingSeconds);
-        pluginSettings.setValue("phase", root.phase);
-        pluginSettings.setValue("setCount", root.setCount);
+        root._writingState = true;
+        try {
+            pluginSettings.setValue("deadlineEpochMs", Math.round(root.deadlineMs));
+            pluginSettings.setValue("remainingSeconds", root.running || root.finished ? 0 : root.remainingSeconds);
+            pluginSettings.setValue("phase", root.phase);
+            pluginSettings.setValue("setCount", root.setCount);
+        } finally {
+            root._writingState = false;
+        }
     }
 
     function syncFromDeadline() {
@@ -258,8 +264,7 @@ Item {
         root.hookOn = String(pluginSettings.value("experienceHook", "off")) === "focus";
     }
 
-    Component.onCompleted: {
-        root.loadSettings();
+    function syncStateFromSettings() {
         const p = String(pluginSettings.value("phase", "focus"));
         root.phase = p === "short" || p === "long" ? p : "focus";
         root.setCount = root.clampInt(pluginSettings.value("setCount", 0), 0, 8, 0);
@@ -268,24 +273,44 @@ Item {
         if (isFinite(deadline) && deadline > Date.now()) {
             root.deadlineMs = deadline;
             root.running = true;
+            root.finished = false;
+            root.flashes = 0;
             root.syncFromDeadline();
             if (root.phase === "focus")
                 root.hookEngage();
         } else if (isFinite(deadline) && deadline > 0) {
             // Session ended while the plugin was unloaded.
             root.complete();
-        } else if (isFinite(stored) && stored > 0) {
-            root.remainingSeconds = Math.min(Math.round(stored), root.totalSeconds);
         } else {
-            root.remainingSeconds = root.totalSeconds;
+            if (root.running) {
+                root.running = false;
+                root.deadlineMs = 0;
+                root.hookRelease();
+            }
+            if (isFinite(stored) && stored > 0)
+                root.remainingSeconds = Math.min(Math.round(stored), root.totalSeconds);
+            else
+                root.remainingSeconds = root.totalSeconds;
         }
     }
 
-    // Settings edited in Control Center apply reactively when the timer is not running (zero idle polling).
+    Component.onCompleted: {
+        root.loadSettings();
+        root.syncStateFromSettings();
+    }
+
+    // Settings edited in Control Center or toggled from the quick-setting tile
+    // apply reactively without idle polling.
     Connections {
         target: pluginSettings
 
         function onChanged(key, value) {
+            if (root._writingState)
+                return;
+            if (key === "deadlineEpochMs" || key === "remainingSeconds" || key === "phase" || key === "setCount") {
+                root.syncStateFromSettings();
+                return;
+            }
             if (root.running)
                 return;
             const before = root.totalSeconds;

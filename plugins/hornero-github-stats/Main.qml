@@ -6,7 +6,15 @@ import Hornero.PluginKit
 Item {
     id: root
 
-    implicitWidth: 360
+    property string hostSurface: "dashboard"
+    property int hostAvailableWidth: 0
+    property int hostAvailableHeight: 0
+    property bool hostCompact: false
+    property string hostScreenName: ""
+
+    readonly property int contentWidth: hostAvailableWidth > 0 ? hostAvailableWidth : 360
+
+    implicitWidth: contentWidth
     implicitHeight: card.implicitHeight
 
     Translations {
@@ -26,6 +34,7 @@ Item {
 
         width: parent.width
         title: i18n.tr("Dev Pulse")
+        Accessible.name: i18n.tr("Dev Pulse")
 
         Column {
             width: parent.width

@@ -3,6 +3,7 @@
   "%1%": "%1%",
   "Advanced": "Avanzado",
   "Balanced": "Equilibrado",
+  "Checking Studio mode…": "Consultando el modo Studio…",
   "Low Latency": "Baja latencia",
   "Mode": "Modo",
   "Muted": "Silenciado",
@@ -21,5 +22,6 @@
   "Studio mode unavailable": "Modo Studio no disponible",
   "Temporary Performance off": "Rendimiento temporal desactivado",
   "Temporary Performance on": "Rendimiento temporal activado",
+  "Unavailable": "No disponible",
   "Unknown mode": "Modo desconocido"
 }

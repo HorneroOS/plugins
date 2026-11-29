@@ -48,7 +48,7 @@ Item {
     readonly property int indentSpaces: Math.max(0, Math.min(8, Number(pluginSettings.value("indentSpaces", 2))))
     readonly property bool showCounts: pluginSettings.value("showCounts", true) !== false
     readonly property bool showUtcNote: pluginSettings.value("showUtcNote", true) !== false
-    readonly property string defaultHex: String(pluginSettings.value("defaultHex", "#E8A33D"))
+    readonly property string defaultHex: String(pluginSettings.value("defaultHex", String(Theme.palette.signal).toUpperCase()))
     readonly property string defaultCategory: String(pluginSettings.value("defaultCategory", "length"))
     readonly property string textMode: String(pluginSettings.value("defaultTextMode", "uppercase"))
 
