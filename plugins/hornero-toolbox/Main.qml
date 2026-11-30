@@ -287,7 +287,7 @@ Item {
         var res = val * (rt / rf);
         if (!isFinite(res))
             return { "ok": false, "text": "" };
-        var p = Math.max(0, Math.min(6, Number(precision) || 2));
+        var p = (precision === undefined || precision === null || !isFinite(Number(precision))) ? 2 : Math.max(0, Math.min(6, Math.floor(Number(precision))));
         var factor = Math.pow(10, p);
         return { "ok": true, "text": String(Math.round(res * factor) / factor) + " " + toCode };
     }
@@ -844,11 +844,22 @@ Item {
 
             property bool fetching: false
             property string fetchError: ""
+            property double clockNowMs: Date.now()
             property string cacheRaw: String(pluginSettings.value("currencyCache", ""))
-            readonly property var cache: root.parseCurrencyCache(cacheRaw, Date.now())
+            readonly property var cache: root.parseCurrencyCache(cacheRaw, currencyTab.clockNowMs)
             readonly property var codes: root.currencyCodes()
             property int fromIdx: 0
             property int toIdx: 1
+
+            onVisibleChanged: if (visible)
+                currencyTab.clockNowMs = Date.now()
+
+            Timer {
+                interval: 60000
+                repeat: true
+                running: currencyTab.visible && currencyTab.cache.ok && !currencyTab.cache.stale
+                onTriggered: currencyTab.clockNowMs = Date.now()
+            }
 
             function refreshRates() {
                 if (currencyTab.fetching)
@@ -870,6 +881,7 @@ Item {
                                     "fetchedAtMs": Date.now(),
                                     "rates": Object.assign({ "EUR": 1 }, data.rates)
                                 });
+                                currencyTab.clockNowMs = Date.now();
                                 currencyTab.cacheRaw = payload;
                                 pluginSettings.setValue("currencyCache", payload);
                                 return;

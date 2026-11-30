@@ -31,6 +31,10 @@ Item {
     property bool active: true
     property bool includeAgent: false
     property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
+    property string _activeRequestKey: ""
+    property bool _fetchedAgentThisRun: false
+    readonly property string requestKey: Store.makeKey(root.statsWindow, root.orgFilter, root.repoFilter)
     property string _statsBuffer: ""
     property string _inboxBuffer: ""
     property string _agentBuffer: ""
@@ -134,7 +138,7 @@ Item {
     }
 
     function _syncFromSnapshot(snap: var): void {
-        if (!snap)
+        if (!snap || snap.requestKey !== root.requestKey)
             return;
         root.statsRecords = snap.statsRecords;
         root.inboxRecords = snap.inboxRecords;
@@ -153,12 +157,15 @@ Item {
             return;
         if (root._pending > 0)
             return;
-        const hasAgent = root.agentRecords && root.agentRecords.length > 0;
-        if (!Store.canStartFetch(Date.now(), Math.max(30000, root.refreshSeconds * 1000 * root._backoff), force, root.includeAgent, hasAgent)) {
-            if (Store.snapshot)
-                root._syncFromSnapshot(Store.snapshot);
+        const key = root.requestKey;
+        if (!Store.canStartFetch(root._ownerId, key, Date.now(), Math.max(30000, root.refreshSeconds * 1000 * root._backoff), force, root.includeAgent)) {
+            const cached = Store.snapshotsByKey[key];
+            if (cached)
+                root._syncFromSnapshot(cached);
             return;
         }
+        root._activeRequestKey = key;
+        root._fetchedAgentThisRun = root.includeAgent;
         root.loading = true;
         root._pending = root.includeAgent ? 3 : 2;
         root._statsOk = false;
@@ -226,10 +233,12 @@ Item {
             root.failed = true;
             root._backoff = Math.min(4, root._backoff * 2);
         }
-        Store.finishFetch({
+        Store.finishFetch(root._ownerId, {
+            "requestKey": root._activeRequestKey || root.requestKey,
             "statsRecords": root.statsRecords,
             "inboxRecords": root.inboxRecords,
             "agentRecords": root.agentRecords,
+            "agentFetched": root._fetchedAgentThisRun,
             "hasData": root.hasData,
             "failed": root.failed,
             "stale": root.stale,
@@ -283,7 +292,7 @@ Item {
         if (["7", "30", "90", "365", "all"].includes(stored))
             root.statsWindow = stored;
         root._storeCb = snap => root._syncFromSnapshot(snap);
-        const existing = Store.subscribe(root._storeCb);
+        const existing = Store.subscribe(root._storeCb, root.requestKey);
         if (existing)
             root._syncFromSnapshot(existing);
         if (root.active && Theme.experience !== "gaming")
@@ -293,6 +302,7 @@ Item {
     Component.onDestruction: {
         if (root._storeCb)
             Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
     }
 
     onActiveChanged: {

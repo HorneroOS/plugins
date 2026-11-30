@@ -1,4 +1,5 @@
 {
+  "%1 installed locally (manifest scan cap reached) · on-demand scan only, no network.": "%1 instalados localmente (se alcanzó el límite de escaneo de manifiestos) · escaneo solo a pedido, sin red.",
   "%1 installed locally · on-demand scan only, no network.": "%1 instalados localmente · escaneo solo a pedido, sin red.",
   "All": "Todos",
   "Filter by %1": "Filtrar por %1",

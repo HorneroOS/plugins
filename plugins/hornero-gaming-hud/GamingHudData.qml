@@ -21,6 +21,7 @@ Item {
     property bool switchingExperience: false
 
     property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
     property int _pending: 0
     property bool _gmPending: false
     property bool _gsPending: false
@@ -65,7 +66,7 @@ Item {
             return;
         if (root._pending > 0)
             return;
-        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
+        if (!Store.canStartFetch(root._ownerId, Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
             root._sync(Store.snapshot);
             return;
         }
@@ -113,7 +114,7 @@ Item {
             lastUpdatedMs: Date.now()
         };
         root._sync(nextSnap);
-        Store.finishFetch(nextSnap);
+        Store.finishFetch(root._ownerId, nextSnap);
     }
 
     Timer {
@@ -277,5 +278,6 @@ Item {
     Component.onDestruction: {
         if (root._storeCb)
             Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
     }
 }

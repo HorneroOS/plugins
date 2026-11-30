@@ -12,9 +12,11 @@ Item {
     property var games: []
     property bool hasScanned: false
     property bool scanning: false
+    property bool truncated: false
     property double lastScanMs: 0
 
     property var _storeCb: null
+    readonly property int _ownerId: Logic.nextOwnerId()
     property var _steamDirs: []
     property string _findBuffer: ""
     property string _headBuffer: ""
@@ -44,6 +46,7 @@ Item {
         root.games = state.games;
         root.hasScanned = state.hasScanned;
         root.scanning = state.scanning;
+        root.truncated = !!state.truncated;
         root.lastScanMs = state.lastScanMs;
     }
 
@@ -60,10 +63,13 @@ Item {
             Logic.cachedGames = [];
             Logic.hasScanned = true;
             Logic.scanning = false;
+            Logic.truncated = false;
+            Logic.scanningOwner = 0;
             Logic.lastScanMs = Date.now();
             Logic.notifyAll();
             return;
         }
+        Logic.scanningOwner = root._ownerId;
         Logic.scanning = true;
         Logic.notifyAll();
         root._steamDirs = [
@@ -73,14 +79,18 @@ Item {
         ];
         steamVdfMain.path = home + "/.local/share/Steam/steamapps/libraryfolders.vdf";
         steamVdfAlt.path = home + "/.steam/steam/steamapps/libraryfolders.vdf";
+        steamVdfFlatpak.path = home + "/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/libraryfolders.vdf";
         steamVdfMain.reload();
         steamVdfAlt.reload();
+        steamVdfFlatpak.reload();
         scanDelay.restart();
     }
 
     function _startFind(): void {
         const home = root._homeDir();
-        const extraLibs = Logic.parseVdfLibraries(steamVdfMain.text()).concat(Logic.parseVdfLibraries(steamVdfAlt.text()));
+        const extraLibs = Logic.parseVdfLibraries(steamVdfMain.text())
+            .concat(Logic.parseVdfLibraries(steamVdfAlt.text()))
+            .concat(Logic.parseVdfLibraries(steamVdfFlatpak.text()));
         const dirSet = {};
         const searchDirs = [];
         function addDir(d: string): void {
@@ -105,16 +115,18 @@ Item {
             addDir(home + "/.var/app/com.heroicgameslauncher.hgl/config/heroic/nile_config/nile");
         }
         if (root.showLutris) {
+            addDir(home + "/.config/lutris/games");
             addDir(home + "/.local/share/lutris/games");
+            addDir(home + "/.var/app/net.lutris.Lutris/config/lutris/games");
             addDir(home + "/.var/app/net.lutris.Lutris/data/lutris/games");
         }
         if (searchDirs.length === 0) {
-            root._finalizeGames([]);
+            root._finalizeGames([], false);
             return;
         }
         root._findBuffer = "";
         root._findPending = true;
-        findProc.command = ["find"].concat(searchDirs).concat(["-maxdepth", "1", "-type", "f", "(", "-name", "appmanifest_*.acf", "-o", "-name", "installed.json", "-o", "-name", "*.yml", ")"]);
+        findProc.command = ["find"].concat(searchDirs).concat(["-maxdepth", "1", "-type", "f", "(", "-name", "appmanifest_*.acf", "-o", "-name", "installed.json", "-o", "-name", "library.json", "-o", "-name", "*.yml", "-o", "-name", "*.yaml", ")"]);
         findProc.running = true;
     }
 
@@ -122,23 +134,37 @@ Item {
         if (!root._findPending)
             return;
         root._findPending = false;
-        const paths = [];
+        const priorityPaths = [];
+        const manifestPaths = [];
         const seen = {};
+        const seenSteamApp = {};
         for (const raw of root._findBuffer.split("\n")) {
             const p = raw.trim();
-            if (p && !seen[p]) {
-                seen[p] = true;
-                paths.push(p);
+            if (!p || seen[p])
+                continue;
+            seen[p] = true;
+            const steamMatch = /\/(appmanifest_\d+\.acf)$/.exec(p);
+            if (steamMatch) {
+                if (seenSteamApp[steamMatch[1]])
+                    continue;
+                seenSteamApp[steamMatch[1]] = true;
             }
+            if (/\/(?:installed|library)\.json$/.test(p))
+                priorityPaths.push(p);
+            else
+                manifestPaths.push(p);
         }
+        const paths = priorityPaths.concat(manifestPaths);
         if (paths.length === 0) {
-            root._finalizeGames([]);
+            root._finalizeGames([], false);
             return;
         }
-        root._pendingFiles = paths.slice(0, 250);
+        const wasTruncated = paths.length > 500;
+        root._pendingFiles = paths.slice(0, 500);
         root._headBuffer = "";
         root._headPending = true;
-        headProc.command = ["head", "-v", "-n", "120"].concat(root._pendingFiles);
+        Logic.truncated = wasTruncated;
+        headProc.command = ["head", "-v", "-n", "100000"].concat(root._pendingFiles);
         headProc.running = true;
     }
 
@@ -147,6 +173,18 @@ Item {
             return;
         root._headPending = false;
         const sections = Logic.splitHeadSections(root._headBuffer);
+        const nileTitlesByDir = {};
+        const mergedNileTitles = {};
+        for (const sec of sections) {
+            const p = sec.path;
+            if (/\/library\.json$/.test(p) && p.indexOf("nile") >= 0) {
+                const dir = p.replace(/\/[^/]+$/, "");
+                const titles = Logic.parseNileLibrary(sec.body);
+                nileTitlesByDir[dir] = titles;
+                for (const id of Object.keys(titles))
+                    mergedNileTitles[id] = titles[id];
+            }
+        }
         const found = [];
         const seenIds = {};
         for (const sec of sections) {
@@ -159,14 +197,16 @@ Item {
                 }
             } else if (/\/installed\.json$/.test(p)) {
                 const kind = p.indexOf("gog_store") >= 0 ? "gog" : p.indexOf("nile") >= 0 ? "nile" : "legendary";
-                for (const game of Logic.parseHeroicInstalled(sec.body, kind)) {
+                const dir = p.replace(/\/[^/]+$/, "");
+                const titleMap = kind === "nile" ? (nileTitlesByDir[dir] || mergedNileTitles) : null;
+                for (const game of Logic.parseHeroicInstalled(sec.body, kind, titleMap)) {
                     const key = "heroic:" + game.runner + ":" + game.id;
                     if (!seenIds[key]) {
                         seenIds[key] = true;
                         found.push(game);
                     }
                 }
-            } else if (/\.yml$/.test(p)) {
+            } else if (/\.ya?ml$/.test(p)) {
                 const game = Logic.parseLutrisYaml(sec.body, p);
                 if (game && !seenIds["lutris:" + game.id]) {
                     seenIds["lutris:" + game.id] = true;
@@ -174,13 +214,16 @@ Item {
                 }
             }
         }
-        root._finalizeGames(found);
+        root._finalizeGames(found, Logic.truncated);
     }
 
-    function _finalizeGames(list: var): void {
+    function _finalizeGames(list: var, wasTruncated: bool): void {
         Logic.cachedGames = list;
         Logic.hasScanned = true;
         Logic.scanning = false;
+        Logic.truncated = !!wasTruncated;
+        if (Logic.scanningOwner === root._ownerId)
+            Logic.scanningOwner = 0;
         Logic.lastScanMs = Date.now();
         Logic.notifyAll();
     }
@@ -203,6 +246,12 @@ Item {
 
     FileView {
         id: steamVdfAlt
+
+        printErrors: false
+    }
+
+    FileView {
+        id: steamVdfFlatpak
 
         printErrors: false
     }
@@ -246,7 +295,7 @@ Item {
     Process {
         id: headProc
 
-        command: ["head", "-v", "-n", "120"]
+        command: ["head", "-v", "-n", "100000"]
         onRunningChanged: if (!running && root._headPending)
             lostExit.restart()
         stdout: SplitParser {
@@ -274,5 +323,6 @@ Item {
     Component.onDestruction: {
         if (root._storeCb)
             Logic.unsubscribe(root._storeCb);
+        Logic.releaseOwner(root._ownerId);
     }
 }

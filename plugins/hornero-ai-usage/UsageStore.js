@@ -5,10 +5,15 @@
 
 var snapshot = null;
 var lastAttemptMs = 0;
-var inFlight = false;
+var inFlightOwner = 0;
+var _nextId = 1;
 var worstSeen = false;
 var prevWorst = -1;
 var listeners = [];
+
+function nextOwnerId() {
+    return _nextId++;
+}
 
 function subscribe(cb) {
     if (listeners.indexOf(cb) < 0)
@@ -22,18 +27,19 @@ function unsubscribe(cb) {
         listeners.splice(idx, 1);
 }
 
-function canStartFetch(nowMs, minIntervalMs, force) {
-    if (inFlight)
+function canStartFetch(ownerId, nowMs, minIntervalMs, force) {
+    if (inFlightOwner !== 0)
         return false;
     if (!force && lastAttemptMs > 0 && (nowMs - lastAttemptMs) < minIntervalMs)
         return false;
-    inFlight = true;
+    inFlightOwner = ownerId;
     lastAttemptMs = nowMs;
     return true;
 }
 
-function finishFetch(nextSnapshot) {
-    inFlight = false;
+function finishFetch(ownerId, nextSnapshot) {
+    if (inFlightOwner === ownerId)
+        inFlightOwner = 0;
     if (nextSnapshot) {
         snapshot = nextSnapshot;
         for (let i = 0; i < listeners.length; i++) {
@@ -43,4 +49,9 @@ function finishFetch(nextSnapshot) {
             }
         }
     }
+}
+
+function releaseOwner(ownerId) {
+    if (inFlightOwner === ownerId)
+        inFlightOwner = 0;
 }

@@ -256,7 +256,15 @@ Item {
         }
 
         UiState {
-            visible: !root.loaded
+            visible: !root.loaded && Theme.experience === "gaming" && !root.pendingRun
+            width: parent.width
+            kind: "empty"
+            glyph: "device-gamepad"
+            message: i18n.tr("Device battery checks paused in Gaming mode.")
+        }
+
+        UiState {
+            visible: !root.loaded && (Theme.experience !== "gaming" || root.pendingRun)
             width: parent.width
             kind: "loading"
             message: i18n.tr("Asking UPower…")

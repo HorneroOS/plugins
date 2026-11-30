@@ -19,7 +19,9 @@ Item {
     property string buffer: ""
     property bool _modePending: false
     property bool _actionPending: false
+    property bool _waitingFollowUp: false
     property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
 
     Translations {
         id: i18n
@@ -48,23 +50,33 @@ Item {
         return i18n.tr("Unknown mode");
     }
 
-    function _applySnap(snap: var): void {
-        if (!snap)
-            return;
-        root.loaded = snap.loaded;
-        root.available = snap.available;
-        root.mode = snap.mode;
-        root.performance = snap.performance;
+    function _applySnap(snap: var, followUp: bool): void {
+        if (snap && !root._waitingFollowUp) {
+            root.loaded = snap.loaded;
+            root.available = snap.available;
+            root.mode = snap.mode;
+            root.performance = snap.performance;
+        }
+        if (followUp && root._waitingFollowUp) {
+            root._waitingFollowUp = false;
+            root.refresh(true);
+        }
     }
 
     function refresh(force: bool): void {
         if (modeProc.running || actionProc.running)
             return;
-        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
-            if (Store.snapshot)
-                root._applySnap(Store.snapshot);
+        const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force);
+        if (gate === "queued") {
+            root._waitingFollowUp = true;
             return;
         }
+        if (gate !== "start") {
+            if (Store.snapshot)
+                root._applySnap(Store.snapshot, false);
+            return;
+        }
+        root._waitingFollowUp = false;
         root.buffer = "";
         root._modePending = true;
         modeProc.running = true;
@@ -89,7 +101,7 @@ Item {
             root.available = false;
             root.mode = "";
             root.performance = false;
-            Store.finishFetch({ loaded: true, available: false, mode: "", performance: false });
+            Store.finishFetch(root._ownerId, { loaded: true, available: false, mode: "", performance: false });
             return;
         }
         try {
@@ -103,7 +115,7 @@ Item {
             root.mode = "";
             root.performance = false;
         }
-        Store.finishFetch({ loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
+        Store.finishFetch(root._ownerId, { loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
     }
 
     Timer {
@@ -116,7 +128,7 @@ Item {
             if (root._actionPending && !actionProc.running) {
                 root._actionPending = false;
                 root.refresh(true);
-                if (!root._modePending)
+                if (!root._modePending && !root._waitingFollowUp)
                     root.busy = false;
             }
         }
@@ -147,7 +159,7 @@ Item {
                 return;
             root._actionPending = false;
             root.refresh(true);
-            if (!root._modePending)
+            if (!root._modePending && !root._waitingFollowUp)
                 root.busy = false;
         }
     }
@@ -162,15 +174,16 @@ Item {
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
         refresh(false)
     Component.onCompleted: {
-        root._storeCb = snap => root._applySnap(snap);
+        root._storeCb = (snap, followUp) => root._applySnap(snap, followUp);
         const existing = Store.subscribe(root._storeCb);
         if (existing)
-            root._applySnap(existing);
+            root._applySnap(existing, false);
         if (root.visible && Theme.experience !== "gaming")
             refresh(false);
     }
     Component.onDestruction: {
         if (root._storeCb)
             Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
     }
 }

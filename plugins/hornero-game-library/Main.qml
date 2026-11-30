@@ -220,7 +220,9 @@ Item {
                 wrapMode: Text.WordWrap
                 color: Theme.palette.inkMuted
                 text: lib.hasScanned
-                    ? i18n.tr("%1 installed locally · on-demand scan only, no network.").arg(i18n.formatNumber(lib.games.length))
+                    ? (lib.truncated
+                        ? i18n.tr("%1 installed locally (manifest scan cap reached) · on-demand scan only, no network.").arg(i18n.formatNumber(lib.games.length))
+                        : i18n.tr("%1 installed locally · on-demand scan only, no network.").arg(i18n.formatNumber(lib.games.length)))
                     : i18n.tr("Reads local Steam, Heroic, and Lutris files on demand only.")
             }
         }

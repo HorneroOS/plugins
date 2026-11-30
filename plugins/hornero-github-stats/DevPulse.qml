@@ -20,7 +20,7 @@ Item {
     property string hostSurface: "dashboardTab"
 
     readonly property int viewportCap: hostAvailableHeight > 0 ? hostAvailableHeight : Screen.height > 0 ? Math.max(320, Screen.height - 220) : 760
-    readonly property int scrollHeight: Math.max(240, Math.min(col.implicitHeight, root.viewportCap))
+    readonly property int scrollHeight: Math.min(root.viewportCap, Math.max(240, col.implicitHeight))
 
     implicitWidth: hostAvailableWidth > 0 ? Math.min(1180, hostAvailableWidth) : 968
     implicitHeight: scroll.height

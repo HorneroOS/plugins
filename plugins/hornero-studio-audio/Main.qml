@@ -31,6 +31,7 @@ Item {
     property string buffer: ""
     property bool _modePending: false
     property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
 
     readonly property bool showWhenUnavailable: pluginSettings.value("showWhenUnavailable", true) !== false
     readonly property bool shown: available || showWhenUnavailable
@@ -54,21 +55,24 @@ Item {
         return i18n.tr("Unknown mode");
     }
 
-    function _applySnap(snap: var): void {
-        if (!snap)
-            return;
-        root.loaded = snap.loaded;
-        root.available = snap.available;
-        root.mode = snap.mode;
-        root.performance = snap.performance;
+    function _applySnap(snap: var, followUp: bool): void {
+        if (snap) {
+            root.loaded = snap.loaded;
+            root.available = snap.available;
+            root.mode = snap.mode;
+            root.performance = snap.performance;
+        }
+        if (followUp && root.visible && Theme.experience !== "gaming")
+            root.refresh(true);
     }
 
     function refresh(force: bool): void {
         if (modeProc.running)
             return;
-        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
+        const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force);
+        if (gate !== "start") {
             if (Store.snapshot)
-                root._applySnap(Store.snapshot);
+                root._applySnap(Store.snapshot, false);
             return;
         }
         root.buffer = "";
@@ -86,7 +90,7 @@ Item {
             root.available = false;
             root.mode = "";
             root.performance = false;
-            Store.finishFetch({ loaded: true, available: false, mode: "", performance: false });
+            Store.finishFetch(root._ownerId, { loaded: true, available: false, mode: "", performance: false });
             return;
         }
         try {
@@ -100,14 +104,14 @@ Item {
             root.mode = "";
             root.performance = false;
         }
-        Store.finishFetch({ loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
+        Store.finishFetch(root._ownerId, { loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
     }
 
     Component.onCompleted: {
-        root._storeCb = snap => root._applySnap(snap);
+        root._storeCb = (snap, followUp) => root._applySnap(snap, followUp);
         const existing = Store.subscribe(root._storeCb);
         if (existing)
-            root._applySnap(existing);
+            root._applySnap(existing, false);
         if (root.visible && Theme.experience !== "gaming")
             refresh(false);
     }
@@ -115,6 +119,7 @@ Item {
     Component.onDestruction: {
         if (root._storeCb)
             Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")

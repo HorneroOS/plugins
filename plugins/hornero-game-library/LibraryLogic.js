@@ -6,13 +6,20 @@
 var cachedGames = [];
 var hasScanned = false;
 var scanning = false;
+var truncated = false;
+var scanningOwner = 0;
+var _nextId = 1;
 var lastScanMs = 0;
 var listeners = [];
+
+function nextOwnerId() {
+    return _nextId++;
+}
 
 function subscribe(cb) {
     if (listeners.indexOf(cb) < 0)
         listeners.push(cb);
-    return { games: cachedGames, hasScanned: hasScanned, scanning: scanning, lastScanMs: lastScanMs };
+    return { games: cachedGames, hasScanned: hasScanned, scanning: scanning, truncated: truncated, lastScanMs: lastScanMs };
 }
 
 function unsubscribe(cb) {
@@ -22,13 +29,21 @@ function unsubscribe(cb) {
 }
 
 function notifyAll() {
-    const state = { games: cachedGames, hasScanned: hasScanned, scanning: scanning, lastScanMs: lastScanMs };
+    const state = { games: cachedGames, hasScanned: hasScanned, scanning: scanning, truncated: truncated, lastScanMs: lastScanMs };
     for (let i = 0; i < listeners.length; i++) {
         try {
             listeners[i](state);
         } catch (e) {
         }
     }
+}
+
+function releaseOwner(ownerId) {
+    if (scanningOwner !== ownerId)
+        return;
+    scanningOwner = 0;
+    scanning = false;
+    notifyAll();
 }
 
 // Parse Steam libraryfolders.vdf to discover all local Steam library roots.
@@ -107,8 +122,47 @@ function splitHeadSections(text) {
     return sections;
 }
 
+// Parse Heroic Nile library.json to map Amazon/Nile app ids to human titles.
+function parseNileLibrary(text) {
+    let data;
+    try {
+        data = JSON.parse(String(text || ""));
+    } catch (e) {
+        return {};
+    }
+    if (!data || typeof data !== "object")
+        return {};
+    let items = [];
+    if (Array.isArray(data)) {
+        items = data;
+    } else if (Array.isArray(data.library)) {
+        items = data.library;
+    } else if (Array.isArray(data.games)) {
+        items = data.games;
+    } else {
+        const keys = Object.keys(data);
+        for (let i = 0; i < keys.length; i++) {
+            const entry = data[keys[i]];
+            if (entry && typeof entry === "object")
+                items.push(entry);
+        }
+    }
+    const titles = {};
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (!item || typeof item !== "object")
+            continue;
+        const prod = (item.product && typeof item.product === "object") ? item.product : {};
+        const id = String(item.id || item.app_name || item.appName || prod.id || "").trim();
+        const title = String(item.title || item.app_title || prod.title || "").trim();
+        if (id && title)
+            titles[id] = title;
+    }
+    return titles;
+}
+
 // Parse Heroic installed.json (Legendary array/map, GOG { games: [...] }, or Nile array).
-function parseHeroicInstalled(text, storeKind) {
+function parseHeroicInstalled(text, storeKind, titleMap) {
     let data;
     try {
         data = JSON.parse(String(text || ""));
@@ -138,7 +192,9 @@ function parseHeroicInstalled(text, storeKind) {
         if (!item || typeof item !== "object")
             continue;
         const appName = String(item.app_name || item.appName || item.id || "").trim();
-        const title = String(item.title || item.app_title || appName).trim();
+        const rawTitle = String(item.title || item.app_title || "").trim();
+        const mappedTitle = (titleMap && typeof titleMap === "object" && titleMap[appName]) ? String(titleMap[appName]).trim() : "";
+        const title = rawTitle || mappedTitle || appName;
         if (!appName || !title || !/^[A-Za-z0-9_.-]+$/.test(appName))
             continue;
         if (item.is_dlc === true)
@@ -186,7 +242,7 @@ function parseLutrisYaml(text, filePath) {
     }
     if (!slug && filePath) {
         const base = String(filePath).split("/").pop() || "";
-        const m = /^(.+?)(?:-\d+)?\.yml$/.exec(base);
+        const m = /^(.+?)(?:-\d+)?\.ya?ml$/.exec(base);
         if (m)
             slug = m[1];
     }

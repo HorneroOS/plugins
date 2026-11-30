@@ -3,15 +3,31 @@
 // Shared in-memory store for hornero-tailscale so Bar, Dashboard, and
 // QuickSetting surfaces never duplicate tailscale status polling.
 
+var hasResult = false;
+var lastOk = false;
 var lastRaw = "";
 var lastAttemptMs = 0;
-var inFlight = false;
+var inFlightOwner = 0;
+var pendingForce = false;
+var _nextId = 1;
 var listeners = [];
+
+function nextOwnerId() {
+    return _nextId++;
+}
+
+function snapshot() {
+    return {
+        hasResult: hasResult,
+        ok: lastOk,
+        raw: lastRaw
+    };
+}
 
 function subscribe(cb) {
     if (listeners.indexOf(cb) < 0)
         listeners.push(cb);
-    return lastRaw;
+    return snapshot();
 }
 
 function unsubscribe(cb) {
@@ -20,23 +36,50 @@ function unsubscribe(cb) {
         listeners.splice(idx, 1);
 }
 
-function canStartFetch(nowMs, minIntervalMs, force) {
-    if (inFlight)
-        return false;
+// Returns "start", "queued" (if forced while another owner's fetch is in flight), or "skip".
+function tryStartFetch(ownerId, nowMs, minIntervalMs, force) {
+    if (inFlightOwner !== 0) {
+        if (force) {
+            pendingForce = true;
+            return "queued";
+        }
+        return "skip";
+    }
     if (!force && lastAttemptMs > 0 && (nowMs - lastAttemptMs) < minIntervalMs)
-        return false;
-    inFlight = true;
+        return "skip";
+    inFlightOwner = ownerId;
     lastAttemptMs = nowMs;
-    return true;
+    pendingForce = false;
+    return "start";
 }
 
-function finishFetch(ok, rawText) {
-    inFlight = false;
-    lastRaw = ok ? String(rawText || "") : "";
+function _notify(followUpNeeded) {
+    const snap = snapshot();
     for (let i = 0; i < listeners.length; i++) {
         try {
-            listeners[i](ok, lastRaw);
+            listeners[i](snap, followUpNeeded);
         } catch (e) {
         }
     }
+}
+
+function finishFetch(ownerId, ok, rawText) {
+    if (inFlightOwner === ownerId)
+        inFlightOwner = 0;
+    const followUp = pendingForce;
+    pendingForce = false;
+    hasResult = true;
+    lastOk = !!ok;
+    lastRaw = ok ? String(rawText || "") : "";
+    _notify(followUp);
+}
+
+function releaseOwner(ownerId) {
+    if (inFlightOwner !== ownerId)
+        return;
+    inFlightOwner = 0;
+    const followUp = pendingForce;
+    pendingForce = false;
+    if (followUp)
+        _notify(true);
 }

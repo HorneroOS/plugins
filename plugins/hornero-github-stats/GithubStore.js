@@ -3,15 +3,26 @@
 // Shared in-memory store for hornero-github-stats so Bar, Dashboard, and
 // DevPulse surfaces never duplicate horneroctl subprocess polling.
 
-var snapshot = null;
-var lastAttemptMs = 0;
-var inFlight = false;
+var snapshotsByKey = {};
+var lastAttemptByKey = {};
+var lastAgentRecords = [];
+var lastAgentUpdatedMs = 0;
+var inFlightOwner = 0;
+var _nextId = 1;
 var listeners = [];
 
-function subscribe(cb) {
+function nextOwnerId() {
+    return _nextId++;
+}
+
+function makeKey(statsWindow, orgFilter, repoFilter) {
+    return String(statsWindow || "30") + "|" + String(orgFilter || "") + "|" + String(repoFilter || "");
+}
+
+function subscribe(cb, key) {
     if (listeners.indexOf(cb) < 0)
         listeners.push(cb);
-    return snapshot;
+    return snapshotsByKey[key] || null;
 }
 
 function unsubscribe(cb) {
@@ -20,27 +31,42 @@ function unsubscribe(cb) {
         listeners.splice(idx, 1);
 }
 
-function canStartFetch(nowMs, minIntervalMs, force, needAgent, hasAgentData) {
-    if (inFlight)
+function canStartFetch(ownerId, key, nowMs, minIntervalMs, force, needAgent) {
+    if (inFlightOwner !== 0)
         return false;
-    if (!force && lastAttemptMs > 0 && (nowMs - lastAttemptMs) < minIntervalMs) {
-        if (!needAgent || hasAgentData)
-            return false;
-    }
-    inFlight = true;
-    lastAttemptMs = nowMs;
+    const last = lastAttemptByKey[key] || 0;
+    const coreFresh = !force && last > 0 && (nowMs - last) < minIntervalMs;
+    const agentFresh = !needAgent || (lastAgentUpdatedMs > 0 && (nowMs - lastAgentUpdatedMs) < minIntervalMs);
+    if (coreFresh && agentFresh)
+        return false;
+    inFlightOwner = ownerId;
+    lastAttemptByKey[key] = nowMs;
+    if (needAgent)
+        lastAgentUpdatedMs = nowMs;
     return true;
 }
 
-function finishFetch(nextSnapshot) {
-    inFlight = false;
-    if (nextSnapshot) {
-        snapshot = nextSnapshot;
+function finishFetch(ownerId, nextSnapshot) {
+    if (inFlightOwner === ownerId)
+        inFlightOwner = 0;
+    if (nextSnapshot && nextSnapshot.requestKey) {
+        if (nextSnapshot.agentFetched) {
+            lastAgentRecords = nextSnapshot.agentRecords || [];
+            lastAgentUpdatedMs = Date.now();
+        }
+        nextSnapshot.agentRecords = lastAgentRecords;
+        nextSnapshot.agentUpdatedMs = lastAgentUpdatedMs;
+        snapshotsByKey[nextSnapshot.requestKey] = nextSnapshot;
         for (let i = 0; i < listeners.length; i++) {
             try {
-                listeners[i](snapshot);
+                listeners[i](nextSnapshot);
             } catch (e) {
             }
         }
     }
+}
+
+function releaseOwner(ownerId) {
+    if (inFlightOwner === ownerId)
+        inFlightOwner = 0;
 }

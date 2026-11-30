@@ -36,6 +36,7 @@ Item {
 
     property bool active: true
     property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
     property bool _worstSeen: false
     property double _prevWorst: -1
     property string _agentBuffer: ""
@@ -259,7 +260,7 @@ Item {
             return;
         if (agentProc.running || legacyProc.running)
             return;
-        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000 * root._backoff), force)) {
+        if (!Store.canStartFetch(root._ownerId, Date.now(), Math.max(15000, root.refreshSeconds * 1000 * root._backoff), force)) {
             if (Store.snapshot)
                 root._syncFromSnapshot(Store.snapshot);
             return;
@@ -364,7 +365,7 @@ Item {
         root.loading = false;
         root.lastUpdatedMs = Date.now();
         root._backoff = 1;
-        Store.finishFetch({
+        Store.finishFetch(root._ownerId, {
             "records": root.records,
             "okCount": root.okCount,
             "subCount": root.subCount,
@@ -394,7 +395,7 @@ Item {
             root.worstPercent = -1;
             root.failed = true;
         }
-        Store.finishFetch({
+        Store.finishFetch(root._ownerId, {
             "records": root.records,
             "okCount": root.okCount,
             "subCount": root.subCount,
@@ -481,6 +482,7 @@ Item {
     Component.onDestruction: {
         if (root._storeCb)
             Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
     }
 
     onActiveChanged: {

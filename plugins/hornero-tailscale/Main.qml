@@ -51,7 +51,9 @@ Item {
     property string buffer: ""
     property bool _statusPending: false
     property bool _togglePending: false
+    property bool _waitingFollowUp: false
     property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
 
     readonly property bool isConnected: backendState === "Running"
 
@@ -123,19 +125,31 @@ Item {
         return "neutral";
     }
 
-    function _applyStore(ok: bool, rawText: string): void {
-        root.failed = !(ok && root.parseStatus(rawText));
-        root.loaded = true;
+    function _applyStore(snap: var, followUp: bool): void {
+        if (snap && snap.hasResult && !root._waitingFollowUp) {
+            root.failed = !(snap.ok && root.parseStatus(snap.raw));
+            root.loaded = true;
+        }
+        if (followUp && root._waitingFollowUp) {
+            root._waitingFollowUp = false;
+            root.refresh(true);
+        }
     }
 
     function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
             return;
-        if (!Store.canStartFetch(Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force)) {
-            if (Store.lastRaw.length > 0)
-                root._applyStore(true, Store.lastRaw);
+        const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force);
+        if (gate === "queued") {
+            root._waitingFollowUp = true;
             return;
         }
+        if (gate !== "start") {
+            if (Store.hasResult)
+                root._applyStore(Store.snapshot(), false);
+            return;
+        }
+        root._waitingFollowUp = false;
         buffer = "";
         _statusPending = true;
         statusProc.running = true;
@@ -159,7 +173,7 @@ Item {
                 root._statusPending = false;
                 root.failed = true;
                 root.loaded = true;
-                Store.finishFetch(false, "");
+                Store.finishFetch(root._ownerId, false, "");
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
@@ -188,7 +202,7 @@ Item {
             const ok = code === 0 && root.parseStatus(root.buffer);
             root.failed = !ok;
             root.loaded = true;
-            Store.finishFetch(ok, ok ? root.buffer : "");
+            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "");
         }
     }
 
@@ -217,16 +231,17 @@ Item {
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
         refresh(false)
     Component.onCompleted: {
-        root._storeCb = (ok, raw) => root._applyStore(ok, raw);
+        root._storeCb = (snap, followUp) => root._applyStore(snap, followUp);
         const existing = Store.subscribe(root._storeCb);
-        if (existing.length > 0)
-            root._applyStore(true, existing);
+        if (existing && existing.hasResult)
+            root._applyStore(existing, false);
         if (root.visible && Theme.experience !== "gaming")
             refresh(false);
     }
     Component.onDestruction: {
         if (root._storeCb)
             Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
     }
 
     UiCard {

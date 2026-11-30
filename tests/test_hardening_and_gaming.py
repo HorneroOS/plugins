@@ -125,6 +125,15 @@ class HardeningRegressionTests(unittest.TestCase):
             manifest = json.loads(read(pid, "manifest.json"))
             self.assertIn(store, manifest["files"], pid)
             self.assertTrue((PLUGINS / pid / store).is_file(), f"{pid}/{store}")
+            store_src = read(pid, store)
+            self.assertIn("releaseOwner", store_src, f"{pid}/{store}")
+        self.assertIn("releaseOwner", read("hornero-gaming-hud", "GamingHudStore.js"))
+        self.assertIn("releaseOwner", read("hornero-gaming-hud", "GamingHudData.qml"))
+        self.assertIn("hasResult", read("hornero-tailscale", "TailscaleStore.js"))
+        self.assertIn("_waitingFollowUp", read("hornero-tailscale", "Tile.qml"))
+        self.assertIn("releaseOwner", read("hornero-game-library", "LibraryData.qml"))
+        self.assertIn("steamVdfFlatpak", read("hornero-game-library", "LibraryData.qml"))
+        self.assertIn("/.config/lutris/games", read("hornero-game-library", "LibraryData.qml"))
 
     def test_gaming_hud_has_no_overlays_notifications_or_gaming_polling(self):
         for fname in ("Main.qml", "Dashboard.qml", "GamingHudData.qml"):
@@ -188,6 +197,23 @@ class GamingEssentialsLogicTests(unittest.TestCase):
         self.assertEqual(got[4], "heroic://launch/legendary/Sugar")
         self.assertEqual(got[5], "lutris:rungame/hollow-knight")
         self.assertEqual(got[6], "50 GiB")
+
+    def test_heroic_nile_library_join_and_yaml_extension(self):
+        nile_lib = json.dumps([
+            {"id": "amzn1.adg.product.abc", "product": {"id": "amzn1.adg.product.abc", "title": "Chivalry 2"}},
+        ])
+        nile_installed = json.dumps([
+            {"app_name": "amzn1.adg.product.abc", "platform": "windows", "install_size": 21474836480},
+        ])
+        got = run_library_js([
+            f"parseHeroicInstalled({json.dumps(nile_installed)}, 'nile', parseNileLibrary({json.dumps(nile_lib)}))",
+            "parseLutrisYaml('name: Crosscode\\nrunner: linux\\n', '/home/u/.config/lutris/games/crosscode-2.yaml')",
+        ])
+        self.assertEqual(len(got[0]), 1)
+        self.assertEqual(got[0][0]["title"], "Chivalry 2")
+        self.assertEqual(got[0][0]["runner"], "nile")
+        self.assertEqual(got[1]["id"], "crosscode")
+        self.assertEqual(got[1]["runtime"], "Native")
 
     def test_gaming_hud_parsers(self):
         upower = (
