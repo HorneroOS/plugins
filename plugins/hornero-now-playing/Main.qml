@@ -132,8 +132,7 @@ Item {
                 spacing: Theme.spacing.small
 
                 UiStack {
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiMetric {
                         size: "value"
@@ -162,8 +161,7 @@ Item {
                 }
 
                 UiStack {
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiButton {
                         variant: "quiet"

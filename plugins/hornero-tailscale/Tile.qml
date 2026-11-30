@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import Hornero.PluginKit
+import "TailscaleStore.js" as Store
 
 // Quick-setting tile (PluginKit 4): reports Tailscale VPN state and toggles
 // tailscale up/down from Utilities quick toggles.
@@ -18,6 +19,7 @@ Item {
     property string buffer: ""
     property bool _statusPending: false
     property bool _togglePending: false
+    property var _storeCb: null
 
     Translations {
         id: i18n
@@ -59,9 +61,20 @@ Item {
         return true;
     }
 
-    function refresh(): void {
+    function _applyStore(ok: bool, rawText: string): void {
+        root.failed = !(ok && root.parseStatus(rawText));
+        root.loaded = true;
+        root.busy = false;
+    }
+
+    function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
             return;
+        if (!Store.canStartFetch(Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force)) {
+            if (Store.lastRaw.length > 0)
+                root._applyStore(true, Store.lastRaw);
+            return;
+        }
         buffer = "";
         _statusPending = true;
         statusProc.running = true;
@@ -86,10 +99,11 @@ Item {
                 root.failed = true;
                 root.loaded = true;
                 root.busy = false;
+                Store.finishFetch(false, "");
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
-                root.refresh();
+                root.refresh(true);
                 if (!root._statusPending)
                     root.busy = false;
             }
@@ -111,9 +125,11 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
-            root.failed = !(code === 0 && root.parseStatus(root.buffer));
+            const ok = code === 0 && root.parseStatus(root.buffer);
+            root.failed = !ok;
             root.loaded = true;
             root.busy = false;
+            Store.finishFetch(ok, ok ? root.buffer : "");
         }
     }
 
@@ -127,7 +143,7 @@ Item {
             if (!root._togglePending)
                 return;
             root._togglePending = false;
-            root.refresh();
+            root.refresh(true);
             if (!root._statusPending)
                 root.busy = false;
         }
@@ -137,10 +153,21 @@ Item {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        onTriggered: root.refresh(false)
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
-        refresh()
-    Component.onCompleted: refresh()
+        refresh(false)
+    Component.onCompleted: {
+        root._storeCb = (ok, raw) => root._applyStore(ok, raw);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing.length > 0)
+            root._applyStore(true, existing);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+    }
 }

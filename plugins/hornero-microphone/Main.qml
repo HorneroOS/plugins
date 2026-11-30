@@ -99,8 +99,7 @@ Item {
                 spacing: Theme.spacing.small
 
                 UiStack {
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiMetric {
                         size: "value"

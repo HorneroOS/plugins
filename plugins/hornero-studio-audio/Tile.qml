@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import Hornero.PluginKit
+import "StudioAudioStore.js" as Store
 
 // Quick-setting tile (PluginKit 4): reports Studio audio mode and toggles
 // Temporary Performance through horneroctl studio mode.
@@ -18,6 +19,7 @@ Item {
     property string buffer: ""
     property bool _modePending: false
     property bool _actionPending: false
+    property var _storeCb: null
 
     Translations {
         id: i18n
@@ -46,9 +48,23 @@ Item {
         return i18n.tr("Unknown mode");
     }
 
-    function refresh(): void {
+    function _applySnap(snap: var): void {
+        if (!snap)
+            return;
+        root.loaded = snap.loaded;
+        root.available = snap.available;
+        root.mode = snap.mode;
+        root.performance = snap.performance;
+    }
+
+    function refresh(force: bool): void {
         if (modeProc.running || actionProc.running)
             return;
+        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
+            if (Store.snapshot)
+                root._applySnap(Store.snapshot);
+            return;
+        }
         root.buffer = "";
         root._modePending = true;
         modeProc.running = true;
@@ -73,6 +89,7 @@ Item {
             root.available = false;
             root.mode = "";
             root.performance = false;
+            Store.finishFetch({ loaded: true, available: false, mode: "", performance: false });
             return;
         }
         try {
@@ -86,6 +103,7 @@ Item {
             root.mode = "";
             root.performance = false;
         }
+        Store.finishFetch({ loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
     }
 
     Timer {
@@ -97,7 +115,7 @@ Item {
                 root.finishMode(-1);
             if (root._actionPending && !actionProc.running) {
                 root._actionPending = false;
-                root.refresh();
+                root.refresh(true);
                 if (!root._modePending)
                     root.busy = false;
             }
@@ -128,7 +146,7 @@ Item {
             if (!root._actionPending)
                 return;
             root._actionPending = false;
-            root.refresh();
+            root.refresh(true);
             if (!root._modePending)
                 root.busy = false;
         }
@@ -138,10 +156,21 @@ Item {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        onTriggered: root.refresh(false)
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
-        refresh()
-    Component.onCompleted: refresh()
+        refresh(false)
+    Component.onCompleted: {
+        root._storeCb = snap => root._applySnap(snap);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing)
+            root._applySnap(existing);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+    }
 }

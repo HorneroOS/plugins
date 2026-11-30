@@ -203,7 +203,7 @@ Item {
                 return root.pad2(Time.date.getHours()) + "\n" + root.pad2(Time.date.getMinutes());
             return root.localTimeText(Time.date) + "\n" + root.fmtHms(p.hours, p.minutes, p.seconds) + " " + root.secondSuffix(p);
         }
-        tooltipText: popover.opened ? "" : ((root.hostCompact || root.hostOrientation === "vertical") ? i18n.tr("%1 local, %2 %3").arg(root.localTimeText(Time.date)).arg(root.cityName(root.secondZone)).arg(root.fmtHms(root.secondParts(Time.date).hours, root.secondParts(Time.date).minutes, root.secondParts(Time.date).seconds)) : i18n.tr("World Clock: activate for time zone details"))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : ((root.hostCompact || root.hostOrientation === "vertical") ? i18n.tr("%1 local, %2 %3").arg(root.localTimeText(Time.date)).arg(root.cityName(root.secondZone)).arg(root.fmtHms(root.secondParts(Time.date).hours, root.secondParts(Time.date).minutes, root.secondParts(Time.date).seconds)) : i18n.tr("World Clock: activate for time zone details"))
         accessibleName: {
             const p = root.secondParts(Time.date);
             return i18n.tr("Local time %1, %2 time %3").arg(root.localTimeText(Time.date)).arg(root.cityName(root.secondZone)).arg(root.fmtHms(p.hours, p.minutes, p.seconds));

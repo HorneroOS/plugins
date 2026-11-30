@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-uptime",
   "name": "Hornero Uptime",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Bar indicator plus popover and dashboard session detail (live uptime and derived boot time) over the shared PluginKit system provider. Zero subprocesses; unavailable state instead of a fabricated zero.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.3.10"
     },
     "changelog": [
+      {
+        "version": "3.0.5",
+        "notes": "Format boot time in unambiguous 24-hour HH:mm."
+      },
       {
         "version": "3.0.4",
         "notes": "Migrate off cat /proc/uptime subprocess polling to native PluginKit System.uptimeSeconds provider (HorneroOS/plugins#112)."

@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-microphone",
   "name": "Hornero Microphone",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Compact bar indicator, details popover and dashboard card for microphone state over the shared PluginKit Audio facade, with honest muted and no-input-device states. Never records audio.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.0.4",
+        "notes": "Keep popover layout horizontal on vertical rails."
+      },
       {
         "version": "3.0.3",
         "notes": "Catalogue description no longer leads with an internal version; it says what the extension does first."

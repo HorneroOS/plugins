@@ -38,8 +38,8 @@ Item {
         pluginId: "hornero-toolbox"
     }
 
-    readonly property var toolIds: ["calculator", "units", "base", "colour", "dates", "json", "text"]
-    readonly property var tabNames: [i18n.tr("Calculator"), i18n.tr("Units"), i18n.tr("Base"), i18n.tr("Colour"), i18n.tr("Dates"), i18n.tr("JSON"), i18n.tr("Text")]
+    readonly property var toolIds: ["calculator", "units", "base", "colour", "dates", "json", "text", "currency"]
+    readonly property var tabNames: [i18n.tr("Calculator"), i18n.tr("Units"), i18n.tr("Base"), i18n.tr("Colour"), i18n.tr("Dates"), i18n.tr("JSON"), i18n.tr("Text"), i18n.tr("Currency")]
     property int tab: Math.max(0, toolIds.indexOf(String(pluginSettings.value("defaultTool", "calculator"))))
 
     readonly property bool showKeypad: pluginSettings.value("showKeypad", true) !== false
@@ -250,6 +250,47 @@ Item {
     }
     function countWordsText(t) { var s = t.trim(); return s === "" ? 0 : s.split(/\s+/).length; }
     function countLinesText(t) { return t === "" ? 0 : t.split("\n").length; }
+
+    function currencyCodes() {
+        return ["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "CNY", "BRL", "MXN", "INR", "KRW"];
+    }
+    function parseCurrencyCache(raw, nowMs) {
+        if (!raw || typeof raw !== "string" || raw.trim() === "")
+            return { "ok": false, "date": "", "fetchedAtMs": 0, "stale": false, "rates": null };
+        try {
+            var obj = JSON.parse(raw);
+            if (!obj || typeof obj !== "object" || !obj.rates || typeof obj.rates !== "object")
+                return { "ok": false, "date": "", "fetchedAtMs": 0, "stale": false, "rates": null };
+            var rates = Object.assign({ "EUR": 1 }, obj.rates);
+            var fetchedAt = Number(obj.fetchedAtMs || 0);
+            var age = isFinite(fetchedAt) && fetchedAt > 0 ? Math.max(0, nowMs - fetchedAt) : 86400001;
+            return {
+                "ok": true,
+                "date": String(obj.date || ""),
+                "fetchedAtMs": fetchedAt,
+                "stale": age > 86400000,
+                "rates": rates
+            };
+        } catch (e) {
+            return { "ok": false, "date": "", "fetchedAtMs": 0, "stale": false, "rates": null };
+        }
+    }
+    function convertCurrencyText(amountText, fromCode, toCode, rates, precision) {
+        if (!rates || typeof rates !== "object")
+            return { "ok": false, "text": "" };
+        var s = String(amountText).trim();
+        var val = Number(s);
+        var rf = Number(rates[fromCode]);
+        var rt = Number(rates[toCode]);
+        if (s === "" || !isFinite(val) || !isFinite(rf) || !isFinite(rt) || rf <= 0)
+            return { "ok": false, "text": "" };
+        var res = val * (rt / rf);
+        if (!isFinite(res))
+            return { "ok": false, "text": "" };
+        var p = Math.max(0, Math.min(6, Number(precision) || 2));
+        var factor = Math.pow(10, p);
+        return { "ok": true, "text": String(Math.round(res * factor) / factor) + " " + toCode };
+    }
     // TOOLBOX-LOGIC-END
 
     // Calculator state
@@ -790,6 +831,138 @@ Item {
                 role: "caption"
                 text: i18n.tr("%1 characters, %2 words, %3 lines").arg(textIn.text.length).arg(root.countWordsText(textIn.text)).arg(root.countLinesText(textIn.text))
                 color: Theme.palette.inkMuted
+            }
+        }
+
+        // ---- Currency (optional, offline-graceful, daily-cached on explicit refresh)
+        Column {
+            id: currencyTab
+
+            visible: root.tab === 7
+            width: parent.width
+            spacing: Theme.spacing.small
+
+            property bool fetching: false
+            property string fetchError: ""
+            property string cacheRaw: String(pluginSettings.value("currencyCache", ""))
+            readonly property var cache: root.parseCurrencyCache(cacheRaw, Date.now())
+            readonly property var codes: root.currencyCodes()
+            property int fromIdx: 0
+            property int toIdx: 1
+
+            function refreshRates() {
+                if (currencyTab.fetching)
+                    return;
+                currencyTab.fetching = true;
+                currencyTab.fetchError = "";
+                const req = new XMLHttpRequest();
+                req.open("GET", "https://api.frankfurter.app/latest?from=EUR&to=USD,GBP,JPY,CAD,AUD,CHF,CNY,BRL,MXN,INR,KRW");
+                req.onreadystatechange = () => {
+                    if (req.readyState !== XMLHttpRequest.DONE)
+                        return;
+                    currencyTab.fetching = false;
+                    if (req.status >= 200 && req.status < 300) {
+                        try {
+                            const data = JSON.parse(req.responseText);
+                            if (data && data.rates && typeof data.rates === "object") {
+                                const payload = JSON.stringify({
+                                    "date": String(data.date || ""),
+                                    "fetchedAtMs": Date.now(),
+                                    "rates": Object.assign({ "EUR": 1 }, data.rates)
+                                });
+                                currencyTab.cacheRaw = payload;
+                                pluginSettings.setValue("currencyCache", payload);
+                                return;
+                            }
+                        } catch (e) {
+                        }
+                    }
+                    currencyTab.fetchError = i18n.tr("Could not reach api.frankfurter.app; keeping any cached rates.");
+                };
+                req.send();
+            }
+
+            UiTextField {
+                id: currAmount
+
+                width: parent.width
+                mono: true
+                text: "100"
+                placeholderText: i18n.tr("Amount")
+                accessibleName: i18n.tr("Currency amount")
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiComboBox {
+                    width: (parent.width - parent.spacing) / 2
+                    model: currencyTab.codes
+                    currentIndex: currencyTab.fromIdx
+                    onActivated: currencyTab.fromIdx = currentIndex
+                    accessibleName: i18n.tr("From currency")
+                }
+
+                UiComboBox {
+                    width: (parent.width - parent.spacing) / 2
+                    model: currencyTab.codes
+                    currentIndex: currencyTab.toIdx
+                    onActivated: currencyTab.toIdx = currentIndex
+                    accessibleName: i18n.tr("To currency")
+                }
+            }
+
+            UiMetric {
+                width: parent.width
+                size: "value"
+                label: i18n.tr("RESULT")
+                readonly property var conv: root.convertCurrencyText(currAmount.text, currencyTab.codes[currencyTab.fromIdx], currencyTab.codes[currencyTab.toIdx], currencyTab.cache.rates, Math.min(4, root.precision))
+                value: conv.ok ? conv.text : ""
+                available: conv.ok
+            }
+
+            UiState {
+                visible: !currencyTab.cache.ok && !currencyTab.fetching
+                width: parent.width
+                kind: "empty"
+                message: i18n.tr("No exchange rates cached yet. Click Refresh rates to fetch daily ECB rates.")
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiButton {
+                    glyph: "refresh"
+                    variant: "secondary"
+                    enabled: !currencyTab.fetching
+                    text: currencyTab.fetching ? i18n.tr("Refreshing…") : i18n.tr("Refresh rates")
+                    tooltipText: i18n.tr("Fetch daily exchange rates from api.frankfurter.app")
+                    accessibleName: i18n.tr("Refresh exchange rates")
+                    onClicked: currencyTab.refreshRates()
+                }
+            }
+
+            UiText {
+                visible: currencyTab.fetchError.length > 0
+                width: parent.width
+                role: "caption"
+                wrapMode: Text.WordWrap
+                color: Theme.palette.alert
+                text: currencyTab.fetchError
+            }
+
+            UiText {
+                width: parent.width
+                role: "caption"
+                wrapMode: Text.WordWrap
+                color: Theme.palette.inkMuted
+                text: currencyTab.cache.ok
+                    ? (currencyTab.cache.stale
+                        ? i18n.tr("Cached ECB rates (%1, older than 24h). Offline-ready; refreshes only when clicked.").arg(currencyTab.cache.date || "-")
+                        : i18n.tr("Cached ECB rates (%1). Offline-ready; refreshes only when clicked.").arg(currencyTab.cache.date || "-"))
+                    : i18n.tr("Optional network use: connects to api.frankfurter.app only when you click Refresh rates and caches locally.")
             }
         }
     }

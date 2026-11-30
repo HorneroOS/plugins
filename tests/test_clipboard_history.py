@@ -43,6 +43,7 @@ class PrivacyStructureTests(unittest.TestCase):
 
     def test_defaults_are_private(self):
         settings = self.manifest["capabilities"]["settings"]
+        self.assertFalse(settings["recording"]["default"])
         self.assertTrue(settings["skipSensitive"]["default"])
         self.assertLessEqual(settings["retentionMinutes"]["default"], 120)
         self.assertGreater(settings["retentionMinutes"]["default"], 0)

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 4,
   "id": "hornero-toolbox",
   "name": "Hornero Toolbox",
-  "version": "1.0.2",
-  "description": "Seven everyday tools in one Signal card: calculator, unit converter (with data sizes), base converter, colour with WCAG contrast, date maths, JSON format/minify and text transforms. Local arithmetic only.",
+  "version": "1.0.3",
+  "description": "Eight everyday tools in one Signal card: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter (network fetch only on explicit refresh).",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -29,6 +30,10 @@
     },
     "changelog": [
       {
+        "version": "1.0.3",
+        "notes": "Add optional offline-graceful daily-cached Currency converter tab."
+      },
+      {
         "version": "1.0.2",
         "notes": "Replace hardcoded hex fallback in Main.qml with Theme.palette.signal"
       },
@@ -50,7 +55,9 @@
   ],
   "capabilities": {
     "processCommands": [],
-    "networkHosts": [],
+    "networkHosts": [
+      "api.frankfurter.app"
+    ],
     "settings": {
       "defaultTool": {
         "type": "enum",
@@ -62,7 +69,8 @@
           "colour",
           "dates",
           "json",
-          "text"
+          "text",
+          "currency"
         ],
         "description": "Tool shown when the card opens."
       },
@@ -128,6 +136,13 @@
         "type": "boolean",
         "default": true,
         "description": "Show character, word and line counts in the Text tool."
+      },
+      "currencyCache": {
+        "type": "string",
+        "default": "",
+        "hidden": true,
+        "maxLength": 4096,
+        "description": "Locally cached daily ECB exchange rates (JSON)."
       }
     }
   }

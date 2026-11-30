@@ -22,6 +22,7 @@ Item {
     property int hostAvailableWidth: 0
     property int hostAvailableHeight: 0
     property string hostScreenName: ""
+    property var hostCalendarEvents: null
 
     // Host frame header (shell docs/PLUGINS.md "Desktop widgets").
     readonly property string widgetTitle: i18n.tr("Calendar")
@@ -104,6 +105,81 @@ Item {
     function isWeekend(column) {
         const day = (weekStartDay + column) % 7;
         return day === 0 || day === 6;
+    }
+
+    function _toEventArray(raw) {
+        if (!raw || typeof raw.length !== "number")
+            return [];
+        const out = [];
+        for (let i = 0; i < raw.length; i++) {
+            const ev = raw[i];
+            if (ev && typeof ev === "object")
+                out.push(ev);
+        }
+        return out;
+    }
+
+    function _pad2(n) {
+        return n < 10 ? "0" + String(n) : String(n);
+    }
+
+    function isoDateForDay(day) {
+        if (day <= 0)
+            return "";
+        return String(Time.date.getFullYear()) + "-" + _pad2(Time.date.getMonth() + 1) + "-" + _pad2(day);
+    }
+
+    function eventDateKey(ev) {
+        if (!ev)
+            return "";
+        if (typeof ev.date === "string" && ev.date.length >= 10)
+            return ev.date.slice(0, 10);
+        if (typeof ev.start === "string" && ev.start.length >= 10)
+            return ev.start.slice(0, 10);
+        if (typeof ev.startMs === "number" && isFinite(ev.startMs)) {
+            const d = new Date(ev.startMs);
+            return String(d.getFullYear()) + "-" + _pad2(d.getMonth() + 1) + "-" + _pad2(d.getDate());
+        }
+        return "";
+    }
+
+    readonly property var sharedEvents: {
+        const fromHost = _toEventArray(root.hostCalendarEvents);
+        if (fromHost.length > 0)
+            return fromHost;
+        return _toEventArray(typeof Time.events !== "undefined" ? Time.events : null);
+    }
+
+    readonly property var eventDayMap: {
+        const map = {};
+        for (let i = 0; i < root.sharedEvents.length; i++) {
+            const k = root.eventDateKey(root.sharedEvents[i]);
+            if (k)
+                map[k] = true;
+        }
+        return map;
+    }
+
+    readonly property var upcomingEvents: {
+        const todayIso = root.isoDateForDay(Time.date.getDate());
+        return root.sharedEvents.filter(ev => {
+            const k = root.eventDateKey(ev);
+            return k === "" || k >= todayIso;
+        }).slice(0, 3);
+    }
+
+    function eventLabel(ev) {
+        return String((ev && (ev.title || ev.summary || ev.name)) || i18n.tr("Event"));
+    }
+
+    function eventWhen(ev) {
+        if (!ev)
+            return "";
+        const time = typeof ev.time === "string" ? ev.time : (typeof ev.startTime === "string" ? ev.startTime : "");
+        const day = root.eventDateKey(ev);
+        if (day && time)
+            return day + " " + time;
+        return time || day || "";
     }
 
     Column {
@@ -189,8 +265,50 @@ Item {
                         color: cell.today ? Theme.palette.onSignal : root.isWeekend(cell.index % 7) ? Theme.palette.inkMuted : Theme.palette.ink
                         text: cell.modelData > 0 ? i18n.formatNumber(cell.modelData) : ""
                     }
+
+                    Rectangle {
+                        visible: cell.modelData > 0 && !!root.eventDayMap[root.isoDateForDay(cell.modelData)]
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: 2
+                        width: 4
+                        height: 4
+                        radius: 2
+                        color: cell.today ? Theme.palette.onSignal : Theme.palette.signal
+                    }
                 }
             }
+        }
+
+        Column {
+            visible: root.upcomingEvents.length > 0
+            width: parent.width
+            spacing: Theme.spacing.small
+
+            UiText {
+                role: "eyebrow"
+                text: i18n.tr("UPCOMING EVENTS")
+            }
+
+            Repeater {
+                model: root.upcomingEvents
+
+                delegate: UiDetailRow {
+                    required property var modelData
+
+                    width: parent.width
+                    label: root.eventLabel(modelData)
+                    value: root.eventWhen(modelData)
+                }
+            }
+        }
+
+        UiText {
+            visible: root.sharedEvents.length === 0
+            width: parent.width
+            role: "caption"
+            color: Theme.palette.inkMuted
+            text: i18n.tr("Dates-only view — no shared events configured.")
         }
     }
 }

@@ -185,9 +185,11 @@ Item {
                     text: i18n.tr("CORES")
                 }
 
-                Row {
+                Flow {
                     id: coreRow
 
+                    anchors.left: parent.left
+                    anchors.right: parent.right
                     anchors.top: coresLabel.bottom
                     anchors.topMargin: Theme.spacing.small
                     spacing: Theme.spacing.small

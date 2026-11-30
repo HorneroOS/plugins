@@ -37,7 +37,7 @@ Item {
     readonly property bool analysing: Audio.hasSink && (root.analyseWhen === "always" || (Media.hasPlayer && Media.isPlaying))
     readonly property var raw: root.analysing ? root.sanitize(Audio.spectrum) : []
     readonly property bool sounding: root.raw.some(v => v > 0.01)
-    readonly property bool shown: root.whenSilent === "glyph" || root.sounding || popover.visible
+    readonly property bool shown: root.whenSilent === "glyph" || root.sounding || popover.hostOpen || popover.opened
 
     // Fixed decay of the derived peak-hold ticks, per spectrum sample.
     readonly property real peakDecay: 0.03
@@ -100,11 +100,15 @@ Item {
     }
 
     readonly property var barLevels: root.regroup(root.raw, root.barBands)
-    readonly property var popoverLevels: root.regroup(root.raw, root.popoverBands)
+    readonly property var popoverLevels: (popover.hostOpen || popover.opened) ? root.regroup(root.raw, root.popoverBands) : []
 
     onPopoverLevelsChanged: {
-        const next = [];
         const levels = root.popoverLevels;
+        if (!levels || levels.length === 0) {
+            root.peaks = [];
+            return;
+        }
+        const next = [];
         for (let i = 0; i < levels.length; i++) {
             const held = i < root.peaks.length ? root.peaks[i] : 0;
             next.push(Math.max(levels[i], held - root.peakDecay));
@@ -126,8 +130,8 @@ Item {
 
             variant: "quiet"
             glyph: "chart-bar"
-            tooltipText: root.statusText
-            accessibleName: i18n.tr("Equalizer details")
+            tooltipText: (popover.hostOpen || popover.opened) ? "" : root.statusText
+            accessibleName: i18n.tr("Audio spectrum visualizer")
             onClicked: popover.toggle()
         }
 
@@ -159,7 +163,7 @@ Item {
         id: popover
 
         target: indicator
-        accessibleName: i18n.tr("Equalizer details")
+        accessibleName: i18n.tr("Audio spectrum visualizer")
 
         Column {
             width: 320
@@ -167,7 +171,7 @@ Item {
 
             UiEyebrow {
                 channel: 1
-                text: i18n.tr("Spectrum")
+                text: i18n.tr("Audio spectrum visualizer")
                 context: root.analysing ? i18n.tr("%1 bands").arg(root.popoverLevels.length) : ""
             }
 
@@ -233,7 +237,7 @@ Item {
                 width: parent.width
                 role: "caption"
                 wrapMode: Text.WordWrap
-                text: i18n.tr("This is an analyser: the shell offers extensions no way to retune sound, so there are no equalizer sliders.")
+                text: i18n.tr("Real-time PipeWire/Cava spectrum analyser only (no equalizer sliders). Real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects).")
             }
         }
     }

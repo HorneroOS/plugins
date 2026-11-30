@@ -261,7 +261,7 @@ class Toolbox(unittest.TestCase):
     def test_no_process_no_network_no_eval(self):
         m = json.loads((ROOT / "plugins" / self.P / "manifest.json").read_text())
         self.assertEqual(m["capabilities"]["processCommands"], [])
-        self.assertEqual(m["capabilities"]["networkHosts"], [])
+        self.assertEqual(m["capabilities"]["networkHosts"], ["api.frankfurter.app"])
         code = (ROOT / "plugins" / self.P / "Main.qml").read_text()
         self.assertNotIn("eval(", code)
         self.assertNotIn("Function(", code)

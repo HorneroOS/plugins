@@ -52,17 +52,25 @@ Item {
     }
 
     function refresh() {
-        var days = (Date.now() - knownNewMoon.getTime()) / 86400000;
+        const nowMs = Time.date ? Time.date.getTime() : Date.now();
+        const days = (nowMs - knownNewMoon.getTime()) / 86400000;
         ageDays = ((days % cycleDays) + cycleDays) % cycleDays;
     }
 
     Component.onCompleted: refresh()
+    onVisibleChanged: if (visible)
+        refresh()
 
-    Timer {
-        interval: 3600000
-        repeat: true
-        running: true
-        onTriggered: root.refresh()
+    Subscription {
+        domain: "time"
+    }
+
+    Connections {
+        target: Time
+
+        function onHoursChanged() {
+            root.refresh();
+        }
     }
 
     UiButton {

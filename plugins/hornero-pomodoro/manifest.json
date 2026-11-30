@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-pomodoro",
   "name": "Hornero Pomodoro",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -125,6 +125,10 @@
   },
   "marketplace": {
     "changelog": [
+      {
+        "version": "4.1.1",
+        "notes": "Use UiPopover.hostOpen, keep popover layout horizontal on vertical rails, add hookProc lostExit, and prevent autoStartNext stall."
+      },
       {
         "version": "4.1.0",
         "notes": "Adopt PluginKit 4: hide internal timer persistence keys and add a quick-setting tile"

@@ -84,8 +84,6 @@ Item {
         if (!Power.hasBattery)
             return i18n.tr("No battery");
         let text = showPercentage ? i18n.tr("Battery %1%").arg(clampPercent(Power.percentage)) : i18n.tr("Battery");
-        if (Power.charging)
-            text += " ⚡";
         if (showStateText && stateLabel(Power.stateText) !== "")
             text += " " + stateLabel(Power.stateText);
         if (low)
@@ -148,7 +146,7 @@ Item {
 
             variant: "quiet"
             glyph: root.batteryGlyph()
-            tooltipText: root.statusText
+            tooltipText: (popover.hostOpen || popover.opened) ? "" : root.statusText
             accessibleName: i18n.tr("Battery details")
             onClicked: popover.toggle()
         }
@@ -164,11 +162,6 @@ Item {
             text: i18n.tr("Low")
             tone: "alert"
         }
-    }
-
-    UiTooltip {
-        target: indicator
-        text: root.statusText
     }
 
     UiPopover {
@@ -200,8 +193,7 @@ Item {
 
                 UiStack {
                     width: parent.width
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiChip {
                         visible: root.low
@@ -226,8 +218,7 @@ Item {
 
                 UiStack {
                     width: parent.width
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiMetric {
                         Layout.fillWidth: true
@@ -251,8 +242,7 @@ Item {
 
                 UiStack {
                     width: parent.width
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiMetric {
                         Layout.fillWidth: true

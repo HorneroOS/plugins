@@ -148,7 +148,9 @@ Item {
     // DEVICES-LOGIC-END
 
     readonly property int fitRows: hostAvailableHeight > 0 ? Math.max(1, Math.floor((hostAvailableHeight + 4) / 92)) : 99
-    readonly property var shownRows: arrange(pick(all, includeInternal), sortMode).slice(0, fitRows)
+    readonly property var sortedDevices: arrange(pick(all, includeInternal), sortMode)
+    readonly property var shownRows: sortedDevices.slice(0, fitRows)
+    readonly property int hiddenCount: sortedDevices.length - shownRows.length
     readonly property int lowCount: shownRows.filter(d => d.percent >= 0 && d.percent <= lowPercent && d.state !== "charging").length
 
     property bool pendingRun: false
@@ -206,11 +208,14 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible
+        running: root.visible && Theme.experience !== "gaming"
         onTriggered: root.refresh()
     }
 
-    Component.onCompleted: refresh()
+    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+        refresh()
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming")
+        refresh()
 
     function tone(d) {
         if (d.percent < 0)
@@ -342,6 +347,15 @@ Item {
                     }
                 }
             }
+        }
+
+        UiText {
+            visible: root.hiddenCount > 0
+            width: parent.width
+            role: "caption"
+            horizontalAlignment: Text.AlignHCenter
+            text: i18n.tr("%1 more not shown").arg(root.hiddenCount)
+            color: Theme.palette.inkMuted
         }
     }
 }

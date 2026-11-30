@@ -2,8 +2,8 @@
   "schemaVersion": 3,
   "id": "hornero-moon-phase",
   "name": "Hornero Moon Phase",
-  "version": "3.1.0",
-  "description": "Moon Phase: desktop widget and bar indicator for the approximate moon phase and illumination from the 1.x synodic approximation, plus Desktop Widgets 2.0 size classes, per-display slot display and hide-with-restore. Always labelled approximate.",
+  "version": "3.1.1",
+  "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -34,6 +34,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.1.1",
+        "notes": "Repaint disc on Theme.revision, subscribe to shared Time provider instead of ungated timers, and fix label width."
+      },
       {
         "version": "3.1.0",
         "notes": "Setting: hemisphere, which mirrors the lit side of the disc for the southern hemisphere."
@@ -78,6 +82,9 @@
   "capabilities": {
     "processCommands": [],
     "networkHosts": [],
+    "providers": [
+      "time"
+    ],
     "settings": {
       "showIllumination": {
         "type": "boolean",

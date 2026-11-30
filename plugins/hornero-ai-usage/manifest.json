@@ -3,7 +3,7 @@
   "pluginKit": 5,
   "id": "hornero-ai-usage",
   "name": "Hornero AI Usage",
-  "version": "4.2.5",
+  "version": "4.2.6",
   "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -39,6 +39,7 @@
     "Bar.qml",
     "Agents.qml",
     "UsageData.qml",
+    "UsageStore.js",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -83,6 +84,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "4.2.6",
+        "notes": "Use UiPopover.hostOpen/dismiss, keep popover stacks horizontal, and deduplicate UsageData polling via UsageStore."
+      },
       {
         "version": "4.2.5",
         "notes": "Add missing-executable watchdogs to UsageData processes"

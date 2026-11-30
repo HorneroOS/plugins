@@ -83,8 +83,12 @@ Item {
         root.beatCount += missed;
         root.nextBeatMs += missed * root.beatIntervalMs;
         root.accentBeat = root.accentFirstBeat && (root.beatCount - 1) % Math.max(1, root.beatsPerBar) === 0;
-        root.beatOn = true;
-        flashTimer.restart();
+        if (!Theme.reducedMotion) {
+            root.beatOn = true;
+            flashTimer.restart();
+        } else {
+            root.beatOn = false;
+        }
     }
 
     Component.onCompleted: {
@@ -134,8 +138,7 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 Rectangle {
                     width: 14
@@ -171,8 +174,7 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 UiButton {
                     variant: "quiet"

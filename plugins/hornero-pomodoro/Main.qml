@@ -136,8 +136,7 @@ Item {
             root.hookQueued = mode;
             return;
         }
-        root.hookTarget = mode;
-        hookProc.running = true;
+        root._startHook(mode);
     }
 
     function hookEngage() {
@@ -157,11 +156,41 @@ Item {
             root.hookSet(root.hookPrevious);
     }
 
+    property bool _hookPending: false
+
+    Timer {
+        id: hookLostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._hookPending && !hookProc.running) {
+                root._hookPending = false;
+                if (root.hookQueued.length > 0) {
+                    const q = root.hookQueued;
+                    root.hookQueued = "";
+                    root.hookSet(q);
+                }
+            }
+        }
+    }
+
+    function _startHook(mode: string): void {
+        root.hookTarget = mode;
+        root._hookPending = true;
+        hookProc.running = true;
+    }
+
     Process {
         id: hookProc
 
         command: ["horneroctl", "experience", "set", root.hookTarget]
+        onRunningChanged: if (!running && root._hookPending)
+            hookLostExit.restart()
         onExited: (code, status) => {
+            if (!root._hookPending)
+                return;
+            root._hookPending = false;
+            hookLostExit.stop();
             if (root.hookQueued.length > 0) {
                 const q = root.hookQueued;
                 root.hookQueued = "";
@@ -345,9 +374,9 @@ Item {
     Timer {
         interval: 600
         repeat: true
-        running: root.flashes > 0 && root.visible
+        running: root.flashes > 0
         onTriggered: {
-            root.flashOn = !root.flashOn;
+            root.flashOn = (root.visible && !Theme.reducedMotion) ? !root.flashOn : !root.flashOn;
             if (root.flashOn) {
                 root.flashes -= 1;
                 if (root.flashes <= 0)
@@ -362,7 +391,7 @@ Item {
         variant: root.finished && root.flashOn && !Theme.reducedMotion ? "primary" : "quiet"
         glyph: root.finished ? "bell" : root.onBreak ? "coffee" : "hourglass"
         text: root.finished ? i18n.tr("Done") : root.fmt(root.remainingSeconds)
-        tooltipText: popover.opened ? "" : i18n.tr("Pomodoro: activate for timer controls")
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : i18n.tr("Pomodoro: activate for timer controls")
         accessibleName: root.finished ? i18n.tr("Pomodoro finished") : i18n.tr("Pomodoro, %1, %2 remaining").arg(root.phaseLabel(root.phase)).arg(root.fmt(root.remainingSeconds))
         onClicked: popover.toggle()
     }
@@ -425,8 +454,7 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 UiButton {
                     text: root.finished ? i18n.tr("Next") : root.running ? i18n.tr("Pause") : i18n.tr("Start")

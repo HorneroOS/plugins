@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import Hornero.PluginKit
+import "UsageStore.js" as Store
 
 // Shared data layer for every Agent Deck surface. Consumes ONLY the
 // normalized records from `horneroctl agent usage --json` (schema v2,
@@ -33,6 +34,8 @@ Item {
     property double lastUpdatedMs: 0
     readonly property bool anyOk: root.okCount > 0
 
+    property bool active: true
+    property var _storeCb: null
     property bool _worstSeen: false
     property double _prevWorst: -1
     property string _agentBuffer: ""
@@ -233,9 +236,34 @@ Item {
         return i18n.tr("in %1d %2h").arg(Math.floor(secs / 86400)).arg(Math.round(secs % 86400 / 3600));
     }
 
+    function _syncFromSnapshot(snap: var): void {
+        if (!snap)
+            return;
+        root.records = snap.records;
+        root.okCount = snap.okCount;
+        root.subCount = snap.subCount;
+        root.totalTokensLocal = snap.totalTokensLocal;
+        root.worstPercent = snap.worstPercent;
+        root.worstLabel = snap.worstLabel;
+        root.nextResetUnix = snap.nextResetUnix;
+        root.sourceKind = snap.sourceKind;
+        root.hasData = snap.hasData;
+        root.failed = snap.failed;
+        root.stale = snap.stale;
+        root.loading = false;
+        root.lastUpdatedMs = snap.lastUpdatedMs;
+    }
+
     function refresh(force: bool): void {
+        if (!force && !root.active)
+            return;
         if (agentProc.running || legacyProc.running)
             return;
+        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000 * root._backoff), force)) {
+            if (Store.snapshot)
+                root._syncFromSnapshot(Store.snapshot);
+            return;
+        }
         root._agentBuffer = "";
         root.loading = true;
         root._agentPending = true;
@@ -320,8 +348,12 @@ Item {
         // reaction policy (kind/mode/quiet hours/cooldown/route)
         // still decides whether anything is shown. Unknown quota
         // (worst < 0) can never raise it.
-        if (root._worstSeen && root._prevWorst < root.warningPercent && worst >= root.warningPercent)
+        if (Store.worstSeen && Store.prevWorst < root.warningPercent && worst >= root.warningPercent)
             Companion.react("hornero-ai-usage", "agent.quota", i18n.tr("%1 at %2%").arg(worstText).arg(Math.round(worst)));
+        else if (root._worstSeen && root._prevWorst < root.warningPercent && worst >= root.warningPercent && !Store.worstSeen)
+            Companion.react("hornero-ai-usage", "agent.quota", i18n.tr("%1 at %2%").arg(worstText).arg(Math.round(worst)));
+        Store.prevWorst = worst;
+        Store.worstSeen = true;
         root._prevWorst = worst;
         root._worstSeen = true;
         root.nextResetUnix = nextReset;
@@ -332,6 +364,20 @@ Item {
         root.loading = false;
         root.lastUpdatedMs = Date.now();
         root._backoff = 1;
+        Store.finishFetch({
+            "records": root.records,
+            "okCount": root.okCount,
+            "subCount": root.subCount,
+            "totalTokensLocal": root.totalTokensLocal,
+            "worstPercent": root.worstPercent,
+            "worstLabel": root.worstLabel,
+            "nextResetUnix": root.nextResetUnix,
+            "sourceKind": root.sourceKind,
+            "hasData": root.hasData,
+            "failed": false,
+            "stale": false,
+            "lastUpdatedMs": root.lastUpdatedMs
+        });
     }
 
     function _fail(): void {
@@ -348,6 +394,20 @@ Item {
             root.worstPercent = -1;
             root.failed = true;
         }
+        Store.finishFetch({
+            "records": root.records,
+            "okCount": root.okCount,
+            "subCount": root.subCount,
+            "totalTokensLocal": root.totalTokensLocal,
+            "worstPercent": root.worstPercent,
+            "worstLabel": root.worstLabel,
+            "nextResetUnix": root.nextResetUnix,
+            "sourceKind": root.sourceKind,
+            "hasData": root.hasData,
+            "failed": root.failed,
+            "stale": root.stale,
+            "lastUpdatedMs": root.lastUpdatedMs
+        });
     }
 
     function _parseNormalized(text: string): var {
@@ -410,13 +470,28 @@ Item {
         const stored = String(pluginSettings.value("statsWindow", "30"));
         if (["7", "30", "60", "90", "all"].includes(stored))
             root.statsWindow = stored;
-        refresh(false);
+        root._storeCb = snap => root._syncFromSnapshot(snap);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing)
+            root._syncFromSnapshot(existing);
+        if (root.active && Theme.experience !== "gaming")
+            refresh(false);
+    }
+
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+    }
+
+    onActiveChanged: {
+        if (root.active && Theme.experience !== "gaming")
+            root.refresh(false);
     }
 
     Timer {
         interval: root.refreshSeconds * 1000 * root._backoff
         repeat: true
-        running: true
+        running: root.active && Theme.experience !== "gaming"
         onTriggered: root.refresh(false)
     }
 

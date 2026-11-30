@@ -1,0 +1,225 @@
+"""Regression tests for catalogue hardening fixes and Gaming Essentials plugins."""
+
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PLUGINS = ROOT / "plugins"
+NODE = shutil.which("node")
+
+
+def read(plugin_id: str, filename: str = "Main.qml") -> str:
+    return (PLUGINS / plugin_id / filename).read_text(encoding="utf-8")
+
+
+def run_library_js(exprs: list[str]):
+    src = (PLUGINS / "hornero-game-library" / "LibraryLogic.js").read_text(encoding="utf-8")
+    src = src.replace(".pragma library", "", 1)
+    driver = (
+        "const cases = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));\n"
+        "process.stdout.write(JSON.stringify(cases.map(c => eval(c))));\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp) / "lib.js"
+        cases_file = Path(tmp) / "cases.json"
+        script.write_text(src + "\n" + driver, encoding="utf-8")
+        cases_file.write_text(json.dumps(exprs), encoding="utf-8")
+        out = subprocess.run([NODE, str(script), str(cases_file)], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def run_gaming_hud_js(exprs: list[str]):
+    src = (PLUGINS / "hornero-gaming-hud" / "GamingHudStore.js").read_text(encoding="utf-8")
+    src = src.replace(".pragma library", "", 1)
+    driver = (
+        "const cases = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));\n"
+        "process.stdout.write(JSON.stringify(cases.map(c => eval(c))));\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp) / "hud.js"
+        cases_file = Path(tmp) / "cases.json"
+        script.write_text(src + "\n" + driver, encoding="utf-8")
+        cases_file.write_text(json.dumps(exprs), encoding="utf-8")
+        out = subprocess.run([NODE, str(script), str(cases_file)], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+class HardeningRegressionTests(unittest.TestCase):
+    def test_hosted_bar_popouts_use_host_open_and_dismiss(self):
+        bar_files = (
+            ("hornero-ai-usage", "Bar.qml"),
+            ("hornero-github-stats", "Bar.qml"),
+            ("hornero-countdown", "Main.qml"),
+            ("hornero-equalizer", "Main.qml"),
+            ("hornero-pomodoro", "Main.qml"),
+            ("hornero-studio-audio", "Main.qml"),
+            ("hornero-tailscale", "Bar.qml"),
+            ("hornero-weather", "Bar.qml"),
+            ("hornero-world-clock", "Bar.qml"),
+        )
+        for pid, fname in bar_files:
+            src = read(pid, fname)
+            self.assertIn("popover.hostOpen", src, f"{pid}/{fname}")
+            self.assertNotIn("popover.close()", src, f"{pid}/{fname}")
+            self.assertNotRegex(src, re.compile(r"popover\.visible"), f"{pid}/{fname}")
+        self.assertIn("popover.dismiss()", read("hornero-ai-usage", "Bar.qml"))
+        self.assertIn("popover.dismiss()", read("hornero-github-stats", "Bar.qml"))
+
+    def test_bar_popovers_never_bind_stack_to_host_orientation(self):
+        for pid, fname in (
+            ("hornero-ai-usage", "Bar.qml"),
+            ("hornero-battery", "Main.qml"),
+            ("hornero-countdown", "Main.qml"),
+            ("hornero-metronome", "Main.qml"),
+            ("hornero-microphone", "Main.qml"),
+            ("hornero-now-playing", "Main.qml"),
+            ("hornero-pomodoro", "Main.qml"),
+            ("hornero-volume", "Main.qml"),
+        ):
+            src = read(pid, fname)
+            popover_section = src.split("UiPopover {", 1)[1]
+            self.assertNotIn("root.hostOrientation", popover_section, f"{pid}/{fname}")
+            self.assertNotIn("root.hostCompact", popover_section, f"{pid}/{fname}")
+
+    def test_audit_functional_fixes(self):
+        self.assertIn("UiScrollArea", read("hornero-github-stats", "DevPulse.qml"))
+        self.assertIn("lostExit", read("hornero-git-board", "Main.qml"))
+        self.assertIn("hookLostExit", read("hornero-pomodoro", "Main.qml"))
+        self.assertIn("Theme", read("hornero-moon-phase", "Main.qml"))
+        self.assertIn("onRevisionChanged", read("hornero-moon-phase", "Main.qml"))
+        self.assertIn('domain: "time"', read("hornero-moon-phase", "Main.qml"))
+        self.assertIn('domain: "time"', read("hornero-moon-phase", "Bar.qml"))
+        self.assertNotIn("Timer {", read("hornero-moon-phase", "Main.qml"))
+        self.assertNotIn("Timer {", read("hornero-moon-phase", "Bar.qml"))
+        self.assertIn("Flow {", read("hornero-system-insight", "Main.qml"))
+        self.assertIn("minTempF", read("hornero-weather", "Main.qml"))
+        self.assertIn("yyyy-MM-dd HH:mm", read("hornero-uptime", "Main.qml"))
+        self.assertIn("yyyy-MM-dd HH:mm", read("hornero-uptime", "Dashboard.qml"))
+        self.assertIn('Theme.experience !== "gaming"', read("hornero-device-battery", "Main.qml"))
+        self.assertIn("hostCalendarEvents", read("hornero-calendar", "Main.qml"))
+        self.assertIn("hostCalendarEvents", read("hornero-agenda", "Main.qml"))
+
+    def test_clipboard_opt_in_and_equalizer_visualizer_copy(self):
+        clip_manifest = json.loads(read("hornero-clipboard", "manifest.json"))
+        self.assertFalse(clip_manifest["capabilities"]["settings"]["recording"]["default"])
+        self.assertIn('pluginSettings.value("recording", false) === true', read("hornero-clipboard", "Launcher.qml"))
+        self.assertIn('pluginSettings.value("recording", false) === true', read("hornero-clipboard", "Main.qml"))
+
+        eq_manifest = json.loads(read("hornero-equalizer", "manifest.json"))
+        self.assertEqual(eq_manifest["id"], "hornero-equalizer")
+        self.assertIn("Spectrum Visualizer", eq_manifest["name"])
+        self.assertIn("EasyEffects", eq_manifest["description"])
+
+    def test_shared_stores_prevent_multi_surface_polling_duplication(self):
+        for pid, store in (
+            ("hornero-ai-usage", "UsageStore.js"),
+            ("hornero-github-stats", "GithubStore.js"),
+            ("hornero-studio-audio", "StudioAudioStore.js"),
+            ("hornero-tailscale", "TailscaleStore.js"),
+        ):
+            manifest = json.loads(read(pid, "manifest.json"))
+            self.assertIn(store, manifest["files"], pid)
+            self.assertTrue((PLUGINS / pid / store).is_file(), f"{pid}/{store}")
+
+    def test_gaming_hud_has_no_overlays_notifications_or_gaming_polling(self):
+        for fname in ("Main.qml", "Dashboard.qml", "GamingHudData.qml"):
+            src = read("hornero-gaming-hud", fname)
+            self.assertNotIn("Notifications", src, fname)
+            self.assertNotIn("Companion.react", src, fname)
+            self.assertNotIn("PanelWindow", src, fname)
+        data = read("hornero-gaming-hud", "GamingHudData.qml")
+        self.assertIn("running: root.active && !root.gamingExperience", data)
+
+    def test_game_library_has_no_timers_or_network(self):
+        manifest = json.loads(read("hornero-game-library", "manifest.json"))
+        self.assertEqual(manifest["capabilities"]["networkHosts"], [])
+        for fname in ("Main.qml", "Bar.qml"):
+            src = read("hornero-game-library", fname)
+            self.assertNotIn("Timer {", src, fname)
+            self.assertNotIn("XMLHttpRequest", src, fname)
+
+
+@unittest.skipUnless(NODE, "node is required to execute Gaming Essentials JS logic")
+class GamingEssentialsLogicTests(unittest.TestCase):
+    def test_steam_vdf_and_acf_parsing(self):
+        vdf = '"libraryfolders"\n{\n  "0"\n  {\n    "path" "/home/user/.local/share/Steam"\n  }\n  "1"\n  {\n    "path" "/mnt/games/SteamLibrary"\n  }\n}'
+        acf = '"AppState"\n{\n  "appid" "1245620"\n  "name" "ELDEN RING"\n  "StateFlags" "4"\n  "SizeOnDisk" "53687091200"\n  "UserConfig"\n  {\n    "platform_override_dest" "linux"\n  }\n}'
+        proton_acf = '"AppState"\n{\n  "appid" "228980"\n  "name" "Steamworks Common Redistributables"\n  "StateFlags" "4"\n}'
+        got = run_library_js([
+            f"parseVdfLibraries({json.dumps(vdf)})",
+            f"parseSteamAcf({json.dumps(acf)})",
+            f"parseSteamAcf({json.dumps(proton_acf)})",
+        ])
+        self.assertEqual(got[0], ["/home/user/.local/share/Steam", "/mnt/games/SteamLibrary"])
+        self.assertEqual(got[1]["id"], "1245620")
+        self.assertEqual(got[1]["title"], "ELDEN RING")
+        self.assertEqual(got[1]["store"], "steam")
+        self.assertEqual(got[1]["runtime"], "Proton")
+        self.assertTrue(got[1]["installed"])
+        self.assertIsNone(got[2])
+
+    def test_heroic_lutris_and_safe_launch_uri(self):
+        heroic = json.dumps([
+            {"app_name": "Sugar", "title": "Celeste", "platform": "linux", "is_dlc": False},
+            {"app_name": "Bad;Id", "title": "Invalid", "platform": "windows"},
+        ])
+        lutris = "name: Hollow Knight\ngame_slug: hollow-knight\nrunner: wine\nwine:\n  version: wine-ge-8-26\n"
+        got = run_library_js([
+            f"parseHeroicInstalled({json.dumps(heroic)}, 'legendary')",
+            f"parseLutrisYaml({json.dumps(lutris)}, '/tmp/hollow-knight-1.yml')",
+            "launchUri({store:'steam', id:'1245620'})",
+            "launchUri({store:'steam', id:'bad'})",
+            "launchUri({store:'heroic', id:'Sugar', runner:'legendary'})",
+            "launchUri({store:'lutris', id:'hollow-knight'})",
+            "formatSizeGib(53687091200)",
+        ])
+        self.assertEqual(len(got[0]), 1)
+        self.assertEqual(got[0][0]["title"], "Celeste")
+        self.assertEqual(got[0][0]["runtime"], "Native")
+        self.assertEqual(got[1]["id"], "hollow-knight")
+        self.assertEqual(got[1]["runtime"], "wine-ge-8-26")
+        self.assertEqual(got[2], "steam://rungameid/1245620")
+        self.assertEqual(got[3], "")
+        self.assertEqual(got[4], "heroic://launch/legendary/Sugar")
+        self.assertEqual(got[5], "lutris:rungame/hollow-knight")
+        self.assertEqual(got[6], "50 GiB")
+
+    def test_gaming_hud_parsers(self):
+        upower = (
+            "Device: /org/freedesktop/UPower/devices/gaming_input_pad\n"
+            "  model: DualSense Wireless Controller\n"
+            "  gaming-input\n"
+            "    present: yes\n"
+            "    state: discharging\n"
+            "    percentage: 65%\n"
+            "Device: /org/freedesktop/UPower/devices/mouse_hid\n"
+            "  model: Mouse\n"
+            "  mouse\n"
+            "    present: yes\n"
+            "    percentage: 80%\n"
+        )
+        got = run_gaming_hud_js([
+            "parseGameModeStatus(0, 'gamemode is active\\n')",
+            "parseGameModeStatus(0, 'gamemode is inactive\\n')",
+            "parseGameModeStatus(127, '')",
+            "parseToolVersion(0, 'gamescope version 3.14.2\\n')",
+            "parseToolVersion(0, 'v0.7.2\\n')",
+            f"parseControllers({json.dumps(upower)})",
+        ])
+        self.assertEqual(got[0], {"available": True, "active": True})
+        self.assertEqual(got[1], {"available": True, "active": False})
+        self.assertEqual(got[2], {"available": False, "active": False})
+        self.assertEqual(got[3], "3.14.2")
+        self.assertEqual(got[4], "0.7.2")
+        self.assertEqual(len(got[5]), 1)
+        self.assertEqual(got[5][0]["model"], "DualSense Wireless Controller")
+        self.assertEqual(got[5][0]["percent"], 65)
+
+
+if __name__ == "__main__":
+    unittest.main()

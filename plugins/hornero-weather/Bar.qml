@@ -47,7 +47,7 @@ Item {
         glyph: !Weather.locationConfigured || !Weather.ready ? "cloud-off" : root.sunIndicator ? "sunset" : "cloud"
         // Glyph plus the temperature; without data the glyph and tooltip say so.
         text: Weather.locationConfigured && Weather.ready && !root.hostCompact && root.hostOrientation !== "vertical" ? (root.sunIndicator ? i18n.tr("%1 / %2").arg(Weather.sunrise).arg(Weather.sunset) : Weather.temp) : ""
-        tooltipText: popover.opened ? "" : (!Weather.locationConfigured ? i18n.tr("Weather: set a location in Settings") : Weather.ready ? i18n.tr("Weather %1: activate for details").arg(Weather.temp) : i18n.tr("Weather: activate for details"))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : (!Weather.locationConfigured ? i18n.tr("Weather: set a location in Settings") : Weather.ready ? i18n.tr("Weather %1: activate for details").arg(Weather.temp) : i18n.tr("Weather: activate for details"))
         accessibleName: i18n.tr("Weather details")
         onClicked: popover.toggle()
     }

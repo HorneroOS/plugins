@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import Hornero.PluginKit
+import "TailscaleStore.js" as Store
 
 // Hornero Tailscale: dashboard card showing Tailscale VPN state, tailnet IP,
 // active exit node, online peers, and a connect/disconnect toggle.
@@ -50,6 +51,7 @@ Item {
     property string buffer: ""
     property bool _statusPending: false
     property bool _togglePending: false
+    property var _storeCb: null
 
     readonly property bool isConnected: backendState === "Running"
 
@@ -121,9 +123,19 @@ Item {
         return "neutral";
     }
 
-    function refresh(): void {
+    function _applyStore(ok: bool, rawText: string): void {
+        root.failed = !(ok && root.parseStatus(rawText));
+        root.loaded = true;
+    }
+
+    function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
             return;
+        if (!Store.canStartFetch(Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force)) {
+            if (Store.lastRaw.length > 0)
+                root._applyStore(true, Store.lastRaw);
+            return;
+        }
         buffer = "";
         _statusPending = true;
         statusProc.running = true;
@@ -147,11 +159,12 @@ Item {
                 root._statusPending = false;
                 root.failed = true;
                 root.loaded = true;
+                Store.finishFetch(false, "");
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
                 root.busy = false;
-                root.refresh();
+                root.refresh(true);
             }
         }
     }
@@ -172,12 +185,10 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
-            if (code === 0 && root.parseStatus(root.buffer)) {
-                root.failed = false;
-            } else {
-                root.failed = true;
-            }
+            const ok = code === 0 && root.parseStatus(root.buffer);
+            root.failed = !ok;
             root.loaded = true;
+            Store.finishFetch(ok, ok ? root.buffer : "");
         }
     }
 
@@ -192,7 +203,7 @@ Item {
                 return;
             root._togglePending = false;
             root.busy = false;
-            root.refresh();
+            root.refresh(true);
         }
     }
 
@@ -200,12 +211,23 @@ Item {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        onTriggered: root.refresh(false)
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
-        refresh()
-    Component.onCompleted: refresh()
+        refresh(false)
+    Component.onCompleted: {
+        root._storeCb = (ok, raw) => root._applyStore(ok, raw);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing.length > 0)
+            root._applyStore(true, existing);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+    }
 
     UiCard {
         id: card
@@ -265,7 +287,7 @@ Item {
                         glyph: "refresh"
                         tooltipText: i18n.tr("Refresh Tailscale status")
                         accessibleName: i18n.tr("Refresh Tailscale status")
-                        onClicked: root.refresh()
+                        onClicked: root.refresh(true)
                     }
                 }
 

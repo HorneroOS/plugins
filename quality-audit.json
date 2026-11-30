@@ -1672,6 +1672,104 @@
         "reviewer": "not yet reviewed graphically",
         "date": "2026-11-26"
       }
+    },
+    {
+      "id": "hornero-game-library",
+      "classification": "needs-upgrade",
+      "valueProposition": "Local-only, read-only game discovery across Steam, Heroic (Epic/GOG/Amazon), and Lutris with Proton/runtime hints, search filter, and safe URI launching.",
+      "nativeOverlap": "No native shell equivalent; complements Control Center Apps with game store manifest discovery.",
+      "dimensions": {
+        "tooltips": {
+          "status": "pass",
+          "note": "Interactive controls carry PluginKit tooltipText (static probe)."
+        },
+        "accessibility": {
+          "status": "pass",
+          "note": "UiCard, UiButton, UiTextField, UiScrollArea, and UiPopover carry accessibleName/Accessible.name (static probe)."
+        },
+        "translation": {
+          "status": "pass",
+          "note": "All literals via PluginKit Translations; es catalog declared and complete for tr() literals (static probe)."
+        },
+        "settings": {
+          "status": "pass",
+          "note": "Typed showSteam/showHeroic/showLutris/maxResults settings declared and read via PluginKit Settings (static probe)."
+        },
+        "themeTokens": {
+          "status": "pass",
+          "note": "PluginKit Theme tokens only (static probe)."
+        },
+        "orientation": {
+          "status": "unverified",
+          "note": "Bar popover uses horizontal UiStack; not yet captured in a live shell."
+        },
+        "loadingErrorStates": {
+          "status": "pass",
+          "note": "Explicit scanning loading state and clean empty states for missing launchers or unmatched filters."
+        },
+        "performance": {
+          "status": "pass",
+          "note": "Zero background polling timers and zero network calls; scans local manifests on demand only."
+        },
+        "screenshots": {
+          "status": "fail",
+          "note": "No screenshot yet: graphical review pending; no placeholder is shipped."
+        }
+      },
+      "issue": "https://github.com/HorneroOS/plugins/issues/107",
+      "graphicalReview": {
+        "reviewer": "not yet reviewed graphically",
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "hornero-gaming-hud",
+      "classification": "needs-upgrade",
+      "valueProposition": "Gaming workstation readiness indicator and dashboard card for GameMode, Gamescope, MangoHud, connected UPower controller batteries, and Gaming experience toggle.",
+      "nativeOverlap": "No native shell equivalent for GameMode/Gamescope/MangoHud readiness; uses native Power facade for profile and horneroctl for Gaming experience mode.",
+      "dimensions": {
+        "tooltips": {
+          "status": "pass",
+          "note": "Interactive controls carry PluginKit tooltipText (static probe)."
+        },
+        "accessibility": {
+          "status": "pass",
+          "note": "UiCard, UiButton, UiActionRow, and UiPopover carry accessibleName/Accessible.name (static probe)."
+        },
+        "translation": {
+          "status": "pass",
+          "note": "All literals via PluginKit Translations; es catalog declared and complete for tr() literals (static probe)."
+        },
+        "settings": {
+          "status": "pass",
+          "note": "Typed showTools/showControllers/refreshSeconds settings declared and read via PluginKit Settings (static probe)."
+        },
+        "themeTokens": {
+          "status": "pass",
+          "note": "PluginKit Theme tokens only (static probe)."
+        },
+        "orientation": {
+          "status": "unverified",
+          "note": "Bar popover uses horizontal UiStack; not yet captured in a live shell."
+        },
+        "loadingErrorStates": {
+          "status": "pass",
+          "note": "Explicit loading state, missing-tool fallback labels, and empty controller state with lostExit watchdogs."
+        },
+        "performance": {
+          "status": "pass",
+          "note": "Shared GamingHudStore deduplicates bar/dashboard checks; polling is paused while hidden or in Gaming mode with zero overlays or notifications."
+        },
+        "screenshots": {
+          "status": "fail",
+          "note": "No screenshot yet: graphical review pending; no placeholder is shipped."
+        }
+      },
+      "issue": "https://github.com/HorneroOS/plugins/issues/107",
+      "graphicalReview": {
+        "reviewer": "not yet reviewed graphically",
+        "date": "2026-11-29"
+      }
     }
   ]
 }

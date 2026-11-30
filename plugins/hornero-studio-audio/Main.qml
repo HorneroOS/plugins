@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import Hornero.PluginKit
+import "StudioAudioStore.js" as Store
 
 // Studio Audio 2.0 bar surface (primary): a compact indicator for
 // the Studio audio mode and Temporary Performance state, read from
@@ -29,6 +30,7 @@ Item {
     property bool available: false
     property string buffer: ""
     property bool _modePending: false
+    property var _storeCb: null
 
     readonly property bool showWhenUnavailable: pluginSettings.value("showWhenUnavailable", true) !== false
     readonly property bool shown: available || showWhenUnavailable
@@ -52,12 +54,26 @@ Item {
         return i18n.tr("Unknown mode");
     }
 
-    function refresh(): void {
-        if (!modeProc.running) {
-            root.buffer = "";
-            root._modePending = true;
-            modeProc.running = true;
+    function _applySnap(snap: var): void {
+        if (!snap)
+            return;
+        root.loaded = snap.loaded;
+        root.available = snap.available;
+        root.mode = snap.mode;
+        root.performance = snap.performance;
+    }
+
+    function refresh(force: bool): void {
+        if (modeProc.running)
+            return;
+        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
+            if (Store.snapshot)
+                root._applySnap(Store.snapshot);
+            return;
         }
+        root.buffer = "";
+        root._modePending = true;
+        modeProc.running = true;
     }
 
     function finishMode(code: int): void {
@@ -70,6 +86,7 @@ Item {
             root.available = false;
             root.mode = "";
             root.performance = false;
+            Store.finishFetch({ loaded: true, available: false, mode: "", performance: false });
             return;
         }
         try {
@@ -83,9 +100,25 @@ Item {
             root.mode = "";
             root.performance = false;
         }
+        Store.finishFetch({ loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: {
+        root._storeCb = snap => root._applySnap(snap);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing)
+            root._applySnap(existing);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+    }
+
+    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+        refresh(false)
 
     Subscription {
         domain: "audio"
@@ -116,8 +149,8 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        running: (root.visible || popover.hostOpen || popover.opened) && Theme.experience !== "gaming"
+        onTriggered: root.refresh(false)
     }
 
     Process {
@@ -158,7 +191,7 @@ Item {
             variant: "quiet"
             // One native icon per mode; the mode name lives in the tooltip.
             glyph: root.modeGlyph()
-            tooltipText: popover.opened ? "" : root.statusText
+            tooltipText: (popover.hostOpen || popover.opened) ? "" : root.statusText
             accessibleName: i18n.tr("Studio audio details")
             onClicked: popover.toggle()
         }
@@ -247,7 +280,7 @@ Item {
                 glyph: "refresh"
                 text: i18n.tr("Refresh")
                 accessibleName: i18n.tr("Refresh studio mode")
-                onClicked: root.refresh()
+                onClicked: root.refresh(true)
             }
         }
     }

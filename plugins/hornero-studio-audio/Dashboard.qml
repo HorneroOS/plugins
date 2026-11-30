@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import Hornero.PluginKit
+import "StudioAudioStore.js" as Store
 
 // Studio Audio 2.0 dashboard surface: the card form of the bar
 // popover — Studio mode and Temporary Performance from the typed
@@ -26,6 +27,7 @@ Item {
     property bool available: false
     property string buffer: ""
     property bool _modePending: false
+    property var _storeCb: null
 
     readonly property int refreshSeconds: {
         const value = Number(pluginSettings.value("refreshSeconds", 60));
@@ -45,12 +47,26 @@ Item {
         return i18n.tr("Unknown mode");
     }
 
-    function refresh(): void {
-        if (!modeProc.running) {
-            root.buffer = "";
-            root._modePending = true;
-            modeProc.running = true;
+    function _applySnap(snap: var): void {
+        if (!snap)
+            return;
+        root.loaded = snap.loaded;
+        root.available = snap.available;
+        root.mode = snap.mode;
+        root.performance = snap.performance;
+    }
+
+    function refresh(force: bool): void {
+        if (modeProc.running)
+            return;
+        if (!Store.canStartFetch(Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force)) {
+            if (Store.snapshot)
+                root._applySnap(Store.snapshot);
+            return;
         }
+        root.buffer = "";
+        root._modePending = true;
+        modeProc.running = true;
     }
 
     function finishMode(code: int): void {
@@ -63,6 +79,7 @@ Item {
             root.available = false;
             root.mode = "";
             root.performance = false;
+            Store.finishFetch({ loaded: true, available: false, mode: "", performance: false });
             return;
         }
         try {
@@ -76,9 +93,22 @@ Item {
             root.mode = "";
             root.performance = false;
         }
+        Store.finishFetch({ loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: {
+        root._storeCb = snap => root._applySnap(snap);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing)
+            root._applySnap(existing);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+    }
 
     Subscription {
         domain: "audio"
@@ -110,11 +140,11 @@ Item {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        onTriggered: root.refresh(false)
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
-        refresh()
+        refresh(false)
 
     Process {
         id: modeProc
@@ -211,7 +241,7 @@ Item {
                 text: i18n.tr("Refresh")
                 tooltipText: i18n.tr("Reload studio mode")
                 accessibleName: i18n.tr("Refresh studio mode")
-                onClicked: root.refresh()
+                onClicked: root.refresh(true)
             }
         }
     }

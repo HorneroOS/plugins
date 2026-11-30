@@ -34,6 +34,8 @@ Item {
 
     UsageData {
         id: usage
+
+        active: (root.visible && (usage.lastUpdatedMs === 0 || usage.anyOk)) || popover.hostOpen || popover.opened
     }
 
     readonly property var current: {
@@ -52,7 +54,7 @@ Item {
         variant: "quiet"
         glyph: "robot"
         text: root.hostCompact || root.hostOrientation === "vertical" ? "" : usage.worstPercent >= 0 ? "%1 %".arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.formatNumber(usage.subCount > 0 ? usage.subCount : usage.okCount)
-        tooltipText: popover.opened ? "" : (usage.worstPercent >= 0 ? i18n.tr("Agent quotas: tightest is %1 at %2%. Activate for details.").arg(usage.worstLabel).arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage: activate for provider details"))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : (usage.worstPercent >= 0 ? i18n.tr("Agent quotas: tightest is %1 at %2%. Activate for details.").arg(usage.worstLabel).arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage: activate for provider details"))
         accessibleName: usage.worstPercent >= 0 ? i18n.tr("Agent quotas, tightest %1 percent used").arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage details")
         onClicked: popover.toggle()
     }
@@ -99,9 +101,9 @@ Item {
                 message: i18n.tr("AI usage is unavailable.")
             }
 
-            UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+            Flow {
+                width: parent.width
+                spacing: Theme.spacing.smaller
 
                 Repeater {
                     model: usage.sortedRecords
@@ -123,9 +125,9 @@ Item {
                 width: parent.width
                 spacing: Theme.spacing.small
 
-                UiStack {
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                Flow {
+                    width: parent.width
+                    spacing: Theme.spacing.smaller
 
                     UiText {
                         role: "body"
@@ -207,7 +209,7 @@ Item {
                 tooltipText: i18n.tr("Open the full Agents dashboard")
                 accessibleName: i18n.tr("Open Agents dashboard")
                 onClicked: {
-                    popover.close();
+                    popover.dismiss();
                     navProc.running = true;
                 }
             }
