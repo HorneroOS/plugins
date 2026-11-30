@@ -20,9 +20,10 @@ Item {
     property string hostSurface: "dashboardTab"
 
     readonly property int viewportCap: hostAvailableHeight > 0 ? hostAvailableHeight : Screen.height > 0 ? Math.max(320, Screen.height - 220) : 760
+    readonly property int scrollHeight: Math.min(root.viewportCap, Math.max(240, col.implicitHeight))
 
     implicitWidth: hostAvailableWidth > 0 ? Math.min(1180, hostAvailableWidth) : 968
-    implicitHeight: col.implicitHeight
+    implicitHeight: scroll.height
 
     Translations {
         id: i18n
@@ -34,6 +35,19 @@ Item {
         id: pulse
 
         active: root.visible
+        includeAgent: true
+    }
+
+    property bool _openPending: false
+
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._openPending && !openProc.running)
+                root._openPending = false;
+        }
     }
 
     Process {
@@ -42,20 +56,31 @@ Item {
         property string target: ""
 
         command: ["xdg-open", target]
+        onRunningChanged: if (!running && root._openPending)
+            lostExit.restart()
+        onExited: root._openPending = false
     }
 
     function openItem(url: string): void {
         if (/^https:\/\//.test(url)) {
             openProc.target = url;
+            root._openPending = true;
             openProc.running = true;
         }
     }
 
-    Column {
-        id: col
+    UiScrollArea {
+        id: scroll
 
         width: parent.width
-        spacing: Theme.spacing.normal
+        height: root.scrollHeight
+        accessibleName: i18n.tr("Dev Pulse")
+
+        Column {
+            id: col
+
+            width: scroll.width - 8
+            spacing: Theme.spacing.normal
 
         UiStack {
             width: parent.width
@@ -365,6 +390,7 @@ Item {
             width: parent.width
             role: "caption"
             text: i18n.tr("Coverage: GitHub contributions recognized over the selected window, plus search totals by actual event date.")
+        }
         }
     }
 }

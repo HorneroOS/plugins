@@ -20,7 +20,7 @@ Item {
     readonly property string widgetContext: root.recording ? i18n.tr("Recording") : i18n.tr("Paused")
     readonly property int contentWidth: hostAvailableWidth > 0 ? hostAvailableWidth : 380
 
-    readonly property bool recording: pluginSettings.value("recording", true) !== false
+    readonly property bool recording: pluginSettings.value("recording", false) === true
     readonly property int retentionMinutes: Math.max(0, Math.min(1440, Math.floor(Number(pluginSettings.value("retentionMinutes", 60))) || 0))
     property int held: History.count()
 
@@ -56,7 +56,7 @@ Item {
         spacing: Theme.spacing.smaller
 
         UiChip {
-            text: root.recording ? i18n.tr("Recording text only") : i18n.tr("Paused: nothing is recorded")
+            text: root.recording ? i18n.tr("Recording text only (opt-in)") : i18n.tr("Off (opt-in): nothing is recorded")
             glyph: "clipboard"
             tone: root.recording ? "live" : "neutral"
         }
@@ -77,7 +77,7 @@ Item {
             width: parent.width
             role: "caption"
             wrapMode: Text.WordWrap
-            text: i18n.tr("In memory only: never written to disk, erased when the shell restarts. Search it from the launcher with >clipboard.")
+            text: i18n.tr("Local-only opt-in recording: off by default, kept in memory only, never written to disk, and erased when the shell restarts. Hornero's built-in >clip owns >clipboard when active.")
         }
 
         Row {
@@ -85,9 +85,9 @@ Item {
 
             UiButton {
                 glyph: root.recording ? "player-pause" : "player-play"
-                text: root.recording ? i18n.tr("Pause") : i18n.tr("Resume")
-                tooltipText: root.recording ? i18n.tr("Stop recording the clipboard") : i18n.tr("Start recording the clipboard")
-                accessibleName: root.recording ? i18n.tr("Pause clipboard recording") : i18n.tr("Resume clipboard recording")
+                text: root.recording ? i18n.tr("Pause") : i18n.tr("Start recording")
+                tooltipText: root.recording ? i18n.tr("Stop recording the clipboard") : i18n.tr("Opt in to record copied text in local memory")
+                accessibleName: root.recording ? i18n.tr("Pause clipboard recording") : i18n.tr("Enable opt-in clipboard recording")
                 onClicked: pluginSettings.setValue("recording", !root.recording)
             }
 

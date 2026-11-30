@@ -2,8 +2,8 @@
   "schemaVersion": 3,
   "id": "hornero-agenda",
   "name": "Hornero Agenda",
-  "version": "3.0.3",
-  "description": "A desktop widget of date facts (day, ISO week, quarter, day of year, days remaining) with a year partition bar, from the shared time provider. Dates only; no events source.",
+  "version": "3.0.4",
+  "description": "Desktop widget of date facts (day, ISO week, quarter, day of year, days remaining, year progress) and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (dates-only fallback when none are configured).",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -31,6 +31,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.0.4",
+        "notes": "Support optional shared calendar events with graceful dates-only fallback."
+      },
       {
         "version": "3.0.3",
         "notes": "Remove events-source limitation note from widget body"

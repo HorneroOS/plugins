@@ -105,7 +105,7 @@ class StabilityGuardTests(unittest.TestCase):
         main = read_plugin("hornero-weather", "Main.qml")
         self.assertIn('typeof Weather.forecast.length === "number"', main)
         bar = read_plugin("hornero-weather", "Bar.qml")
-        self.assertIn('popover.opened ? "" :', bar)
+        self.assertIn('(popover.hostOpen || popover.opened) ? "" :', bar)
         self.assertIn('root.hostOrientation !== "vertical"', bar)
 
     def test_process_exits_and_queue_handlers_guard_state(self):
@@ -127,7 +127,7 @@ class StabilityGuardTests(unittest.TestCase):
 
         ai_bar = read_plugin("hornero-ai-usage", "Bar.qml")
         self.assertIn('root.hostOrientation === "vertical"', ai_bar)
-        self.assertIn('popover.opened ? "" :', ai_bar)
+        self.assertIn('(popover.hostOpen || popover.opened) ? "" :', ai_bar)
 
         gb = read_plugin("hornero-git-board")
         self.assertIn("if (!root.current)", gb)

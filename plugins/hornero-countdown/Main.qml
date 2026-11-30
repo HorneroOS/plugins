@@ -201,7 +201,7 @@ Item {
     Timer {
         interval: 100
         repeat: true
-        running: root.swRunning && (root.visible || popover.opened)
+        running: root.swRunning && (root.visible || popover.hostOpen || popover.opened)
         onTriggered: root.swSync()
     }
 
@@ -218,7 +218,7 @@ Item {
         variant: root.finished && root.flashOn && !Theme.reducedMotion ? "primary" : "quiet"
         glyph: root.showStopwatch ? "clock" : "hourglass"
         text: root.showStopwatch ? root.swFmt(root.swElapsedMs, root.showTenths && !root.hostCompact) : root.finished ? i18n.tr("DONE") : root.fmt(root.remainingSeconds)
-        tooltipText: popover.opened ? "" : i18n.tr("Timers: activate for countdown and stopwatch")
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : i18n.tr("Timers: activate for countdown and stopwatch")
         accessibleName: root.showStopwatch ? i18n.tr("Stopwatch %1").arg(root.swFmt(root.swElapsedMs, root.showTenths)) : root.finished ? i18n.tr("Countdown finished") : i18n.tr("Countdown %1 remaining").arg(root.fmt(root.remainingSeconds))
         onClicked: popover.toggle()
     }
@@ -258,8 +258,7 @@ Item {
 
             UiStack {
                 width: parent.width
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 UiMetric {
                     Layout.fillWidth: true
@@ -282,8 +281,7 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 Repeater {
                     model: [5, 10, 25]
@@ -301,8 +299,7 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 UiButton {
                     text: root.running ? i18n.tr("Pause") : i18n.tr("Start")
@@ -328,8 +325,7 @@ Item {
 
                 UiStack {
                     width: parent.width
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiMetric {
                         Layout.fillWidth: true
@@ -346,8 +342,7 @@ Item {
                 }
 
                 UiStack {
-                    orientation: root.hostOrientation
-                    compact: root.hostCompact
+                    orientation: "horizontal"
 
                     UiButton {
                         text: root.swRunning ? i18n.tr("Pause") : root.swElapsedMs > 0 ? i18n.tr("Resume") : i18n.tr("Start")

@@ -70,6 +70,8 @@ CATEGORIES = {
     "hornero-emoji": "utilities",
     "hornero-equalizer": "media",
     "hornero-forge-board": "developer",
+    "hornero-game-library": "gaming",
+    "hornero-gaming-hud": "gaming",
     "hornero-git-board": "developer",
     "hornero-github-stats": "developer",
     "hornero-metronome": "productivity",

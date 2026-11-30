@@ -564,3 +564,23 @@ capabilities:
     inspiration_notes: "First-party HorneroOS plugin written for this catalogue; pure-JS timezone converter with working-hour overlap for distributed teams. No upstream code is copied."
     hornero_equivalent: "plugins/hornero-elsewhen"
     status: implemented
+  - id: hornero-game-library
+    name: Hornero Game Library
+    category: gaming
+    origin: {project: HorneroOS/plugins, url: "https://github.com/HorneroOS/plugins", license: MIT}
+    classification: hornero-original
+    license_status: verified
+    license_evidence: plugins/hornero-game-library/LICENSE
+    inspiration_notes: "First-party HorneroOS plugin written for this catalogue; read-only on-demand local manifest scanner for Steam, Heroic, and Lutris with safe URI launch. No upstream code is copied."
+    hornero_equivalent: "plugins/hornero-game-library"
+    status: implemented
+  - id: hornero-gaming-hud
+    name: Hornero Gaming Readiness
+    category: gaming
+    origin: {project: HorneroOS/plugins, url: "https://github.com/HorneroOS/plugins", license: MIT}
+    classification: hornero-original
+    license_status: verified
+    license_evidence: plugins/hornero-gaming-hud/LICENSE
+    inspiration_notes: "First-party HorneroOS plugin written for this catalogue; checks GameMode, Gamescope, MangoHud, and UPower controller batteries outside Gaming mode with zero overlays or notifications. No upstream code is copied."
+    hornero_equivalent: "plugins/hornero-gaming-hud"
+    status: implemented

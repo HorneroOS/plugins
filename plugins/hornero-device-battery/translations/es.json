@@ -15,6 +15,7 @@
   "UPS": "UPS",
   "Display": "Pantalla",
   "CHARGING": "CARGANDO",
+  "Device battery checks paused in Gaming mode.": "La consulta de batería de dispositivos está pausada en modo Gaming.",
   "FULL": "COMPLETA",
   "LOW": "BAJA",
   "IN USE": "EN USO",
@@ -23,5 +24,6 @@
   "Asking UPower…": "Consultando a UPower…",
   "No wireless devices report a battery. Pair a controller, mouse or headset and it will appear here.": "Ningún dispositivo inalámbrico informa batería. Emparejá un control, mouse o auriculares y aparecerá acá.",
   "%1 at %2 percent, %3": "%1 al %2 por ciento, %3",
+  "%1 more not shown": "%1 más sin mostrar",
   "%1, %2": "%1, %2"
 }

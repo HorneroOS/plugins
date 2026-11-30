@@ -182,6 +182,8 @@ Item {
     }
 
     property var collected: []
+    property bool _statusPending: false
+    property bool _logPending: false
 
     function next(): void {
         if (queue.length === 0) {
@@ -194,6 +196,7 @@ Item {
         };
         queue = queue.slice(1);
         buffer = "";
+        _statusPending = true;
         statusProc.running = true;
     }
 
@@ -202,10 +205,48 @@ Item {
         next();
     }
 
+    function _failCurrentStatus(): void {
+        if (!root.current) {
+            root.next();
+            return;
+        }
+        const path = root.current.path;
+        const failedEntry = root.parseStatus("");
+        failedEntry.path = path;
+        failedEntry.name = root.baseName(path);
+        failedEntry.error = true;
+        failedEntry.commit = "";
+        failedEntry.when = "";
+        root.finish(failedEntry);
+    }
+
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._statusPending && !statusProc.running) {
+                root._statusPending = false;
+                root._failCurrentStatus();
+            }
+            if (root._logPending && !logProc.running) {
+                root._logPending = false;
+                const entry = root.pending;
+                root.pending = null;
+                if (!entry)
+                    root.next();
+                else
+                    root.finish(entry);
+            }
+        }
+    }
+
     Process {
         id: statusProc
 
         command: ["git", "-c", "core.fsmonitor=false", "--no-optional-locks", "-C", root.current ? root.current.path : "/", "status", "--porcelain=v2", "--branch", "--untracked-files=normal"]
+        onRunningChanged: if (!running && root._statusPending)
+            lostExit.restart()
 
         stdout: SplitParser {
             onRead: data => {
@@ -213,19 +254,16 @@ Item {
             }
         }
         onExited: (code, status) => {
+            if (!root._statusPending)
+                return;
+            root._statusPending = false;
             if (!root.current) {
                 root.next();
                 return;
             }
             const path = root.current.path;
             if (code !== 0) {
-                const failedEntry = root.parseStatus("");
-                failedEntry.path = path;
-                failedEntry.name = root.baseName(path);
-                failedEntry.error = true;
-                failedEntry.commit = "";
-                failedEntry.when = "";
-                root.finish(failedEntry);
+                root._failCurrentStatus();
                 return;
             }
             const entry = root.parseStatus(root.buffer);
@@ -237,6 +275,7 @@ Item {
             if (root.showLastCommit) {
                 root.pending = entry;
                 root.buffer = "";
+                root._logPending = true;
                 logProc.running = true;
             } else {
                 root.finish(entry);
@@ -250,6 +289,8 @@ Item {
         id: logProc
 
         command: ["git", "-c", "core.fsmonitor=false", "--no-optional-locks", "-C", root.current ? root.current.path : "/", "log", "-1", "--format=%s%x09%cr"]
+        onRunningChanged: if (!running && root._logPending)
+            lostExit.restart()
 
         stdout: SplitParser {
             onRead: data => {
@@ -257,6 +298,9 @@ Item {
             }
         }
         onExited: (code, status) => {
+            if (!root._logPending)
+                return;
+            root._logPending = false;
             const entry = root.pending;
             root.pending = null;
             if (!entry) {

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import Hornero.PluginKit
+import "TailscaleStore.js" as Store
 
 // Hornero Tailscale bar pill: compact VPN status indicator with a popover for
 // active exit node, tailnet IP, peer summary, and connect/disconnect toggle.
@@ -44,6 +45,9 @@ Item {
     property string buffer: ""
     property bool _statusPending: false
     property bool _togglePending: false
+    property bool _waitingFollowUp: false
+    property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
 
     readonly property bool isConnected: backendState === "Running"
 
@@ -86,9 +90,31 @@ Item {
         return true;
     }
 
-    function refresh(): void {
+    function _applyStore(snap: var, followUp: bool): void {
+        if (snap && snap.hasResult && !root._waitingFollowUp) {
+            root.failed = !(snap.ok && root.parseStatus(snap.raw));
+            root.loaded = true;
+        }
+        if (followUp && root._waitingFollowUp) {
+            root._waitingFollowUp = false;
+            root.refresh(true);
+        }
+    }
+
+    function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
             return;
+        const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force);
+        if (gate === "queued") {
+            root._waitingFollowUp = true;
+            return;
+        }
+        if (gate !== "start") {
+            if (Store.hasResult)
+                root._applyStore(Store.snapshot(), false);
+            return;
+        }
+        root._waitingFollowUp = false;
         buffer = "";
         _statusPending = true;
         statusProc.running = true;
@@ -112,11 +138,12 @@ Item {
                 root._statusPending = false;
                 root.failed = true;
                 root.loaded = true;
+                Store.finishFetch(root._ownerId, false, "");
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
                 root.busy = false;
-                root.refresh();
+                root.refresh(true);
             }
         }
     }
@@ -137,8 +164,10 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
-            root.failed = !(code === 0 && root.parseStatus(root.buffer));
+            const ok = code === 0 && root.parseStatus(root.buffer);
+            root.failed = !ok;
             root.loaded = true;
+            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "");
         }
     }
 
@@ -153,18 +182,32 @@ Item {
                 return;
             root._togglePending = false;
             root.busy = false;
-            root.refresh();
+            root.refresh(true);
         }
     }
 
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        running: (root.visible || popover.hostOpen || popover.opened) && Theme.experience !== "gaming"
+        onTriggered: root.refresh(false)
     }
 
-    Component.onCompleted: refresh()
+    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+        refresh(false)
+    Component.onCompleted: {
+        root._storeCb = (snap, followUp) => root._applyStore(snap, followUp);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing && existing.hasResult)
+            root._applyStore(existing, false);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
+    }
 
     UiButton {
         id: indicator
@@ -172,7 +215,7 @@ Item {
         variant: "quiet"
         glyph: root.isConnected ? "shield-lock" : "shield"
         text: root.hostCompact ? "" : (root.failed ? i18n.tr("VPN") : root.isConnected ? (root.exitNodeName.length > 0 ? root.exitNodeName : i18n.tr("VPN On")) : i18n.tr("VPN Off"))
-        tooltipText: popover.opened ? "" : (root.isConnected ? i18n.tr("Tailscale connected") : i18n.tr("Tailscale disconnected"))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : (root.isConnected ? i18n.tr("Tailscale connected") : i18n.tr("Tailscale disconnected"))
         accessibleName: root.isConnected ? i18n.tr("Tailscale connected") : i18n.tr("Tailscale disconnected")
         onClicked: popover.toggle()
     }
@@ -255,7 +298,7 @@ Item {
                         glyph: "refresh"
                         tooltipText: i18n.tr("Refresh Tailscale status")
                         accessibleName: i18n.tr("Refresh Tailscale status")
-                        onClicked: root.refresh()
+                        onClicked: root.refresh(true)
                     }
                 }
             }

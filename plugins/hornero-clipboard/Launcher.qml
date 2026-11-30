@@ -16,16 +16,22 @@ import Hornero.PluginKit
 // entirely. The host's launcher contract copies the row you pick with
 // wl-copy (docs/LAUNCHER.md "Several rows").
 //
-// This entrypoint is loaded for as long as the extension is enabled and
-// owns the watcher, so one recorder serves the launcher, the card and the
-// commands.
+// Opt-in privacy contract (README.md): recording defaults to OFF (`recording: false`)
+// and requires explicit user opt-in before ever spawning `wl-paste --watch`.
+// History lives in memory only (History.js), never on disk, never logged, and is
+// erased on shell restart, on disable and by the Clear command. When enabled,
+// `wl-paste --watch` wakes the extension on a clipboard change; it reads the
+// offer's type list first and records text only, skipping offers that a password
+// manager marks secret and anything over your length limit or containing one of
+// your excluded words. Note: Hornero Shell's built-in clipboard manager (`>clip`)
+// owns the `>clipboard` launcher prefix when active.
 Item {
     id: root
 
     property string query: ""
     readonly property var results: root.buildRows(root.query, root.tick)
 
-    readonly property bool recording: pluginSettings.value("recording", true) !== false
+    readonly property bool recording: pluginSettings.value("recording", false) === true
     readonly property int maxEntries: Math.max(5, Math.min(100, Math.floor(Number(pluginSettings.value("maxEntries", 25))) || 25))
     readonly property int retentionMinutes: Math.max(0, Math.min(1440, Math.floor(Number(pluginSettings.value("retentionMinutes", 60))) || 0))
     readonly property int maxChars: Math.max(50, Math.min(20000, Math.floor(Number(pluginSettings.value("maxChars", 2000))) || 2000))

@@ -3,8 +3,8 @@
   "pluginKit": 4,
   "id": "hornero-clipboard",
   "name": "Hornero Clipboard",
-  "version": "1.0.0",
-  "description": "Private clipboard history for the launcher (>clipboard): text only, kept in memory and never written to disk, skips password-manager secrets, with retention, size and excluded-word limits you control. Pause, resume and clear are commands.",
+  "version": "1.0.1",
+  "description": "Opt-in local clipboard history (off by default): text only, kept in memory and never written to disk, skips password-manager secrets. When built-in >clip owns >clipboard, search is inactive; pause, resume and clear stay available as commands.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -74,6 +74,10 @@
     },
     "changelog": [
       {
+        "version": "1.0.1",
+        "notes": "Require explicit opt-in (recording defaults false) before spawning wl-paste --watch and clarify local-only privacy copy."
+      },
+      {
         "version": "1.0.0",
         "notes": "Initial release: >clipboard launcher provider (several rows, Enter copies), in-memory text history with retention, size and excluded-word limits, password-manager secrets skipped, pause/resume/clear commands. Needs the Hornero Shell with multi-row launcher results and PluginKit 4 commands."
       }
@@ -97,8 +101,8 @@
     "settings": {
       "recording": {
         "type": "boolean",
-        "default": true,
-        "description": "Record copied text while the extension is enabled. Off stops the wl-paste watcher entirely."
+        "default": false,
+        "description": "Opt-in: record copied text in memory while enabled. Off by default; turning on starts the local wl-paste watcher."
       },
       "maxEntries": {
         "type": "integer",

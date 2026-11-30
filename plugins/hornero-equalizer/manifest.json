@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
   "id": "hornero-equalizer",
-  "name": "Hornero Equalizer",
-  "version": "1.0.0",
-  "description": "A live spectrum analyser for the bar and its popover over the shell's real PipeWire spectrum. Honest by design: an analyser, not a sound filter; it draws nothing while nothing plays and holds the analyser only while a player is playing.",
+  "name": "Hornero Spectrum Visualizer",
+  "version": "1.0.1",
+  "description": "Real-time PipeWire/Cava audio spectrum visualizer for the bar and its popover. Visual bars only (not a DSP equalizer); real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects). Holds the analyser only while playing.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -27,6 +27,10 @@
       "minShellVersion": "1.3.0"
     },
     "changelog": [
+      {
+        "version": "1.0.1",
+        "notes": "Clarify copy as Real-Time Audio Spectrum Visualizer (not DSP EQ), fix UiPopover.hostOpen, and gate peak math when closed."
+      },
       {
         "version": "1.0.0",
         "notes": "Initial release: bar equalizer bars and a popover analyser over Audio.spectrum, peak-hold ticks derived from the real samples, spectrum lease held only while a player is playing by default."

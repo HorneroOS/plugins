@@ -27,6 +27,8 @@ Item {
 
     UsageData {
         id: usage
+
+        active: root.visible
     }
 
     // Status/freshness wording lives on UsageData (one code path).

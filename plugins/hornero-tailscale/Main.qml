@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import Hornero.PluginKit
+import "TailscaleStore.js" as Store
 
 // Hornero Tailscale: dashboard card showing Tailscale VPN state, tailnet IP,
 // active exit node, online peers, and a connect/disconnect toggle.
@@ -50,6 +51,9 @@ Item {
     property string buffer: ""
     property bool _statusPending: false
     property bool _togglePending: false
+    property bool _waitingFollowUp: false
+    property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
 
     readonly property bool isConnected: backendState === "Running"
 
@@ -121,9 +125,31 @@ Item {
         return "neutral";
     }
 
-    function refresh(): void {
+    function _applyStore(snap: var, followUp: bool): void {
+        if (snap && snap.hasResult && !root._waitingFollowUp) {
+            root.failed = !(snap.ok && root.parseStatus(snap.raw));
+            root.loaded = true;
+        }
+        if (followUp && root._waitingFollowUp) {
+            root._waitingFollowUp = false;
+            root.refresh(true);
+        }
+    }
+
+    function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
             return;
+        const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force);
+        if (gate === "queued") {
+            root._waitingFollowUp = true;
+            return;
+        }
+        if (gate !== "start") {
+            if (Store.hasResult)
+                root._applyStore(Store.snapshot(), false);
+            return;
+        }
+        root._waitingFollowUp = false;
         buffer = "";
         _statusPending = true;
         statusProc.running = true;
@@ -147,11 +173,12 @@ Item {
                 root._statusPending = false;
                 root.failed = true;
                 root.loaded = true;
+                Store.finishFetch(root._ownerId, false, "");
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
                 root.busy = false;
-                root.refresh();
+                root.refresh(true);
             }
         }
     }
@@ -172,12 +199,10 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
-            if (code === 0 && root.parseStatus(root.buffer)) {
-                root.failed = false;
-            } else {
-                root.failed = true;
-            }
+            const ok = code === 0 && root.parseStatus(root.buffer);
+            root.failed = !ok;
             root.loaded = true;
+            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "");
         }
     }
 
@@ -192,7 +217,7 @@ Item {
                 return;
             root._togglePending = false;
             root.busy = false;
-            root.refresh();
+            root.refresh(true);
         }
     }
 
@@ -200,12 +225,24 @@ Item {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        onTriggered: root.refresh(false)
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
-        refresh()
-    Component.onCompleted: refresh()
+        refresh(false)
+    Component.onCompleted: {
+        root._storeCb = (snap, followUp) => root._applyStore(snap, followUp);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing && existing.hasResult)
+            root._applyStore(existing, false);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
+    }
 
     UiCard {
         id: card
@@ -265,7 +302,7 @@ Item {
                         glyph: "refresh"
                         tooltipText: i18n.tr("Refresh Tailscale status")
                         accessibleName: i18n.tr("Refresh Tailscale status")
-                        onClicked: root.refresh()
+                        onClicked: root.refresh(true)
                     }
                 }
 

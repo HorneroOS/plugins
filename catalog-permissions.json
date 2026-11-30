@@ -14,12 +14,12 @@
     },
     "hornero-clipboard": {
       "program:wl-paste": {
-        "en": "Reads the text on your clipboard with wl-paste and watches it for changes, to build the history.",
-        "es": "Lee el texto del portapapeles con wl-paste y lo vigila para detectar cambios y armar el historial."
+        "en": "Opt-in only (off by default): reads text on your clipboard with wl-paste and watches it for changes when you explicitly enable recording.",
+        "es": "Solo con autorización explícita (apagado por defecto): lee el texto del portapapeles con wl-paste y lo vigila cuando activás el registro."
       },
       "program:echo": {
-        "en": "Used only as the change signal for wl-paste --watch; it prints the word changed and nothing else.",
-        "es": "Se usa solo como aviso de cambio para wl-paste --watch; imprime la palabra changed y nada más."
+        "en": "Used only as the change signal for wl-paste --watch when opt-in recording is enabled; it prints the word changed and nothing else.",
+        "es": "Se usa solo como aviso de cambio para wl-paste --watch cuando el registro opcional está activo; imprime la palabra changed y nada más."
       }
     },
     "hornero-containers": {
@@ -106,6 +106,48 @@
       "program:tailscale": {
         "en": "Runs tailscale status --json to show connection state, tailnet IP, active exit node and online peers, and tailscale up/down when you click Connect or Disconnect.",
         "es": "Ejecuta tailscale status --json para mostrar el estado de conexión, IP de tailnet, nodo de salida activo y pares en línea, y tailscale up/down cuando hacés clic en Conectar o Desconectar."
+      }
+    },
+    "hornero-toolbox": {
+      "network:api.frankfurter.app": {
+        "en": "Optional daily currency conversion: connects to api.frankfurter.app only when you explicitly click Refresh rates in the Currency tab, and caches rates locally.",
+        "es": "Conversión opcional de monedas: se conecta a api.frankfurter.app únicamente cuando hacés clic en Actualizar tasas en la pestaña Moneda y guarda caché local."
+      }
+    },
+    "hornero-game-library": {
+      "program:find": {
+        "en": "Finds local Steam, Heroic, and Lutris game manifest files on demand (read-only).",
+        "es": "Busca archivos de manifiesto locales de Steam, Heroic y Lutris a pedido (solo lectura)."
+      },
+      "program:head": {
+        "en": "Reads the headers of discovered local Steam and Lutris game manifests (read-only).",
+        "es": "Lee los encabezados de los manifiestos locales descubiertos de Steam y Lutris (solo lectura)."
+      },
+      "program:xdg-open": {
+        "en": "Launches the game you choose using its validated steam://, heroic://, or lutris: URI.",
+        "es": "Inicia el juego que elegís usando su URI validado steam://, heroic:// o lutris:."
+      }
+    },
+    "hornero-gaming-hud": {
+      "program:gamemoded": {
+        "en": "Checks Feral GameMode status with gamemoded -s (read-only; paused when hidden or in Gaming mode).",
+        "es": "Consulta el estado de Feral GameMode con gamemoded -s (solo lectura; pausado cuando está oculto o en modo Gaming)."
+      },
+      "program:gamescope": {
+        "en": "Checks if Gamescope is installed with gamescope --version (read-only).",
+        "es": "Comprueba si Gamescope está instalado con gamescope --version (solo lectura)."
+      },
+      "program:mangohud": {
+        "en": "Checks if MangoHud is installed with mangohud --version (read-only).",
+        "es": "Comprueba si MangoHud está instalado con mangohud --version (solo lectura)."
+      },
+      "program:upower": {
+        "en": "Reads connected game controller battery levels with upower -d (read-only; paused when hidden or in Gaming mode).",
+        "es": "Lee el nivel de batería de controles de juego conectados con upower -d (solo lectura; pausado cuando está oculto o en modo Gaming)."
+      },
+      "program:horneroctl": {
+        "en": "Switches the shell between Everyday and Gaming experience modes when you click the Gaming mode toggle.",
+        "es": "Alterna el shell entre las experiencias Everyday y Gaming cuando activás el botón de modo Gaming."
       }
     }
   }

@@ -1,0 +1,165 @@
+import QtQuick
+import QtQuick.Layouts
+import Hornero.PluginKit
+
+// Hornero Gaming Readiness (dashboard surface): workstation readiness
+// card for GameMode, Gamescope, MangoHud, controllers, and Gaming mode.
+Item {
+    id: root
+
+    property string hostOrientation: "horizontal"
+    property string hostEdge: "none"
+    property string hostSurface: "dashboard"
+    property int hostAvailableWidth: 0
+    property int hostAvailableHeight: 0
+    property bool hostCompact: false
+    property string hostScreenName: ""
+
+    readonly property int contentWidth: hostAvailableWidth > 0 ? Math.min(420, hostAvailableWidth) : 360
+
+    implicitWidth: contentWidth
+    implicitHeight: card.implicitHeight
+
+    Subscription {
+        domain: "power"
+    }
+
+    Translations {
+        id: i18n
+
+        pluginId: "hornero-gaming-hud"
+    }
+
+    GamingHudData {
+        id: hud
+
+        active: root.visible && !hud.gamingExperience
+    }
+
+    UiCard {
+        id: card
+
+        anchors.fill: parent
+        title: i18n.tr("Gaming Readiness")
+        glyph: "device-gamepad"
+        channel: 14
+        Accessible.name: i18n.tr("Gaming Readiness")
+
+        Column {
+            width: parent.width
+            spacing: Theme.spacing.small
+
+            RowLayout {
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiChip {
+                    text: hud.gamingExperience ? i18n.tr("GAMING MODE") : i18n.tr("READY")
+                    tone: hud.gamingExperience ? "signal" : "neutral"
+                }
+
+                Item {
+                    Layout.fillWidth: true
+                }
+
+                UiButton {
+                    variant: hud.gamingExperience ? "secondary" : "primary"
+                    glyph: "device-gamepad"
+                    enabled: !hud.switchingExperience
+                    text: hud.gamingExperience ? i18n.tr("Exit Gaming") : i18n.tr("Gaming Mode")
+                    tooltipText: hud.gamingExperience ? i18n.tr("Return to Everyday experience") : i18n.tr("Switch shell to Gaming experience")
+                    accessibleName: hud.gamingExperience ? i18n.tr("Exit Gaming experience") : i18n.tr("Enter Gaming experience")
+                    onClicked: hud.toggleGamingExperience()
+                }
+
+                UiButton {
+                    variant: "quiet"
+                    glyph: "refresh"
+                    tooltipText: i18n.tr("Check gaming tools and controllers now")
+                    accessibleName: i18n.tr("Refresh gaming readiness")
+                    onClicked: hud.refresh(true)
+                }
+            }
+
+            UiState {
+                visible: !hud.loaded && !hud.gamingExperience
+                width: parent.width
+                kind: "loading"
+                message: i18n.tr("Checking gaming stack…")
+            }
+
+            Column {
+                visible: hud.showTools && hud.loaded
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("GameMode")
+                    value: !hud.gameModeAvailable ? i18n.tr("Not installed") : (hud.gameModeActive ? i18n.tr("Active") : i18n.tr("Available"))
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: "Gamescope"
+                    value: hud.gamescopeVersion.length > 0 ? hud.gamescopeVersion : i18n.tr("Not installed")
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: "MangoHud"
+                    value: hud.mangohudVersion.length > 0 ? hud.mangohudVersion : i18n.tr("Not installed")
+                }
+            }
+
+            UiDetailRow {
+                visible: Power.profile !== ""
+                width: parent.width
+                label: i18n.tr("Power profile")
+                value: Power.profile
+            }
+
+            Column {
+                visible: hud.showControllers && hud.loaded
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiText {
+                    role: "eyebrow"
+                    text: i18n.tr("CONTROLLERS")
+                }
+
+                UiState {
+                    visible: hud.controllers.length === 0
+                    width: parent.width
+                    kind: "empty"
+                    glyph: "device-gamepad"
+                    message: i18n.tr("No wireless controllers reporting battery right now.")
+                }
+
+                Repeater {
+                    model: hud.controllers
+
+                    UiMeterRow {
+                        required property var modelData
+
+                        width: parent.width
+                        label: modelData.model.length > 0 ? modelData.model : i18n.tr("Game controller")
+                        labelWidth: 150
+                        value: modelData.percent >= 0 ? modelData.percent / 100 : 0
+                        valueText: modelData.percent >= 0 ? (modelData.percent + "%") : i18n.tr("Connected")
+                        threshold: 1.01
+                    }
+                }
+            }
+
+            UiText {
+                width: parent.width
+                role: "caption"
+                wrapMode: Text.WordWrap
+                color: Theme.palette.inkMuted
+                text: i18n.tr("Zero overlays and zero background polling while Gaming mode is active or hidden.")
+            }
+        }
+    }
+}

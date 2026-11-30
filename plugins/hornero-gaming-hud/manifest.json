@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 3,
+  "pluginKit": 3,
+  "id": "hornero-gaming-hud",
+  "name": "Hornero Gaming Readiness",
+  "version": "1.0.0",
+  "description": "Gaming workstation readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers with battery, and Gaming mode toggle. Zero overlays, notifications, or polling while hidden or in Gaming mode.",
+  "author": "HorneroOS contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/HorneroOS/plugins",
+  "entrypoint": "Main.qml",
+  "placement": "bar",
+  "surfaces": {
+    "bar": {
+      "entrypoint": "Main.qml",
+      "section": "status"
+    },
+    "dashboard": {
+      "entrypoint": "Dashboard.qml",
+      "size": "standard",
+      "category": "Gaming"
+    }
+  },
+  "translations": {
+    "sourceLocale": "en",
+    "locales": [
+      "es"
+    ],
+    "directory": "translations"
+  },
+  "marketplace": {
+    "compatibility": {
+      "minShellVersion": "1.3.0"
+    },
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "notes": "Initial release: on-demand and non-gaming readiness view for GameMode, Gamescope, MangoHud, UPower game controllers, power profile, and Gaming experience toggle, with zero overlays, zero notifications, and zero polling in Gaming mode."
+      }
+    ]
+  },
+  "files": [
+    "Main.qml",
+    "Dashboard.qml",
+    "GamingHudData.qml",
+    "GamingHudStore.js",
+    "README.md",
+    "LICENSE",
+    "translations/es.json"
+  ],
+  "capabilities": {
+    "processCommands": [
+      "gamemoded",
+      "gamescope",
+      "mangohud",
+      "upower",
+      "horneroctl"
+    ],
+    "networkHosts": [],
+    "providers": [
+      "power"
+    ],
+    "settings": {
+      "showTools": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show GameMode, Gamescope, and MangoHud availability rows."
+      },
+      "showControllers": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show connected game controllers and battery levels from UPower."
+      },
+      "refreshSeconds": {
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 600,
+        "description": "Seconds between readiness checks when visible outside Gaming mode. Always paused during Gaming mode or while hidden."
+      }
+    }
+  }
+}

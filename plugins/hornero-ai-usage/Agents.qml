@@ -47,6 +47,8 @@ Item {
 
     UsageData {
         id: usage
+
+        active: root.visible
     }
 
     Column {

@@ -3,7 +3,7 @@
   "pluginKit": 5,
   "id": "hornero-github-stats",
   "name": "Hornero Dev Pulse",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -39,6 +39,7 @@
     "Bar.qml",
     "DevPulse.qml",
     "GithubData.qml",
+    "GithubStore.js",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -96,6 +97,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "1.0.6",
+        "notes": "Wrap DevPulse in UiScrollArea, use UiPopover.hostOpen/dismiss, add openProc lostExit, and deduplicate polling via GithubStore."
+      },
       {
         "version": "1.0.5",
         "notes": "Respect hostAvailableWidth in dashboard card and add missing-executable watchdogs to GithubData"

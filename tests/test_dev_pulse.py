@@ -102,7 +102,7 @@ class DevPulseContractTests(unittest.TestCase):
     def test_vertical_bar_and_safe_combo_activation(self):
         bar = read("Bar.qml")
         self.assertIn('root.hostOrientation === "vertical"', bar)
-        self.assertIn('popover.opened ? "" :', bar)
+        self.assertIn('(popover.hostOpen || popover.opened) ? "" :', bar)
         self.assertIn('role: "subtitle"', bar)
         page = read("DevPulse.qml")
         self.assertIn("if (index >= 0 && index < windows.length)", page)

@@ -110,14 +110,27 @@ Item {
         return i18n.tr("Unavailable today");
     }
 
+    readonly property bool useFahrenheit: String(Weather.temp || "").indexOf("°F") >= 0
+
+    function entryTemps(entry) {
+        if (!entry)
+            return null;
+        if (root.useFahrenheit && entry.minTempF !== undefined && entry.maxTempF !== undefined)
+            return { min: Number(entry.minTempF), max: Number(entry.maxTempF), unit: "°F" };
+        if (entry.minTempC !== undefined && entry.maxTempC !== undefined)
+            return { min: Number(entry.minTempC), max: Number(entry.maxTempC), unit: "°C" };
+        return null;
+    }
+
     function forecastLine(entry) {
         if (!entry)
             return "";
         const parts = [];
         if (entry.date)
             parts.push(String(entry.date));
-        if (entry.minTempC !== undefined && entry.maxTempC !== undefined)
-            parts.push(String(entry.minTempC) + "°C / " + String(entry.maxTempC) + "°C");
+        const t = entryTemps(entry);
+        if (t && isFinite(t.min) && isFinite(t.max))
+            parts.push(String(t.min) + t.unit + " / " + String(t.max) + t.unit);
         return parts.join("  ");
     }
 
@@ -126,18 +139,20 @@ Item {
         const count = Math.min(root.forecastDays, entries.length);
         let low = null;
         let high = null;
+        let unit = root.useFahrenheit ? "°F" : "°C";
         for (let i = 0; i < count; i++) {
-            const entry = entries[i];
-            if (!entry)
+            const t = entryTemps(entries[i]);
+            if (!t)
                 continue;
-            if (entry.minTempC !== undefined && isFinite(Number(entry.minTempC)))
-                low = low === null ? Number(entry.minTempC) : Math.min(low, Number(entry.minTempC));
-            if (entry.maxTempC !== undefined && isFinite(Number(entry.maxTempC)))
-                high = high === null ? Number(entry.maxTempC) : Math.max(high, Number(entry.maxTempC));
+            unit = t.unit;
+            if (isFinite(t.min))
+                low = low === null ? t.min : Math.min(low, t.min);
+            if (isFinite(t.max))
+                high = high === null ? t.max : Math.max(high, t.max);
         }
         if (low === null || high === null)
             return i18n.tr("Unavailable");
-        return String(low) + "°C / " + String(high) + "°C";
+        return String(low) + unit + " / " + String(high) + unit;
     }
 
     UiCard {

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import Hornero.PluginKit
+import "TailscaleStore.js" as Store
 
 // Quick-setting tile (PluginKit 4): reports Tailscale VPN state and toggles
 // tailscale up/down from Utilities quick toggles.
@@ -18,6 +19,9 @@ Item {
     property string buffer: ""
     property bool _statusPending: false
     property bool _togglePending: false
+    property bool _waitingFollowUp: false
+    property var _storeCb: null
+    readonly property int _ownerId: Store.nextOwnerId()
 
     Translations {
         id: i18n
@@ -59,9 +63,35 @@ Item {
         return true;
     }
 
-    function refresh(): void {
+    function _applyStore(snap: var, followUp: bool): void {
+        if (snap && snap.hasResult && !root._waitingFollowUp) {
+            root.failed = !(snap.ok && root.parseStatus(snap.raw));
+            root.loaded = true;
+            if (!root._togglePending && !toggleProc.running && !root._statusPending && !statusProc.running)
+                root.busy = false;
+        }
+        if (followUp && root._waitingFollowUp) {
+            root._waitingFollowUp = false;
+            root.refresh(true);
+        }
+    }
+
+    function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
             return;
+        const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force);
+        if (gate === "queued") {
+            root._waitingFollowUp = true;
+            return;
+        }
+        if (gate !== "start") {
+            if (Store.hasResult)
+                root._applyStore(Store.snapshot(), false);
+            else if (!root._togglePending && !toggleProc.running && !root._statusPending && !statusProc.running)
+                root.busy = false;
+            return;
+        }
+        root._waitingFollowUp = false;
         buffer = "";
         _statusPending = true;
         statusProc.running = true;
@@ -86,11 +116,12 @@ Item {
                 root.failed = true;
                 root.loaded = true;
                 root.busy = false;
+                Store.finishFetch(root._ownerId, false, "");
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
-                root.refresh();
-                if (!root._statusPending)
+                root.refresh(true);
+                if (!root._statusPending && !root._waitingFollowUp)
                     root.busy = false;
             }
         }
@@ -111,9 +142,11 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
-            root.failed = !(code === 0 && root.parseStatus(root.buffer));
+            const ok = code === 0 && root.parseStatus(root.buffer);
+            root.failed = !ok;
             root.loaded = true;
             root.busy = false;
+            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "");
         }
     }
 
@@ -127,8 +160,8 @@ Item {
             if (!root._togglePending)
                 return;
             root._togglePending = false;
-            root.refresh();
-            if (!root._statusPending)
+            root.refresh(true);
+            if (!root._statusPending && !root._waitingFollowUp)
                 root.busy = false;
         }
     }
@@ -137,10 +170,22 @@ Item {
         interval: root.refreshSeconds * 1000
         repeat: true
         running: root.visible && Theme.experience !== "gaming"
-        onTriggered: root.refresh()
+        onTriggered: root.refresh(false)
     }
 
     onVisibleChanged: if (visible && Theme.experience !== "gaming")
-        refresh()
-    Component.onCompleted: refresh()
+        refresh(false)
+    Component.onCompleted: {
+        root._storeCb = (snap, followUp) => root._applyStore(snap, followUp);
+        const existing = Store.subscribe(root._storeCb);
+        if (existing && existing.hasResult)
+            root._applyStore(existing, false);
+        if (root.visible && Theme.experience !== "gaming")
+            refresh(false);
+    }
+    Component.onDestruction: {
+        if (root._storeCb)
+            Store.unsubscribe(root._storeCb);
+        Store.releaseOwner(root._ownerId);
+    }
 }

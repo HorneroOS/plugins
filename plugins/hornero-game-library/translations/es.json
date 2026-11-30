@@ -1,0 +1,20 @@
+{
+  "%1 installed locally (manifest scan cap reached) · on-demand scan only, no network.": "%1 instalados localmente (se alcanzó el límite de escaneo de manifiestos) · escaneo solo a pedido, sin red.",
+  "%1 installed locally · on-demand scan only, no network.": "%1 instalados localmente · escaneo solo a pedido, sin red.",
+  "All": "Todos",
+  "Filter by %1": "Filtrar por %1",
+  "Filter installed games": "Filtrar juegos instalados",
+  "Filter installed games…": "Filtrar juegos instalados…",
+  "Game Library": "Biblioteca de Juegos",
+  "Game Library: quick launch installed games": "Biblioteca de Juegos: lanzamiento rápido de juegos instalados",
+  "Installed games": "Juegos instalados",
+  "Launch": "Jugar",
+  "Launch %1": "Iniciar %1",
+  "Launch %1 via %2": "Iniciar %1 con %2",
+  "No installed games match your filter.": "Ningún juego instalado coincide con tu filtro.",
+  "No local games found. Install games via Steam, Heroic, or Lutris, then refresh.": "No se encontraron juegos locales. Instalá juegos con Steam, Heroic o Lutris y actualizá.",
+  "Reads local Steam, Heroic, and Lutris files on demand only.": "Lee archivos locales de Steam, Heroic y Lutris solo a pedido.",
+  "Rescan game library": "Volver a escanear biblioteca",
+  "Rescan local game manifests": "Volver a escanear manifiestos locales",
+  "Scanning local Steam, Heroic, and Lutris manifests…": "Escaneando manifiestos locales de Steam, Heroic y Lutris…"
+}

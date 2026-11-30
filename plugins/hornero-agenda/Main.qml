@@ -21,6 +21,7 @@ Item {
     property int hostAvailableWidth: 0
     property int hostAvailableHeight: 0
     property string hostScreenName: ""
+    property var hostCalendarEvents: null
 
     readonly property string widgetTitle: i18n.tr("Agenda")
     readonly property string widgetContext: i18n.formatDateTime(Time.date, "yyyy")
@@ -76,6 +77,65 @@ Item {
     readonly property int doy: dayOfYearFields(localYear, localMonth, localDay)
     readonly property int diy: daysInYearFields(localYear)
     readonly property var iso: isoWeekFields(localYear, localMonth, localDay)
+
+    function _toEventArray(raw) {
+        if (!raw || typeof raw.length !== "number")
+            return [];
+        const out = [];
+        for (let i = 0; i < raw.length; i++) {
+            const ev = raw[i];
+            if (ev && typeof ev === "object")
+                out.push(ev);
+        }
+        return out;
+    }
+
+    function _pad2(n) {
+        return n < 10 ? "0" + String(n) : String(n);
+    }
+
+    function eventDateKey(ev) {
+        if (!ev)
+            return "";
+        if (typeof ev.date === "string" && ev.date.length >= 10)
+            return ev.date.slice(0, 10);
+        if (typeof ev.start === "string" && ev.start.length >= 10)
+            return ev.start.slice(0, 10);
+        if (typeof ev.startMs === "number" && isFinite(ev.startMs)) {
+            const d = new Date(ev.startMs);
+            return String(d.getFullYear()) + "-" + _pad2(d.getMonth() + 1) + "-" + _pad2(d.getDate());
+        }
+        return "";
+    }
+
+    readonly property var sharedEvents: {
+        const fromHost = _toEventArray(root.hostCalendarEvents);
+        if (fromHost.length > 0)
+            return fromHost;
+        return _toEventArray(typeof Time.events !== "undefined" ? Time.events : null);
+    }
+
+    readonly property var upcomingEvents: {
+        const todayIso = String(root.localYear) + "-" + _pad2(root.localMonth + 1) + "-" + _pad2(root.localDay);
+        return root.sharedEvents.filter(ev => {
+            const k = root.eventDateKey(ev);
+            return k === "" || k >= todayIso;
+        }).slice(0, 4);
+    }
+
+    function eventLabel(ev) {
+        return String((ev && (ev.title || ev.summary || ev.name)) || i18n.tr("Event"));
+    }
+
+    function eventWhen(ev) {
+        if (!ev)
+            return "";
+        const time = typeof ev.time === "string" ? ev.time : (typeof ev.startTime === "string" ? ev.startTime : "");
+        const day = root.eventDateKey(ev);
+        if (day && time)
+            return day + " " + time;
+        return time || day || "";
+    }
 
     Column {
         id: column
@@ -165,6 +225,37 @@ Item {
             used: root.doy
             usedLabel: i18n.tr("%1% of the year elapsed").arg(i18n.formatNumber(Math.round(100 * root.doy / root.diy)))
             Accessible.name: i18n.tr("Year progress")
+        }
+
+        Column {
+            visible: root.upcomingEvents.length > 0
+            width: parent.width
+            spacing: Theme.spacing.small
+
+            UiText {
+                role: "eyebrow"
+                text: i18n.tr("UPCOMING EVENTS")
+            }
+
+            Repeater {
+                model: root.upcomingEvents
+
+                delegate: UiDetailRow {
+                    required property var modelData
+
+                    width: parent.width
+                    label: root.eventLabel(modelData)
+                    value: root.eventWhen(modelData)
+                }
+            }
+        }
+
+        UiText {
+            visible: root.sharedEvents.length === 0
+            width: parent.width
+            role: "caption"
+            color: Theme.palette.inkMuted
+            text: i18n.tr("Dates-only view — no shared events configured.")
         }
     }
 }

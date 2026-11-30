@@ -30,6 +30,7 @@ Item {
     property bool accentBeat: false
     property real nextBeatMs: 0
     property int beatCount: 0
+    readonly property int beatInBar: root.beatCount > 0 ? ((root.beatCount - 1) % Math.max(1, root.beatsPerBar)) + 1 : 0
     readonly property real beatIntervalMs: 60000 / Math.max(1, root.bpm)
 
     implicitWidth: indicator.implicitWidth
@@ -83,8 +84,12 @@ Item {
         root.beatCount += missed;
         root.nextBeatMs += missed * root.beatIntervalMs;
         root.accentBeat = root.accentFirstBeat && (root.beatCount - 1) % Math.max(1, root.beatsPerBar) === 0;
-        root.beatOn = true;
-        flashTimer.restart();
+        if (!Theme.reducedMotion) {
+            root.beatOn = true;
+            flashTimer.restart();
+        } else {
+            root.beatOn = false;
+        }
     }
 
     Component.onCompleted: {
@@ -134,10 +139,10 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 Rectangle {
+                    visible: !Theme.reducedMotion
                     width: 14
                     height: 14
                     radius: Theme.rounding.small
@@ -145,6 +150,14 @@ Item {
                     border.width: 1
                     border.color: Theme.palette.ruleStrong
                     Accessible.name: root.beatOn ? i18n.tr("Metronome beat on") : i18n.tr("Metronome beat off")
+                }
+
+                UiText {
+                    visible: root.running && root.beatInBar > 0
+                    role: "value"
+                    color: Theme.reducedMotion && root.accentBeat ? Theme.palette.phosphor : Theme.palette.ink
+                    text: i18n.tr("Beat %1/%2").arg(i18n.formatNumber(root.beatInBar)).arg(i18n.formatNumber(root.beatsPerBar))
+                    Accessible.name: i18n.tr("Beat %1 of %2").arg(i18n.formatNumber(root.beatInBar)).arg(i18n.formatNumber(root.beatsPerBar))
                 }
 
                 UiMetric {
@@ -171,8 +184,7 @@ Item {
             }
 
             UiStack {
-                orientation: root.hostOrientation
-                compact: root.hostCompact
+                orientation: "horizontal"
 
                 UiButton {
                     variant: "quiet"

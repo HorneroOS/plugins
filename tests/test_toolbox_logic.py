@@ -40,7 +40,8 @@ class Structure(unittest.TestCase):
     def test_logic_block_present(self):
         block = toolbox_block()
         for fn in ("calcText", "convertUnit", "convertDecText", "convertHexText",
-                   "parseHex", "daysBetweenText", "formatJsonText", "transformText"):
+                   "parseHex", "daysBetweenText", "formatJsonText", "transformText",
+                   "currencyCodes", "parseCurrencyCache", "convertCurrencyText"):
             self.assertIn(f"function {fn}", block)
 
 
@@ -87,6 +88,28 @@ class ToolboxOracle(unittest.TestCase):
         self.assertEqual(got[3]["text"], '{"a":1}')
         self.assertEqual(got[4], "HOLA MUNDO")
         self.assertEqual(got[5], 3)
+
+    def test_currency_cache_and_conversion(self):
+        payload = json.dumps({
+            "date": "2026-11-29",
+            "fetchedAtMs": 1_000_000,
+            "rates": {"USD": 1.10, "GBP": 0.85},
+        })
+        got = run_node([
+            f"parseCurrencyCache({json.dumps(payload)}, 1005000)",
+            f"parseCurrencyCache({json.dumps(payload)}, 90000000)",
+            "parseCurrencyCache('bad-json', 1000)",
+            "convertCurrencyText('100', 'USD', 'EUR', {EUR: 1, USD: 1.1}, 2)",
+            "convertCurrencyText('100', 'USD', 'GBP', {EUR: 1, USD: 1.1, GBP: 0.88}, 2)",
+            "convertCurrencyText('', 'USD', 'EUR', {EUR: 1, USD: 1.1}, 2)",
+        ])
+        self.assertTrue(got[0]["ok"])
+        self.assertFalse(got[0]["stale"])
+        self.assertTrue(got[1]["stale"])
+        self.assertFalse(got[2]["ok"])
+        self.assertEqual(got[3], {"ok": True, "text": "90.91 EUR"})
+        self.assertEqual(got[4], {"ok": True, "text": "80 GBP"})
+        self.assertFalse(got[5]["ok"])
 
 
 if __name__ == "__main__":

@@ -28,6 +28,8 @@ Item {
 
     GithubData {
         id: pulse
+
+        active: (root.visible && (pulse.lastUpdatedMs === 0 || pulse.hasData)) || popover.hostOpen || popover.opened
     }
 
     readonly property double openPrs: pulse.summaryTotal("mine")
@@ -50,7 +52,7 @@ Item {
         variant: "quiet"
         glyph: "activity"
         text: root.hostCompact || root.hostOrientation === "vertical" ? "" : root.indicatorLabel
-        tooltipText: popover.opened ? "" : i18n.tr("Dev Pulse: %1 open PRs, %2 failing, %3 review requests. Activate for details.").arg(i18n.formatNumber(Math.max(0, root.openPrs))).arg(i18n.formatNumber(pulse.failingItems.length)).arg(i18n.formatNumber(Math.max(0, root.reviewReq)))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : i18n.tr("Dev Pulse: %1 open PRs, %2 failing, %3 review requests. Activate for details.").arg(i18n.formatNumber(Math.max(0, root.openPrs))).arg(i18n.formatNumber(pulse.failingItems.length)).arg(i18n.formatNumber(Math.max(0, root.reviewReq)))
         accessibleName: i18n.tr("Dev Pulse GitHub activity")
         onClicked: popover.toggle()
     }
@@ -61,17 +63,33 @@ Item {
         command: ["qs", "ipc", "call", "drawers", "dashboardTab", "hornero-github-stats:devpulse"]
     }
 
+    property bool _openPending: false
+
+    Timer {
+        id: lostExit
+
+        interval: 400
+        onTriggered: {
+            if (root._openPending && !openProc.running)
+                root._openPending = false;
+        }
+    }
+
     Process {
         id: openProc
 
         property string target: ""
 
         command: ["xdg-open", target]
+        onRunningChanged: if (!running && root._openPending)
+            lostExit.restart()
+        onExited: root._openPending = false
     }
 
     function openItem(url: string): void {
         if (typeof url === "string" && /^https:\/\//.test(url)) {
             openProc.target = url;
+            root._openPending = true;
             openProc.running = true;
         }
     }
@@ -188,7 +206,7 @@ Item {
                 text: i18n.tr("Open Dev Pulse")
                 accessibleName: i18n.tr("Open the full Dev Pulse dashboard")
                 onClicked: {
-                    popover.close();
+                    popover.dismiss();
                     navProc.running = true;
                 }
             }

@@ -44,7 +44,7 @@ Item {
     function bootText() {
         if (!hasData)
             return i18n.tr("Unavailable");
-        return i18n.formatDateTime(new Date(bootEpochMs(Date.now(), uptimeSeconds)), "yyyy-MM-dd hh:mm");
+        return i18n.formatDateTime(new Date(bootEpochMs(Date.now(), uptimeSeconds)), "yyyy-MM-dd HH:mm");
     }
 
     implicitWidth: hostAvailableWidth > 0 ? Math.min(360, hostAvailableWidth) : 320

@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-device-battery",
   "name": "Hornero Device Battery",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -36,6 +36,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.3",
+        "notes": "Pause UPower polling during Gaming mode and add +N more overflow footer."
+      },
       {
         "version": "1.0.2",
         "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"

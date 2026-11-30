@@ -1,6 +1,8 @@
 {
   "%1 BPM": "%1 PPM",
   "Accent on beat 1 of %1": "Acento en el tiempo 1 de %1",
+  "Beat %1 of %2": "Tiempo %1 de %2",
+  "Beat %1/%2": "Tiempo %1/%2",
   "Decrease BPM": "Bajar los PPM",
   "Increase BPM": "Subir los PPM",
   "Metronome": "Metrónomo",

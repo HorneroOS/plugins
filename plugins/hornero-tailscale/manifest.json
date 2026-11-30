@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-tailscale",
   "name": "Hornero Tailscale",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -47,6 +47,10 @@
     },
     "changelog": [
       {
+        "version": "1.1.1",
+        "notes": "Use UiPopover.hostOpen, refresh bar on show, and deduplicate polling across surfaces via TailscaleStore."
+      },
+      {
         "version": "1.1.0",
         "notes": "Add PluginKit 4 quick-setting tile and missing-executable watchdogs on tailscale processes"
       },
@@ -64,6 +68,7 @@
     "Main.qml",
     "Bar.qml",
     "Tile.qml",
+    "TailscaleStore.js",
     "README.md",
     "LICENSE",
     "translations/es.json"

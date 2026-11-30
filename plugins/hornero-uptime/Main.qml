@@ -48,7 +48,7 @@ Item {
     function bootText() {
         if (!hasData)
             return i18n.tr("Unavailable");
-        return i18n.formatDateTime(new Date(bootEpochMs(Date.now(), uptimeSeconds)), "yyyy-MM-dd hh:mm");
+        return i18n.formatDateTime(new Date(bootEpochMs(Date.now(), uptimeSeconds)), "yyyy-MM-dd HH:mm");
     }
 
     // Typed settings: defaults preserve the 1.x bar presentation
