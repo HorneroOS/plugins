@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "0bc604a61fe4632839bfaa723b73f0aa494588f7",
+  "generatedFrom": "012e58d073ca4ff522a1c1406fe730e3ff7663da",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "0bc604a61fe4632839bfaa723b73f0aa494588f7"
+    "rev": "012e58d073ca4ff522a1c1406fe730e3ff7663da"
   },
   "plugins": [
     {
@@ -156,7 +156,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "fd2c9e48a5cd0046d18463956223a49c954521a1a2abeea3611fcd931c0d9220",
+      "sha256": "88548c374914eeb008493becd81a4cca6307046137073f92d9fe5e7b7708e0ed",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
@@ -1045,7 +1045,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "0ae1d4f4aabc0211d3fdd72d706191d1437faca4790d0007d0299049b8584ef7",
+      "sha256": "0f9da9538ee5dd57d0d8bf1cd5c9a3694bdc490b2f6689ee8372be55cbed88c2",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1582,7 +1582,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "f8e930172f8d610fef3f34eeaa0d4c6ec8a8f1a8e40151a26834e95dbb05e93b",
+      "sha256": "f920733ea867896c8f1ebf781e8daded9155c68d737f7fe42fc64a720aa0e88d",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -1666,7 +1666,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "1b6873910df592643260de947c7ef68558f5b5dc15ccff08dbf81e126c29c9ae",
+      "sha256": "1adf34a6c961799544ac7e70d6f6cb5c445290aae64eeeef1574bd65aebd5028",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1893,7 +1893,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "a1feca93a2b5456ccef3f83baafaa8b97af7ef90c0a1780397ca538b341242f3",
+      "sha256": "145dcb34dfaf1bd71747cbc591aec411ab38971f64ad3ca24632c8322ee59bf4",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
@@ -2000,7 +2000,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-metronome",
-      "sha256": "e34a57da7b7dc53a733213e23a450a3b127c9c22da9d2c889fc039de3f8b2aae",
+      "sha256": "0cd7ded47784de80ccc4567d75a2493ffa1f99568c7c8c6123beca8db6f97876",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2839,7 +2839,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "d7c53b7f32aa5b2dd0d8ba0ec46f814ff395b5674ef39e4dec6d2a36b65d31af",
+      "sha256": "4c413c65be84da119ba637b0772cdc820f101ffe69749ec657631a7ec6e4520a",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3179,7 +3179,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "01a941b2b49e2fa23526e0fcdc832f34da21b0c992d471350dbf09d4f9d7c2ba",
+      "sha256": "d402566c0882bcc3d3bead1885271841a5f79be0eb3dd63da12ff994d5809333",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3324,7 +3324,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "aee6c1271cf7b17bd0fca57ba4a35fb248e8f5826e4fd5e79febd6406f09d2b2",
+      "sha256": "1caf246078ee43fcb46c4f637c0ac3e3709447a31b7f103826532ee4bd6f8849",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
