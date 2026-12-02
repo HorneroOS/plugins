@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-calendar",
   "name": "Hornero Calendar",
-  "version": "3.1.4",
+  "version": "3.1.5",
   "description": "Desktop widget with a display clock, full date, square-celled month grid and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (graceful dates-only fallback when none are configured).",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -31,6 +31,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.1.5",
+        "notes": "Replace hardcoded cell/dot radii with Theme.personalityMeta and width/2 tokens."
+      },
       {
         "version": "3.1.4",
         "notes": "Support optional shared calendar events with graceful dates-only fallback."

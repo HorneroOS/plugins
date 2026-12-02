@@ -289,10 +289,10 @@ Item {
 
                 width: column.width
                 height: body.implicitHeight + Theme.padding.normal * 2
-                radius: Theme.rounding.small
+                radius: Theme.personalityMeta ? Theme.personalityMeta.cardRadius : Theme.rounding.small
                 color: Theme.palette.sunken
-                border.width: 1
-                border.color: Theme.palette.rule
+                border.width: Theme.personalityMeta ? Theme.personalityMeta.borderWidth : 1
+                border.color: Theme.personalityMeta ? Theme.personalityMeta.borderColor : Theme.palette.rule
                 Accessible.name: d.percent >= 0 ? i18n.tr("%1 at %2 percent, %3").arg(root.label(d)).arg(d.percent).arg(root.stateText(d)) : i18n.tr("%1, %2").arg(root.label(d)).arg(root.stateText(d))
 
                 ColumnLayout {

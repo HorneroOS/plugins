@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-audio-deck",
   "name": "Hornero Audio Deck",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Audio Deck: a desktop instrument over the shared media, audio and spectrum providers: the real PipeWire spectrum as VU strips, the current track and the output volume. Real data only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -31,6 +31,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.1",
+        "notes": "Inherit Theme.personalityMeta radii and borders on spectrum well with backwards-compatible fallbacks."
+      },
       {
         "version": "1.1.0",
         "notes": "Setting: number of spectrum bands (4 to 24); more bands than the provider reports are never invented, fewer average neighbouring real bands."

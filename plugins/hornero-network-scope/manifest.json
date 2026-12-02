@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-network-scope",
   "name": "Hornero Network Scope",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Network Scope: a desktop instrument over the shared network provider: download and upload oscilloscopes with stated scales, current rates, Wi-Fi signal and session totals. Real telemetry only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -31,6 +31,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.1",
+        "notes": "Guard session totals against negative/invalid counters and extend byte formatting up to PiB."
+      },
       {
         "version": "1.1.0",
         "notes": "Setting: fix the oscilloscope scale at 1, 10 or 100 MiB/s instead of auto-scaling to the recent peak."

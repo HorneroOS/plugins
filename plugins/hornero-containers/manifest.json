@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-containers",
   "name": "Hornero Containers",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -36,6 +36,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.4",
+        "notes": "Inherit Theme.personalityMeta radii and borders on container rows with backwards-compatible fallbacks."
+      },
       {
         "version": "1.0.3",
         "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"

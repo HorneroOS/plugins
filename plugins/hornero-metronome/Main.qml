@@ -108,7 +108,7 @@ Item {
     Timer {
         id: flashTimer
 
-        interval: 140
+        interval: Math.max(40, Theme.effectiveDuration(140))
         repeat: false
         onTriggered: root.beatOn = false
     }
@@ -145,9 +145,9 @@ Item {
                     visible: !Theme.reducedMotion
                     width: 14
                     height: 14
-                    radius: Theme.rounding.small
+                    radius: Theme.personalityMeta ? Theme.personalityMeta.chipRadius : Theme.rounding.small
                     color: root.beatOn ? (root.accentBeat ? Theme.palette.phosphor : Theme.palette.signal) : Theme.palette.lifted
-                    border.width: 1
+                    border.width: Theme.personalityMeta ? Math.max(1, Theme.personalityMeta.borderWidth) : 1
                     border.color: Theme.palette.ruleStrong
                     Accessible.name: root.beatOn ? i18n.tr("Metronome beat on") : i18n.tr("Metronome beat off")
                 }

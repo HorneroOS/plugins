@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "012e58d073ca4ff522a1c1406fe730e3ff7663da",
+  "generatedFrom": "92be72060fc621b1d16eb97ca6e2bad4257dc1ba",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "012e58d073ca4ff522a1c1406fe730e3ff7663da"
+    "rev": "92be72060fc621b1d16eb97ca6e2bad4257dc1ba"
   },
   "plugins": [
     {
@@ -249,7 +249,7 @@
     {
       "id": "hornero-audio-deck",
       "name": "Hornero Audio Deck",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Audio Deck: a desktop instrument over the shared media, audio and spectrum providers: the real PipeWire spectrum as VU strips, the current track and the output volume. Real data only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -286,12 +286,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-audio-deck",
-      "sha256": "64986ae0fc1042bc15cefb28816d5ef5deb743df6927433f021b0cb4b3f105b3",
+      "sha256": "4093e854606c245f000c73419f13b602e9231f63482ebf1cdaae6100acb0ae61",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.1",
+            "notes": "Inherit Theme.personalityMeta radii and borders on spectrum well with backwards-compatible fallbacks."
+          },
           {
             "version": "1.1.0",
             "notes": "Setting: number of spectrum bands (4 to 24); more bands than the provider reports are never invented, fewer average neighbouring real bands."
@@ -478,7 +482,7 @@
     {
       "id": "hornero-calendar",
       "name": "Hornero Calendar",
-      "version": "3.1.4",
+      "version": "3.1.5",
       "description": "Desktop widget with a display clock, full date, square-celled month grid and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (graceful dates-only fallback when none are configured).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -530,12 +534,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-calendar",
-      "sha256": "2f3b2db7136c771875a0bdf2ea91eaf9a675cd4efe6dcb9766e7dbcf826fa4a6",
+      "sha256": "5db76284865714f4065185940dc5ae67a016fb2bd0c153c275df63d635d308a8",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.5",
+            "notes": "Replace hardcoded cell/dot radii with Theme.personalityMeta and width/2 tokens."
+          },
           {
             "version": "3.1.4",
             "notes": "Support optional shared calendar events with graceful dates-only fallback."
@@ -752,7 +760,7 @@
     {
       "id": "hornero-containers",
       "name": "Hornero Containers",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -805,12 +813,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "68021bf39aa8a2f32291c159573378847283de2d6af4d0e9180e03b74a9a79b8",
+      "sha256": "2d77b0e3bf209d64e5c3ab68d0cdcc37bb223dd7db7acb9d4bcdc6d42b81a8e5",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.4",
+            "notes": "Inherit Theme.personalityMeta radii and borders on container rows with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.3",
             "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"
@@ -995,7 +1007,7 @@
     {
       "id": "hornero-device-battery",
       "name": "Hornero Device Battery",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1045,12 +1057,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "0f9da9538ee5dd57d0d8bf1cd5c9a3694bdc490b2f6689ee8372be55cbed88c2",
+      "sha256": "172266224ec0fe5e17ab64e65f6c731f69d1fa3be7632d158a00d8803754f29c",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.4",
+            "notes": "Inherit Theme.personalityMeta radii and borders on device rows with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.3",
             "notes": "Pause UPower polling during Gaming mode and add +N more overflow footer."
@@ -1327,7 +1343,7 @@
     {
       "id": "hornero-equalizer",
       "name": "Hornero Spectrum Visualizer",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Real-time PipeWire/Cava audio spectrum visualizer for the bar and its popover. Visual bars only (not a DSP equalizer); real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects). Holds the analyser only while playing.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1384,12 +1400,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-equalizer",
-      "sha256": "9d6732e0a652f45361f3218b8a4e3079ed5de4581d08fffbdfdc32009afb90f4",
+      "sha256": "1fe47080f25772145d07cf69a965f9bcd329367b16e472a8a9e36a759c69504f",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.2",
+            "notes": "Inherit Theme.personalityMeta radii and borders on spectrum well with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.1",
             "notes": "Clarify copy as Real-Time Audio Spectrum Visualizer (not DSP EQ), fix UiPopover.hostOpen, and gate peak math when closed."
@@ -1430,7 +1450,7 @@
     {
       "id": "hornero-forge-board",
       "name": "Hornero Forge Board",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "CI and pull-request status for the GitHub repositories you name, through the gh CLI session you already signed in. Read-only; stores and sees no token.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1481,12 +1501,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-forge-board",
-      "sha256": "41a57bc49c80a8504dfa28976458f29576071046e525a0df2eb02debf641a6af",
+      "sha256": "c4275ca52fdaa354b1284a453d2d7f1c2caa07723df2bae841c8f35b77ea9288",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.5",
+            "notes": "Inherit Theme.personalityMeta radii and borders on repository cards with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.4",
             "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"
@@ -1541,7 +1565,7 @@
     {
       "id": "hornero-game-library",
       "name": "Hornero Game Library",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Local-only, read-only game library across Steam, Heroic, and Lutris with Proton/runtime hints, instant search, and safe xdg-open launching. Scans on demand with zero background polling and zero network calls.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1582,13 +1606,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "f920733ea867896c8f1ebf781e8daded9155c68d737f7fe42fc64a720aa0e88d",
+      "sha256": "eba7bfc00db90f727d2fcab48201c8bc828db2527656c69abe59bf38a3076538",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.1",
+            "notes": "Inherit Theme.personalityMeta radii and borders on game cards with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.0",
             "notes": "Initial release: local-only on-demand discovery for Steam (libraryfolders.vdf + appmanifest_*.acf), Heroic (Epic/GOG/Amazon), and Lutris, with store badges, Proton/runtime hints, search filter, and safe URI launching."
@@ -1726,7 +1754,7 @@
     {
       "id": "hornero-git-board",
       "name": "Hornero Git Board",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "A read-only status board for the repositories you name: branch, ahead/behind, staged, changed, untracked and conflicted counts and the last commit. Local git only, no network, never writes.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1782,12 +1810,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-git-board",
-      "sha256": "bbd13264e13a2d20f4cc39cc7fa770afd80f4113014620222949f51d235f3eb1",
+      "sha256": "bec3689df5b578e4b810f22b836915916980e87c0f8b4a2e2dcb6346439421ca",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.5",
+            "notes": "Inherit Theme.personalityMeta on repository cards and replace hardcoded rail radius with width/2."
+          },
           {
             "version": "1.0.4",
             "notes": "Add lostExit watchdogs on git status and log runners."
@@ -1836,7 +1868,7 @@
     {
       "id": "hornero-github-stats",
       "name": "Hornero Dev Pulse",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1893,13 +1925,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "145dcb34dfaf1bd71747cbc591aec411ab38971f64ad3ca24632c8322ee59bf4",
+      "sha256": "52816467cf1bb191b8f7c8478e85cc65c9e32f6ef023397ad8b555e3389039fc",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "1.0.7",
+            "notes": "Inherit Theme.personalityMeta chipRadius on Dev Pulse contribution heatmap cells."
+          },
           {
             "version": "1.0.6",
             "notes": "Wrap DevPulse in UiScrollArea, use UiPopover.hostOpen/dismiss, add openProc lostExit, and deduplicate polling via GithubStore."
@@ -1966,7 +2002,7 @@
     {
       "id": "hornero-metronome",
       "name": "Hornero Metronome",
-      "version": "3.0.3",
+      "version": "3.0.4",
       "description": "Compact bar metronome with a popover (BPM slider plus minus/plus), deadline-scheduled beats that skip missed beats after sleep, and optional first-beat accent. No processes, no network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2000,12 +2036,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-metronome",
-      "sha256": "0cd7ded47784de80ccc4567d75a2493ffa1f99568c7c8c6123beca8db6f97876",
+      "sha256": "05bdfcfe5fe3e1e12747dced38d9fd7968add129864eedc1e0a94827fc1724af",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.4",
+            "notes": "Use Theme.effectiveDuration for visual beat flash timer and inherit Theme.personalityMeta on beat indicator."
+          },
           {
             "version": "3.0.3",
             "notes": "Keep popover layout horizontal on vertical rails and respect Theme.reducedMotion."
@@ -2142,7 +2182,7 @@
     {
       "id": "hornero-moon-phase",
       "name": "Hornero Moon Phase",
-      "version": "3.1.1",
+      "version": "3.1.2",
       "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2194,12 +2234,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-moon-phase",
-      "sha256": "880c841f8aa16ce791ec2ff8c5f5a9d86022939f5db820cdf90e7784d0f1dda1",
+      "sha256": "4d9a5abdbe8fe97cb512ff3928b36cd25ebb8bd200356f8f7782b793ff4a3064",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.2",
+            "notes": "Repaint moon disc on Theme.personality changes and inherit Theme.personalityMeta border width."
+          },
           {
             "version": "3.1.1",
             "notes": "Repaint disc on Theme.revision, subscribe to shared Time provider instead of ungated timers, and fix label width."
@@ -2264,7 +2308,7 @@
     {
       "id": "hornero-network-scope",
       "name": "Hornero Network Scope",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Network Scope: a desktop instrument over the shared network provider: download and upload oscilloscopes with stated scales, current rates, Wi-Fi signal and session totals. Real telemetry only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2303,12 +2347,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-network-scope",
-      "sha256": "210c1f4654afdd5b7a3baa64e8743240169bd598345ce84e7e2c98745956e2ab",
+      "sha256": "2b1d7b83d0c0d71e17669611e9d0f082bf2a25b95ea092d3fa10583cc0cc52e5",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.1",
+            "notes": "Guard session totals against negative/invalid counters and extend byte formatting up to PiB."
+          },
           {
             "version": "1.1.0",
             "notes": "Setting: fix the oscilloscope scale at 1, 10 or 100 MiB/s instead of auto-scaling to the recent peak."
@@ -2614,7 +2662,7 @@
     {
       "id": "hornero-port-watch",
       "name": "Hornero Port Watch",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "What is listening on this machine, and what is free: ports, protocol, how far each bind reaches and the owning process when the kernel lets you see it. Watch the ports your projects need. Read-only, local.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2676,12 +2724,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-port-watch",
-      "sha256": "67e61ea4b0b509b5a31ff2460b0146b120aecfe7c65460474a11d88c3c41f2fe",
+      "sha256": "37f6459c8a5787e208ce9218d80d74b819e0ef9530d6e1f8aea5feb8f7759da2",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.3",
+            "notes": "Inherit Theme.personalityMeta radii and borders on port rows with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.2",
             "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"
@@ -3222,7 +3274,7 @@
     {
       "id": "hornero-toolbox",
       "name": "Hornero Toolbox",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Eight everyday tools in one Signal card: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter (network fetch only on explicit refresh).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3324,13 +3376,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "1caf246078ee43fcb46c4f637c0ac3e3709447a31b7f103826532ee4bd6f8849",
+      "sha256": "dc424edb4a4f333ec7cf2ba7952f27d9c44b72a16b6cbfee8f64437e46b0d0a2",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.4",
+            "notes": "Inherit Theme.personalityMeta radii and borders on colour preview swatch with backwards-compatible fallbacks."
+          },
           {
             "version": "1.0.3",
             "notes": "Add optional offline-graceful daily-cached Currency converter tab."

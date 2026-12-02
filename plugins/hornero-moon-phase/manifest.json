@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-moon-phase",
   "name": "Hornero Moon Phase",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -34,6 +34,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.1.2",
+        "notes": "Repaint moon disc on Theme.personality changes and inherit Theme.personalityMeta border width."
+      },
       {
         "version": "3.1.1",
         "notes": "Repaint disc on Theme.revision, subscribe to shared Time provider instead of ungated timers, and fix label width."

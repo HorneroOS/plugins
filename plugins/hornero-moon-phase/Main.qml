@@ -114,10 +114,12 @@ Item {
 
     readonly property bool waxing: ageDays < cycleDays / 2
     readonly property int discSize: 96
+    readonly property string _personality: Theme.personality ? String(Theme.personality) : ""
 
     onIlluminationChanged: disc.requestPaint()
     onWaxingChanged: disc.requestPaint()
     onSouthernChanged: disc.requestPaint()
+    on_PersonalityChanged: disc.requestPaint()
 
     Column {
         id: column
@@ -162,7 +164,7 @@ Item {
                             ctx.fillRect(cx + x0, cy + y, x1 - x0, 1);
                     }
                     ctx.strokeStyle = Theme.palette.ruleStrong;
-                    ctx.lineWidth = 1;
+                    ctx.lineWidth = Theme.personalityMeta ? Math.max(1, Theme.personalityMeta.borderWidth) : 1;
                     ctx.beginPath();
                     ctx.arc(cx, cy, r, 0, 2 * Math.PI);
                     ctx.stroke();

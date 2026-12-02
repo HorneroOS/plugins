@@ -67,8 +67,11 @@ Item {
     function fmt(bytes) {
         if (!valid(bytes))
             return "";
-        const units = ["B", "KiB", "MiB", "GiB", "TiB"];
-        let v = Math.max(0, Number(bytes) || 0);
+        const num = Number(bytes);
+        if (num < 0)
+            return "";
+        const units = ["B", "KiB", "MiB", "GiB", "TiB", "PiB"];
+        let v = num;
         let i = 0;
         while (v >= 1024 && i < units.length - 1) {
             v /= 1024;
@@ -91,7 +94,10 @@ Item {
 
     readonly property real downScale: fixedScale > 0 ? fixedScale : niceMax(Math.max(peakOf(downWindow) || 0, peakOf(Telemetry.previousWindow("netDown")) || 0))
     readonly property real upScale: fixedScale > 0 ? fixedScale : niceMax(Math.max(peakOf(upWindow) || 0, peakOf(Telemetry.previousWindow("netUp")) || 0))
-    readonly property bool ratesAvailable: valid(Network.downloadSpeed) && valid(Network.uploadSpeed)
+    readonly property bool downRateAvailable: valid(Network.downloadSpeed) && Number(Network.downloadSpeed) >= 0
+    readonly property bool upRateAvailable: valid(Network.uploadSpeed) && Number(Network.uploadSpeed) >= 0
+    readonly property bool ratesAvailable: downRateAvailable && upRateAvailable
+    readonly property bool totalsAvailable: valid(Network.downloadTotal) && valid(Network.uploadTotal) && Number(Network.downloadTotal) >= 0 && Number(Network.uploadTotal) >= 0
 
     Column {
         id: column
@@ -104,7 +110,8 @@ Item {
             width: parent.width
             height: root.scopeHeight
             label: i18n.tr("DOWN") + " · " + root.fmt(root.downScale / 4) + "/s/DIV"
-            context: Network.formatRate(Network.downloadSpeed)
+            context: root.downRateAvailable ? Network.formatRate(Network.downloadSpeed) : ""
+            available: root.downRateAvailable
             samples: root.downWindow
             previous: Telemetry.previousWindow("netDown")
             maximum: root.downScale
@@ -116,7 +123,8 @@ Item {
             width: parent.width
             height: root.scopeHeight
             label: i18n.tr("UP") + " · " + root.fmt(root.upScale / 4) + "/s/DIV"
-            context: Network.formatRate(Network.uploadSpeed)
+            context: root.upRateAvailable ? Network.formatRate(Network.uploadSpeed) : ""
+            available: root.upRateAvailable
             samples: root.upWindow
             previous: Telemetry.previousWindow("netUp")
             maximum: root.upScale
@@ -153,7 +161,7 @@ Item {
                 size: "value"
                 label: i18n.tr("SESSION DOWN")
                 value: root.fmt(Network.downloadTotal)
-                available: root.ratesAvailable
+                available: root.totalsAvailable
             }
 
             UiMetric {
@@ -162,7 +170,7 @@ Item {
                 size: "value"
                 label: i18n.tr("SESSION UP")
                 value: root.fmt(Network.uploadTotal)
-                available: root.ratesAvailable
+                available: root.totalsAvailable
             }
         }
     }

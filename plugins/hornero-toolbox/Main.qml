@@ -577,8 +577,8 @@ Item {
             Rectangle {
                 width: parent.width
                 height: 56
-                radius: Theme.rounding.small
-                border.width: 1
+                radius: Theme.personalityMeta ? Theme.personalityMeta.cardRadius : Theme.rounding.small
+                border.width: Theme.personalityMeta ? Math.max(1, Theme.personalityMeta.borderWidth) : 1
                 border.color: Theme.palette.ruleStrong
                 color: colTab.rgb ? Qt.rgba(colTab.rgb.r / 255, colTab.rgb.g / 255, colTab.rgb.b / 255, 1) : Theme.palette.sunken
 
