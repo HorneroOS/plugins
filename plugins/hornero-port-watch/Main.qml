@@ -285,10 +285,10 @@ Item {
 
                 width: column.width
                 height: line.implicitHeight + Theme.padding.normal * 2
-                radius: Theme.rounding.small
+                radius: Theme.personalityMeta ? Theme.personalityMeta.cardRadius : Theme.rounding.small
                 color: Theme.palette.sunken
-                border.width: 1
-                border.color: Theme.palette.rule
+                border.width: Theme.personalityMeta ? Theme.personalityMeta.borderWidth : 1
+                border.color: Theme.personalityMeta ? Theme.personalityMeta.borderColor : Theme.palette.rule
                 Accessible.name: s.listening ? i18n.tr("Port %1 %2, %3").arg(s.port).arg(s.proto).arg(root.reachText(s)) : i18n.tr("Port %1 is free").arg(s.port)
 
                 RowLayout {

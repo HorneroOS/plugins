@@ -425,16 +425,16 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: Theme.rounding.small
+                    radius: Theme.personalityMeta ? Theme.personalityMeta.cardRadius : Theme.rounding.small
                     color: Theme.palette.sunken
-                    border.width: 1
-                    border.color: Theme.palette.rule
+                    border.width: Theme.personalityMeta ? Theme.personalityMeta.borderWidth : 1
+                    border.color: Theme.personalityMeta ? Theme.personalityMeta.borderColor : Theme.palette.rule
                 }
 
                 // Left accent rail carries the state colour; warm, not loud.
                 Rectangle {
                     width: 2
-                    radius: 1
+                    radius: width / 2
                     anchors {
                         left: parent.left
                         top: parent.top

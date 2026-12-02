@@ -234,7 +234,7 @@ Item {
 
                         width: 10
                         height: 10
-                        radius: 2
+                        radius: Theme.personalityMeta ? Theme.personalityMeta.chipRadius : Math.max(1, Math.round(Theme.rounding.small / 2))
                         color: Theme.palette.signal
                         opacity: modelData.count <= 0 ? 0.08 : Math.min(1, 0.25 + modelData.count / 20)
                     }

@@ -252,10 +252,10 @@ Item {
 
                     width: root.cellWidth
                     height: root.cellHeight
-                    radius: 0
+                    radius: Theme.personalityMeta ? Theme.personalityMeta.chipRadius : Theme.rounding.small
                     color: today ? Theme.palette.signal : modelData > 0 ? Theme.palette.sunken : "transparent"
-                    border.width: modelData > 0 && !today ? 1 : 0
-                    border.color: Theme.palette.rule
+                    border.width: modelData > 0 && !today ? (Theme.personalityMeta ? Theme.personalityMeta.borderWidth : 1) : 0
+                    border.color: Theme.personalityMeta ? Theme.personalityMeta.borderColor : Theme.palette.rule
 
                     UiText {
                         anchors.centerIn: parent
@@ -273,7 +273,7 @@ Item {
                         anchors.bottomMargin: 2
                         width: 4
                         height: 4
-                        radius: 2
+                        radius: width / 2
                         color: cell.today ? Theme.palette.onSignal : Theme.palette.signal
                     }
                 }

@@ -193,10 +193,10 @@ Item {
                 visible: root.analysing
                 width: parent.width
                 height: 112
-                radius: Theme.rounding.small
+                radius: Theme.personalityMeta ? Theme.personalityMeta.cardRadius : Theme.rounding.small
                 color: Theme.palette.sunken
-                border.width: 1
-                border.color: Theme.palette.rule
+                border.width: Theme.personalityMeta ? Theme.personalityMeta.borderWidth : 1
+                border.color: Theme.personalityMeta ? Theme.personalityMeta.borderColor : Theme.palette.rule
 
                 Row {
                     anchors.centerIn: parent

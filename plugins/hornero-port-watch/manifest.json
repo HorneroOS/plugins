@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-port-watch",
   "name": "Hornero Port Watch",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "What is listening on this machine, and what is free: ports, protocol, how far each bind reaches and the owning process when the kernel lets you see it. Watch the ports your projects need. Read-only, local.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -36,6 +36,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.3",
+        "notes": "Inherit Theme.personalityMeta radii and borders on port rows with backwards-compatible fallbacks."
+      },
       {
         "version": "1.0.2",
         "notes": "Use Theme.palette.inkMuted instead of inkFaint on readable text for Signal contrast"

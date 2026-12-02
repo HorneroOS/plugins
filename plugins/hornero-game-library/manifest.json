@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-game-library",
   "name": "Hornero Game Library",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local-only, read-only game library across Steam, Heroic, and Lutris with Proton/runtime hints, instant search, and safe xdg-open launching. Scans on demand with zero background polling and zero network calls.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -33,6 +33,10 @@
       "minShellVersion": "1.3.0"
     },
     "changelog": [
+      {
+        "version": "1.0.1",
+        "notes": "Inherit Theme.personalityMeta radii and borders on game cards with backwards-compatible fallbacks."
+      },
       {
         "version": "1.0.0",
         "notes": "Initial release: local-only on-demand discovery for Steam (libraryfolders.vdf + appmanifest_*.acf), Heroic (Epic/GOG/Amazon), and Lutris, with store badges, Proton/runtime hints, search filter, and safe URI launching."
