@@ -760,7 +760,7 @@
     {
       "id": "hornero-containers",
       "name": "Hornero Containers",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -813,12 +813,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "55dcfa1972cdc9275dc54a00b69633842a9512bb79bbfa9e7994730250282419",
+      "sha256": "5f5868fcbf09854eacd466bfb173517749fadd53dd0cf6bb665f3fe03285a370",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.5",
+            "notes": "Skip repeated podman/docker polls after missing binary detection"
+          },
           {
             "version": "1.0.4",
             "notes": "Inherit Theme.personalityMeta radii and borders on container rows with backwards-compatible fallbacks."
@@ -3195,7 +3199,7 @@
     {
       "id": "hornero-tailscale",
       "name": "Hornero Tailscale",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3231,13 +3235,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "d038e54acbf2395f8c88be910d07f3c6df4e04e8ed06096e44c9054873db237b",
+      "sha256": "0e8292c9289752b126bf47afb9d5b6d95ed7b057119ebdb86349f4e23ad1f715",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.2",
+            "notes": "Skip repeated tailscale status polls after missing binary detection"
+          },
           {
             "version": "1.1.1",
             "notes": "Use UiPopover.hostOpen, refresh bar on show, and deduplicate polling across surfaces via TailscaleStore."
