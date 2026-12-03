@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "3b12c0dae1d52479243f61744ba911bb317cfc11",
+  "generatedFrom": "f4e1449b4b0d89570177b0790792c70eac34a8b3",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "3b12c0dae1d52479243f61744ba911bb317cfc11"
+    "rev": "f4e1449b4b0d89570177b0790792c70eac34a8b3"
   },
   "plugins": [
     {
@@ -112,7 +112,7 @@
     {
       "id": "hornero-ai-usage",
       "name": "Hornero AI Usage",
-      "version": "4.2.6",
+      "version": "4.2.7",
       "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -156,13 +156,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "88548c374914eeb008493becd81a4cca6307046137073f92d9fe5e7b7708e0ed",
+      "sha256": "406933e211edbd1143c491b9cf772d1d44b8ddbeaff20abb1e92c7011a5a6bf8",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "4.2.7",
+            "notes": "Guard missing horneroctl binary and pause bar/tab countdown timers in Gaming experience"
+          },
           {
             "version": "4.2.6",
             "notes": "Use UiPopover.hostOpen/dismiss, keep popover stacks horizontal, and deduplicate UsageData polling via UsageStore."
@@ -664,7 +668,7 @@
     {
       "id": "hornero-clipboard",
       "name": "Hornero Clipboard",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Opt-in local clipboard history (off by default): text only, kept in memory and never written to disk, skips password-manager secrets. When built-in >clip owns >clipboard, search is inactive; pause, resume and clear stay available as commands.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -719,13 +723,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-clipboard",
-      "sha256": "ca893c7340a4ef29819d7d02a2d35cf808c541f562dce85c3f2f4f09d3c1363f",
+      "sha256": "a320ee3aba558bb85e9e2cfb249cd7d852e7713e2ce43d89ab9a92822b47d986",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.2",
+            "notes": "Pause clipboard age/count timers in Gaming experience"
+          },
           {
             "version": "1.0.1",
             "notes": "Require explicit opt-in (recording defaults false) before spawning wl-paste --watch and clarify local-only privacy copy."
@@ -760,7 +768,7 @@
     {
       "id": "hornero-containers",
       "name": "Hornero Containers",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -813,12 +821,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "5f5868fcbf09854eacd466bfb173517749fadd53dd0cf6bb665f3fe03285a370",
+      "sha256": "da50d1ad2e873a31a693e69df08fddb4117e8c2e0a11ba3d981c24e9808d6128",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.6",
+            "notes": "Skip initial refresh in Gaming experience and stop timer when all runtimes are missing"
+          },
           {
             "version": "1.0.5",
             "notes": "Skip repeated podman/docker polls after missing binary detection"
@@ -877,7 +889,7 @@
     {
       "id": "hornero-countdown",
       "name": "Hornero Countdown",
-      "version": "3.2.1",
+      "version": "3.2.2",
       "description": "Bar timers: a countdown with 5/10/25 minute presets and a stopwatch behind one indicator, deadline and anchor based so sleep never loses time.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -950,13 +962,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-countdown",
-      "sha256": "4b6543f1af0f7baad926339518522a12514f4c865433b9d7782a548beab0b2cb",
+      "sha256": "d1992ca068ad7f5f2d1b8fe8222168f66676fc4379d7c2ed16c08acb2be8834e",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.2.2",
+            "notes": "Scale flash timer via Theme.effectiveDuration and hide bar label on vertical rails"
+          },
           {
             "version": "3.2.1",
             "notes": "Use UiPopover.hostOpen and keep popover layouts horizontal on vertical bar rails."
@@ -1011,7 +1027,7 @@
     {
       "id": "hornero-device-battery",
       "name": "Hornero Device Battery",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1061,12 +1077,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "172266224ec0fe5e17ab64e65f6c731f69d1fa3be7632d158a00d8803754f29c",
+      "sha256": "37be594f7f4300e3aa99f2fa21d426b6709853c71eb1bdafb57a2580af681450",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.5",
+            "notes": "Stop polling after missing upower binary detection"
+          },
           {
             "version": "1.0.4",
             "notes": "Inherit Theme.personalityMeta radii and borders on device rows with backwards-compatible fallbacks."
@@ -1454,7 +1474,7 @@
     {
       "id": "hornero-forge-board",
       "name": "Hornero Forge Board",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "CI and pull-request status for the GitHub repositories you name, through the gh CLI session you already signed in. Read-only; stores and sees no token.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1505,12 +1525,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-forge-board",
-      "sha256": "c4275ca52fdaa354b1284a453d2d7f1c2caa07723df2bae841c8f35b77ea9288",
+      "sha256": "586d32ecb2d655b61443f52edf1ab2fa833685ec6d8b33f77912e3486e15359d",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.6",
+            "notes": "Skip initial refresh in Gaming experience and stop timer when gh binary is missing"
+          },
           {
             "version": "1.0.5",
             "notes": "Inherit Theme.personalityMeta radii and borders on repository cards with backwards-compatible fallbacks."
@@ -1569,8 +1593,8 @@
     {
       "id": "hornero-game-library",
       "name": "Hornero Game Library",
-      "version": "1.0.1",
-      "description": "Local-only, read-only game library across Steam, Heroic, and Lutris with Proton/runtime hints, instant search, and safe xdg-open launching. Scans on demand with zero background polling and zero network calls.",
+      "version": "1.0.2",
+      "description": "Local-only, read-only game library across Steam, Heroic, Lutris, and Epic Games Launcher local manifests with runtime hints, search, and safe launching. Zero polling, zero network, never reads credentials.",
       "author": "HorneroOS contributors",
       "license": "MIT",
       "homepage": "https://github.com/HorneroOS/plugins",
@@ -1580,6 +1604,7 @@
         "processCommands": [
           "find",
           "head",
+          "sqlite3",
           "xdg-open"
         ],
         "networkHosts": [],
@@ -1597,7 +1622,12 @@
           "showLutris": {
             "type": "boolean",
             "default": true,
-            "description": "Discover installed Lutris titles from local YAML manifests."
+            "description": "Discover installed Lutris titles from local YAML manifests and pga.db."
+          },
+          "showEpic": {
+            "type": "boolean",
+            "default": true,
+            "description": "Discover installed Epic Games Launcher titles from local .item manifests (read-only)."
           },
           "maxResults": {
             "type": "integer",
@@ -1610,13 +1640,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "eba7bfc00db90f727d2fcab48201c8bc828db2527656c69abe59bf38a3076538",
+      "sha256": "5dc92af66f7d429ae38d4c836c877c17bed5f181049ea5904ad7ac8311fea737",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.2",
+            "notes": "Add read-only Epic Games Launcher (.item), standalone Legendary, and Lutris pga.db discovery without reading credentials"
+          },
           {
             "version": "1.0.1",
             "notes": "Inherit Theme.personalityMeta radii and borders on game cards with backwards-compatible fallbacks."
@@ -1631,14 +1665,20 @@
         {
           "kind": "program",
           "value": "find",
-          "en": "Finds local Steam, Heroic, and Lutris game manifest files on demand (read-only).",
-          "es": "Busca archivos de manifiesto locales de Steam, Heroic y Lutris a pedido (solo lectura)."
+          "en": "Finds local Steam, Heroic, Lutris, and Epic Games Launcher manifest files on demand (read-only).",
+          "es": "Busca archivos de manifiesto locales de Steam, Heroic, Lutris y Epic Games Launcher a pedido (solo lectura)."
         },
         {
           "kind": "program",
           "value": "head",
-          "en": "Reads the headers of discovered local Steam and Lutris game manifests (read-only).",
-          "es": "Lee los encabezados de los manifiestos locales descubiertos de Steam y Lutris (solo lectura)."
+          "en": "Reads discovered local Steam, Heroic, Lutris, and Epic manifest files (read-only; never reads tokens or credentials).",
+          "es": "Lee los manifiestos locales descubiertos de Steam, Heroic, Lutris y Epic (solo lectura; nunca lee tokens ni credenciales)."
+        },
+        {
+          "kind": "program",
+          "value": "sqlite3",
+          "en": "Reads installed game titles from the local Lutris pga.db SQLite database in read-only mode.",
+          "es": "Lee títulos de juegos instalados desde la base de datos SQLite local pga.db de Lutris en modo solo lectura."
         },
         {
           "kind": "program",
@@ -1648,17 +1688,17 @@
         },
         {
           "kind": "settings",
-          "value": "maxResults, showHeroic, showLutris, showSteam",
-          "en": "Stores only its own settings (maxResults, showHeroic, showLutris, showSteam).",
-          "es": "Guarda solo su propia configuración (maxResults, showHeroic, showLutris, showSteam)."
+          "value": "maxResults, showEpic, showHeroic, showLutris, showSteam",
+          "en": "Stores only its own settings (maxResults, showEpic, showHeroic, showLutris, showSteam).",
+          "es": "Guarda solo su propia configuración (maxResults, showEpic, showHeroic, showLutris, showSteam)."
         }
       ]
     },
     {
       "id": "hornero-gaming-hud",
       "name": "Hornero Gaming Readiness",
-      "version": "1.0.0",
-      "description": "Gaming workstation readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers with battery, and Gaming mode toggle. Zero overlays, notifications, or polling while hidden or in Gaming mode.",
+      "version": "1.0.1",
+      "description": "Genuine gaming readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers, SCX/power profile, kernel/EAC summary, and Gaming mode toggle. Zero injection, zero fake metrics, zero polling in Gaming mode.",
       "author": "HorneroOS contributors",
       "license": "MIT",
       "homepage": "https://github.com/HorneroOS/plugins",
@@ -1682,6 +1722,11 @@
             "default": true,
             "description": "Show GameMode, Gamescope, and MangoHud availability rows."
           },
+          "showReadiness": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show active SCX/power profile and kernel/EAC readiness summary."
+          },
           "showControllers": {
             "type": "boolean",
             "default": true,
@@ -1698,12 +1743,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "1adf34a6c961799544ac7e70d6f6cb5c445290aae64eeeef1574bd65aebd5028",
+      "sha256": "435dddbc54046bf93f46bfb54270ac154cb3a763323a3b7ada9e5ae310afdd67",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.1",
+            "notes": "Add active SCX/power profile, kernel/EAC local readiness via horneroctl --json with sysfs/proc fallback, and missing-binary guards"
+          },
           {
             "version": "1.0.0",
             "notes": "Initial release: on-demand and non-gaming readiness view for GameMode, Gamescope, MangoHud, UPower game controllers, power profile, and Gaming experience toggle, with zero overlays, zero notifications, and zero polling in Gaming mode."
@@ -1738,8 +1787,8 @@
         {
           "kind": "program",
           "value": "horneroctl",
-          "en": "Switches the shell between Everyday and Gaming experience modes when you click the Gaming mode toggle.",
-          "es": "Alterna el shell entre las experiencias Everyday y Gaming cuando activás el botón de modo Gaming."
+          "en": "Reads local gaming readiness, active SCX/power profile, and kernel status with horneroctl --json (read-only), and switches between Everyday and Gaming experience modes when you click the Gaming mode toggle.",
+          "es": "Lee el estado local de juego, el perfil SCX/energía activo y el estado del kernel con horneroctl --json (solo lectura), y alterna entre las experiencias Everyday y Gaming cuando activás el botón de modo Gaming."
         },
         {
           "kind": "data",
@@ -1749,16 +1798,16 @@
         },
         {
           "kind": "settings",
-          "value": "refreshSeconds, showControllers, showTools",
-          "en": "Stores only its own settings (refreshSeconds, showControllers, showTools).",
-          "es": "Guarda solo su propia configuración (refreshSeconds, showControllers, showTools)."
+          "value": "refreshSeconds, showControllers, showReadiness, showTools",
+          "en": "Stores only its own settings (refreshSeconds, showControllers, showReadiness, showTools).",
+          "es": "Guarda solo su propia configuración (refreshSeconds, showControllers, showReadiness, showTools)."
         }
       ]
     },
     {
       "id": "hornero-git-board",
       "name": "Hornero Git Board",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "A read-only status board for the repositories you name: branch, ahead/behind, staged, changed, untracked and conflicted counts and the last commit. Local git only, no network, never writes.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1814,12 +1863,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-git-board",
-      "sha256": "bec3689df5b578e4b810f22b836915916980e87c0f8b4a2e2dcb6346439421ca",
+      "sha256": "d7f4371fd860c5cea822addb557b36516fae9bcf12c85941e7860c5fc61d95d2",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.6",
+            "notes": "Skip initial refresh in Gaming experience and stop polling when git binary is missing"
+          },
           {
             "version": "1.0.5",
             "notes": "Inherit Theme.personalityMeta on repository cards and replace hardcoded rail radius with width/2."
@@ -1872,7 +1925,7 @@
     {
       "id": "hornero-github-stats",
       "name": "Hornero Dev Pulse",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1929,13 +1982,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "52816467cf1bb191b8f7c8478e85cc65c9e32f6ef023397ad8b555e3389039fc",
+      "sha256": "717303e9a7966d3bba101679167a63215edf8ad7a8959e1e3a66e32a0a4b9966",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "1.0.8",
+            "notes": "Stop polling when horneroctl binary is missing"
+          },
           {
             "version": "1.0.7",
             "notes": "Inherit Theme.personalityMeta chipRadius on Dev Pulse contribution heatmap cells."
@@ -2186,7 +2243,7 @@
     {
       "id": "hornero-moon-phase",
       "name": "Hornero Moon Phase",
-      "version": "3.1.2",
+      "version": "3.1.3",
       "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2238,12 +2295,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-moon-phase",
-      "sha256": "4d9a5abdbe8fe97cb512ff3928b36cd25ebb8bd200356f8f7782b793ff4a3064",
+      "sha256": "abc55fdc22712cbce64e435f26413b40e9594674cd24352ddc57bba23517092b",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.3",
+            "notes": "Add moon glyph, hide bar text on vertical rails, and suppress bar tooltip when popover is open"
+          },
           {
             "version": "3.1.2",
             "notes": "Repaint moon disc on Theme.personality changes and inherit Theme.personalityMeta border width."
@@ -2490,7 +2551,7 @@
     {
       "id": "hornero-pomodoro",
       "name": "Hornero Pomodoro",
-      "version": "4.1.1",
+      "version": "4.1.2",
       "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2583,10 +2644,14 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "9cf1ce55a6ceed6ff5d6d929dd4d39cd4638475dcc59cf1d490807369eac0b97",
+      "sha256": "b5cfece3acb2ee8a5972e53294a8e2c90bad191ca927c6f4880ac1b65cf4f82e",
       "pluginKit": 4,
       "marketplace": {
         "changelog": [
+          {
+            "version": "4.1.2",
+            "notes": "Hide bar countdown text on compact or vertical rails"
+          },
           {
             "version": "4.1.1",
             "notes": "Use UiPopover.hostOpen, keep popover layout horizontal on vertical rails, add hookProc lostExit, and prevent autoStartNext stall."
@@ -2666,7 +2731,7 @@
     {
       "id": "hornero-port-watch",
       "name": "Hornero Port Watch",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "What is listening on this machine, and what is free: ports, protocol, how far each bind reaches and the owning process when the kernel lets you see it. Watch the ports your projects need. Read-only, local.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2728,12 +2793,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-port-watch",
-      "sha256": "37f6459c8a5787e208ce9218d80d74b819e0ef9530d6e1f8aea5feb8f7759da2",
+      "sha256": "34f4b286b7512f434db009b1c48d5ef188f6765fea0aa2e401709520330c99ab",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.4",
+            "notes": "Skip initial refresh in Gaming experience and stop polling when ss binary is missing"
+          },
           {
             "version": "1.0.3",
             "notes": "Inherit Theme.personalityMeta radii and borders on port rows with backwards-compatible fallbacks."
@@ -2863,7 +2932,7 @@
     {
       "id": "hornero-studio-audio",
       "name": "Hornero Studio Audio",
-      "version": "3.1.1",
+      "version": "3.1.2",
       "description": "Bar indicator, popover and dashboard card for the Studio audio mode and Temporary Performance state from the typed horneroctl contract. Read-only; mode changes stay in the CLI and Control Center.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2895,13 +2964,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "4c413c65be84da119ba637b0772cdc820f101ffe69749ec657631a7ec6e4520a",
+      "sha256": "542b544c7fc4fa1971d3f407e44e39ce207e0c5aceed63d98cbac61cfbcb453c",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.2",
+            "notes": "Stop polling across bar, dashboard, and tile when horneroctl binary is missing"
+          },
           {
             "version": "3.1.1",
             "notes": "Use UiPopover.hostOpen and deduplicate polling across surfaces via StudioAudioStore."
@@ -2992,7 +3065,7 @@
     {
       "id": "hornero-studio-jobs",
       "name": "Hornero Studio Jobs",
-      "version": "2.1.3",
+      "version": "2.1.4",
       "description": "Render and export job monitor for HorneroOS Studio: shows queued, running, finished and interrupted jobs from the typed horneroctl studio jobs contract. Read-only; jobs are submitted and cancelled from the CLI or Control Center.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3033,12 +3106,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-jobs",
-      "sha256": "1beddc100814b6b4f6574a7aa03412a2eadf72c7ee92f4a0576a7aa7e5c02320",
+      "sha256": "4bdb6f9c2b03cc9e52c58348ba320a195553282d2a33b007cd848d5da0cd8e8f",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.72"
         },
         "changelog": [
+          {
+            "version": "2.1.4",
+            "notes": "Skip initial refresh in Gaming experience and stop polling when horneroctl binary is missing"
+          },
           {
             "version": "2.1.3",
             "notes": "Add missing-executable watchdog, loading state, accessible labels, and responsive width"
@@ -3199,7 +3276,7 @@
     {
       "id": "hornero-tailscale",
       "name": "Hornero Tailscale",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3235,13 +3312,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "0e8292c9289752b126bf47afb9d5b6d95ed7b057119ebdb86349f4e23ad1f715",
+      "sha256": "bd5b709522923727976a21918240e82475b16971e7cf3612b01c005104d87b83",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.3",
+            "notes": "Stop repeating tailscale status polls after missing binary detection in Bar and Tile and hide bar text on vertical rails"
+          },
           {
             "version": "1.1.2",
             "notes": "Skip repeated tailscale status polls after missing binary detection"
@@ -3282,7 +3363,7 @@
     {
       "id": "hornero-toolbox",
       "name": "Hornero Toolbox",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "Eight everyday tools in one Signal card: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter (network fetch only on explicit refresh).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3384,13 +3465,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "dc424edb4a4f333ec7cf2ba7952f27d9c44b72a16b6cbfee8f64437e46b0d0a2",
+      "sha256": "30afa5307f90c6285d42d962a11148dbc496be40dfdca085909e63c13c4b6f8e",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.5",
+            "notes": "Pause currency clock timer in Gaming experience"
+          },
           {
             "version": "1.0.4",
             "notes": "Inherit Theme.personalityMeta radii and borders on colour preview swatch with backwards-compatible fallbacks."
