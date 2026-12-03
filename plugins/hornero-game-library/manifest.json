@@ -3,8 +3,8 @@
   "pluginKit": 4,
   "id": "hornero-game-library",
   "name": "Hornero Game Library",
-  "version": "1.0.1",
-  "description": "Local-only, read-only game library across Steam, Heroic, and Lutris with Proton/runtime hints, instant search, and safe xdg-open launching. Scans on demand with zero background polling and zero network calls.",
+  "version": "1.0.2",
+  "description": "Local-only, read-only game library across Steam, Heroic, Lutris, and Epic Games Launcher local manifests with runtime hints, search, and safe launching. Zero polling, zero network, never reads credentials.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -34,6 +34,10 @@
     },
     "changelog": [
       {
+        "version": "1.0.2",
+        "notes": "Add read-only Epic Games Launcher (.item), standalone Legendary, and Lutris pga.db discovery without reading credentials"
+      },
+      {
         "version": "1.0.1",
         "notes": "Inherit Theme.personalityMeta radii and borders on game cards with backwards-compatible fallbacks."
       },
@@ -56,6 +60,7 @@
     "processCommands": [
       "find",
       "head",
+      "sqlite3",
       "xdg-open"
     ],
     "networkHosts": [],
@@ -73,7 +78,12 @@
       "showLutris": {
         "type": "boolean",
         "default": true,
-        "description": "Discover installed Lutris titles from local YAML manifests."
+        "description": "Discover installed Lutris titles from local YAML manifests and pga.db."
+      },
+      "showEpic": {
+        "type": "boolean",
+        "default": true,
+        "description": "Discover installed Epic Games Launcher titles from local .item manifests (read-only)."
       },
       "maxResults": {
         "type": "integer",

@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-tailscale",
   "name": "Hornero Tailscale",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -46,6 +46,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.3",
+        "notes": "Stop repeating tailscale status polls after missing binary detection in Bar and Tile and hide bar text on vertical rails"
+      },
       {
         "version": "1.1.2",
         "notes": "Skip repeated tailscale status polls after missing binary detection"

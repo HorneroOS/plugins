@@ -4,8 +4,9 @@ import Hornero.PluginKit
 import "LibraryLogic.js" as Logic
 
 // Hornero Game Library (dashboard surface): local-only, read-only discovery
-// of installed Steam, Heroic, and Lutris games with instant search and safe
-// launcher URI activation. Scans only on demand; zero background polling.
+// of installed Steam, Heroic, Lutris, and Epic Games Launcher titles with
+// instant search and safe launcher URI activation. Scans only on demand; zero
+// background polling, never reads auth tokens or credentials.
 Item {
     id: root
 
@@ -87,7 +88,8 @@ Item {
                         { id: "all", label: i18n.tr("All") },
                         { id: "steam", label: "Steam" },
                         { id: "heroic", label: "Heroic" },
-                        { id: "lutris", label: "Lutris" }
+                        { id: "lutris", label: "Lutris" },
+                        { id: "epic", label: "Epic" }
                     ]
 
                     UiButton {
@@ -106,7 +108,7 @@ Item {
                 visible: lib.scanning && !lib.hasScanned
                 width: parent.width
                 kind: "loading"
-                message: i18n.tr("Scanning local Steam, Heroic, and Lutris manifests…")
+                message: i18n.tr("Scanning local Steam, Heroic, Lutris, and Epic manifests…")
             }
 
             UiState {
@@ -114,7 +116,7 @@ Item {
                 width: parent.width
                 kind: "empty"
                 glyph: "device-gamepad-2"
-                message: i18n.tr("No local games found. Install games via Steam, Heroic, or Lutris, then refresh.")
+                message: i18n.tr("No local games found. Install games via Steam, Heroic, Lutris, or Epic Games Launcher, then refresh.")
             }
 
             UiState {
@@ -145,6 +147,7 @@ Item {
 
                             required property var modelData
                             readonly property string sizeText: Logic.formatSizeGib(modelData.sizeBytes)
+                            readonly property bool launchable: Logic.launchUri(modelData).length > 0
 
                             width: gameCol.width
                             height: body.implicitHeight + Theme.padding.normal * 2
@@ -182,7 +185,7 @@ Item {
 
                                         UiChip {
                                             text: row.modelData.storeLabel
-                                            tone: row.modelData.store === "steam" ? "signal" : row.modelData.store === "heroic" ? "cue" : "phosphor"
+                                            tone: row.modelData.store === "steam" ? "signal" : (row.modelData.store === "heroic" || row.modelData.store === "epic") ? "cue" : "phosphor"
                                         }
 
                                         UiChip {
@@ -201,12 +204,19 @@ Item {
                                 }
 
                                 UiButton {
+                                    visible: row.launchable
                                     variant: "primary"
                                     glyph: "player-play"
                                     text: i18n.tr("Launch")
                                     tooltipText: i18n.tr("Launch %1 via %2").arg(row.modelData.title).arg(row.modelData.storeLabel)
                                     accessibleName: i18n.tr("Launch %1").arg(row.modelData.title)
                                     onClicked: lib.launchGame(row.modelData)
+                                }
+
+                                UiChip {
+                                    visible: !row.launchable
+                                    text: i18n.tr("Read-only")
+                                    tone: "neutral"
                                 }
                             }
                         }
@@ -223,7 +233,7 @@ Item {
                     ? (lib.truncated
                         ? i18n.tr("%1 installed locally (manifest scan cap reached) · on-demand scan only, no network.").arg(i18n.formatNumber(lib.games.length))
                         : i18n.tr("%1 installed locally · on-demand scan only, no network.").arg(i18n.formatNumber(lib.games.length)))
-                    : i18n.tr("Reads local Steam, Heroic, and Lutris files on demand only.")
+                    : i18n.tr("Reads local Steam, Heroic, Lutris, and Epic files on demand only.")
             }
         }
     }

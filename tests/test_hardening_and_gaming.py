@@ -130,10 +130,48 @@ class HardeningRegressionTests(unittest.TestCase):
         self.assertIn("releaseOwner", read("hornero-gaming-hud", "GamingHudStore.js"))
         self.assertIn("releaseOwner", read("hornero-gaming-hud", "GamingHudData.qml"))
         self.assertIn("hasResult", read("hornero-tailscale", "TailscaleStore.js"))
+        self.assertIn("binaryMissing", read("hornero-tailscale", "TailscaleStore.js"))
+        for fname in ("Main.qml", "Bar.qml", "Tile.qml"):
+            ts_src = read("hornero-tailscale", fname)
+            self.assertIn("binaryMissing", ts_src, f"hornero-tailscale/{fname}")
+            self.assertIn("!root.binaryMissing", ts_src, f"hornero-tailscale/{fname}")
         self.assertIn("_waitingFollowUp", read("hornero-tailscale", "Tile.qml"))
+        self.assertIn('root.hostOrientation === "vertical"', read("hornero-tailscale", "Bar.qml"))
         self.assertIn("releaseOwner", read("hornero-game-library", "LibraryData.qml"))
         self.assertIn("steamVdfFlatpak", read("hornero-game-library", "LibraryData.qml"))
         self.assertIn("/.config/lutris/games", read("hornero-game-library", "LibraryData.qml"))
+        self.assertIn("Manifests/*.item", read("hornero-game-library", "LibraryData.qml"))
+        self.assertIn("-readonly", read("hornero-game-library", "LibraryData.qml"))
+        self.assertNotIn("user.json", read("hornero-game-library", "LibraryData.qml"))
+
+    def test_polling_plugins_guard_missing_binaries_and_gaming_mode(self):
+        for pid, fname in (
+            ("hornero-ai-usage", "UsageData.qml"),
+            ("hornero-device-battery", "Main.qml"),
+            ("hornero-git-board", "Main.qml"),
+            ("hornero-github-stats", "GithubData.qml"),
+            ("hornero-port-watch", "Main.qml"),
+            ("hornero-studio-audio", "Main.qml"),
+            ("hornero-studio-audio", "Dashboard.qml"),
+            ("hornero-studio-audio", "Tile.qml"),
+            ("hornero-studio-jobs", "Main.qml"),
+        ):
+            src = read(pid, fname)
+            self.assertIn("binaryMissing", src, f"{pid}/{fname}")
+        self.assertIn("_allRuntimesMissing", read("hornero-containers", "Main.qml"))
+        self.assertIn("missingGh", read("hornero-forge-board", "Main.qml"))
+        for pid, fname in (
+            ("hornero-ai-usage", "Agents.qml"),
+            ("hornero-ai-usage", "Bar.qml"),
+            ("hornero-clipboard", "Main.qml"),
+            ("hornero-clipboard", "Launcher.qml"),
+            ("hornero-toolbox", "Main.qml"),
+        ):
+            src = read(pid, fname)
+            self.assertIn('Theme.experience !== "gaming"', src, f"{pid}/{fname}")
+        self.assertIn('root.hostOrientation === "vertical"', read("hornero-countdown", "Main.qml"))
+        self.assertIn('root.hostOrientation === "vertical"', read("hornero-pomodoro", "Main.qml"))
+        self.assertIn('root.hostOrientation === "vertical"', read("hornero-moon-phase", "Bar.qml"))
 
     def test_gaming_hud_has_no_overlays_notifications_or_gaming_polling(self):
         for fname in ("Main.qml", "Dashboard.qml", "GamingHudData.qml"):
@@ -143,6 +181,8 @@ class HardeningRegressionTests(unittest.TestCase):
             self.assertNotIn("PanelWindow", src, fname)
         data = read("hornero-gaming-hud", "GamingHudData.qml")
         self.assertIn("running: root.active && !root.gamingExperience", data)
+        self.assertIn("_allMissing", data)
+        self.assertIn("_hcMissing", data)
 
     def test_game_library_has_no_timers_or_network(self):
         manifest = json.loads(read("hornero-game-library", "manifest.json"))
@@ -245,6 +285,186 @@ class GamingEssentialsLogicTests(unittest.TestCase):
         self.assertEqual(len(got[5]), 1)
         self.assertEqual(got[5][0]["model"], "DualSense Wireless Controller")
         self.assertEqual(got[5][0]["percent"], 65)
+
+    def test_epic_item_and_lutris_db_and_legendary_cli_parsing(self):
+        epic_ok = json.dumps({
+            "AppName": "Fortnite",
+            "DisplayName": "Fortnite",
+            "InstallSize": 75161927680,
+            "bIsIncompleteInstall": False,
+            "bIsApplication": True,
+            "MainGameAppName": "Fortnite",
+            "refresh_token": "SECRET_SHOULD_NEVER_APPEAR"
+        })
+        epic_incomplete = json.dumps({
+            "AppName": "IncompleteGame",
+            "DisplayName": "Incomplete",
+            "bIsIncompleteInstall": True,
+            "bIsApplication": True,
+        })
+        epic_dlc = json.dumps({
+            "AppName": "FortniteDLC1",
+            "DisplayName": "Season Pack",
+            "bIsIncompleteInstall": False,
+            "bIsApplication": True,
+            "MainGameAppName": "Fortnite",
+        })
+        epic_eos = json.dumps({
+            "AppName": "EpicOnlineServices",
+            "DisplayName": "Epic Online Services",
+            "bIsIncompleteInstall": False,
+            "bIsApplication": True,
+        })
+        lutris_db = json.dumps([
+            {"name": "Alan Wake 2", "slug": "alan-wake-2", "runner": "wine", "installed": 1, "lastplayed": 1700000000},
+            {"name": "Uninstalled", "slug": "uninstalled-game", "runner": "linux", "installed": 0, "lastplayed": 0},
+        ])
+        legendary_cli = json.dumps([
+            {"app_name": "Pigeon", "title": "Rocket League", "platform": "windows", "is_dlc": False}
+        ])
+        got = run_library_js([
+            f"parseEpicItem({json.dumps(epic_ok)}, '/home/u/.wine/drive_c/ProgramData/Epic/EpicGamesLauncher/Data/Manifests/abc.item')",
+            f"parseEpicItem({json.dumps(epic_incomplete)}, '/tmp/a.item')",
+            f"parseEpicItem({json.dumps(epic_dlc)}, '/tmp/b.item')",
+            f"parseEpicItem({json.dumps(epic_eos)}, '/tmp/c.item')",
+            "launchUri({store:'epic', id:'Fortnite'})",
+            f"parseLutrisDbJson({json.dumps(lutris_db)})",
+            f"parseHeroicInstalled({json.dumps(legendary_cli)}, 'legendary-cli')",
+            "launchUri({store:'heroic', id:'Pigeon', runner:'legendary-cli'})",
+        ])
+        self.assertEqual(got[0]["id"], "Fortnite")
+        self.assertEqual(got[0]["title"], "Fortnite")
+        self.assertEqual(got[0]["store"], "epic")
+        self.assertEqual(got[0]["storeLabel"], "Epic")
+        self.assertEqual(got[0]["runtime"], "Wine/Proton")
+        self.assertNotIn("SECRET_SHOULD_NEVER_APPEAR", json.dumps(got[0]))
+        self.assertIsNone(got[1])
+        self.assertIsNone(got[2])
+        self.assertIsNone(got[3])
+        self.assertEqual(got[4], "")
+        self.assertEqual(len(got[5]), 1)
+        self.assertEqual(got[5][0]["id"], "alan-wake-2")
+        self.assertEqual(got[5][0]["store"], "lutris")
+        self.assertEqual(got[6][0]["storeLabel"], "Legendary")
+        self.assertEqual(got[7], "")
+
+    def test_gaming_hud_perf_kernel_and_doctor_parsers(self):
+        perf_json = json.dumps({
+            "command": "perf status",
+            "ok": True,
+            "data": {
+                "active_profile": "competitive-gaming",
+                "sched_ext_supported": "true",
+                "sched_ext_state": "enabled",
+                "active_scx_scheduler": "scx_bpfland",
+                "effective_scheduler": "scx_bpfland",
+                "power_profile": "performance",
+            },
+        })
+        perf_eevdf_json = json.dumps({
+            "command": "perf status",
+            "ok": True,
+            "data": {
+                "active_profile": "balanced",
+                "sched_ext_supported": "true",
+                "sched_ext_state": "disabled",
+                "active_scx_scheduler": "",
+                "effective_scheduler": "eevdf (native)",
+                "power_profile": "balanced",
+            },
+        })
+        perf_unsupported_json = json.dumps({
+            "command": "perf status",
+            "ok": True,
+            "data": {
+                "active_profile": "gaming",
+                "sched_ext_supported": "false",
+                "sched_ext_state": "unsupported",
+                "active_scx_scheduler": "",
+                "effective_scheduler": "eevdf (native)",
+                "power_profile": "performance",
+            },
+        })
+        kern_eac_json = json.dumps({
+            "command": "kernel status",
+            "ok": True,
+            "data": {
+                "running_release": "7.3.6-cachyos-eac",
+                "running_pkgbase": "linux-cachyos-eac",
+                "sched_ext_available": "true",
+                "ntsync_available": "true",
+                "reboot_required": "false",
+            },
+        })
+        kern_arch_json = json.dumps({
+            "command": "kernel status",
+            "ok": True,
+            "data": {
+                "running_release": "7.3.6-arch1-2",
+                "running_pkgbase": "linux",
+                "sched_ext_available": "true",
+                "ntsync_available": "true",
+                "eac_signed": "false",
+                "reboot_required": "false",
+            },
+        })
+        doc_ok = json.dumps({
+            "command": "gaming doctor",
+            "ok": True,
+            "data": {"ntsync": "ok", "secure-boot": "ok", "eac-kernel-signature": "ok", "scx-scheduler": "ok"},
+        })
+        doc_fail = json.dumps({
+            "command": "gaming doctor",
+            "ok": False,
+            "data": {"ntsync": "ok", "secure-boot": "warn", "scx-scheduler": "warn", "gpu-driver-coherence": "fail"},
+        })
+        got = run_gaming_hud_js([
+            f"parsePerfStatus(0, {json.dumps(perf_json)}, 'disabled', '', 'balanced')",
+            f"parsePerfStatus(0, {json.dumps(perf_eevdf_json)}, 'disabled', '', 'performance')",
+            f"parsePerfStatus(0, {json.dumps(perf_unsupported_json)}, 'disabled', '', 'balanced')",
+            "parsePerfStatus(127, '', 'enabled\\n', 'lavd_1.0\\n', 'performance')",
+            "parsePerfStatus(127, '', 'disabled\\n', '', 'balanced')",
+            "parsePerfStatus(127, '', '', '', '')",
+            f"parseKernelStatus(0, {json.dumps(kern_eac_json)}, '7.3.6-arch1-2')",
+            f"parseKernelStatus(0, {json.dumps(kern_arch_json)}, '7.3.6-arch1-2')",
+            "parseKernelStatus(127, '', '7.3.6-arch1-2\\n')",
+            f"parseGamingDoctor(0, {json.dumps(doc_ok)})",
+            f"parseGamingDoctor(1, {json.dumps(doc_fail)})",
+            "parseGamingDoctor(127, '')",
+        ])
+        self.assertEqual(got[0], {"profile": "competitive-gaming", "scxState": "enabled", "scxScheduler": "scx_bpfland"})
+        self.assertEqual(got[1], {"profile": "balanced", "scxState": "disabled", "scxScheduler": ""})
+        self.assertEqual(got[2], {"profile": "gaming", "scxState": "unavailable", "scxScheduler": ""})
+        self.assertEqual(got[3], {"profile": "performance", "scxState": "enabled", "scxScheduler": "lavd_1.0"})
+        self.assertEqual(got[4], {"profile": "balanced", "scxState": "disabled", "scxScheduler": ""})
+        self.assertEqual(got[5], {"profile": "", "scxState": "unavailable", "scxScheduler": ""})
+        self.assertEqual(got[6]["release"], "7.3.6-cachyos-eac")
+        self.assertEqual(got[6]["kernelId"], "linux-cachyos-eac")
+        self.assertTrue(got[6]["eacSigned"])
+        self.assertTrue(got[6]["schedExt"])
+        self.assertTrue(got[6]["ntsyncAvailable"])
+        self.assertEqual(got[7]["release"], "7.3.6-arch1-2")
+        self.assertEqual(got[7]["kernelId"], "linux")
+        self.assertFalse(got[7]["eacSigned"])
+        self.assertTrue(got[7]["schedExt"])
+        self.assertTrue(got[7]["ntsyncAvailable"])
+        self.assertEqual(got[8]["release"], "7.3.6-arch1-2")
+        self.assertFalse(got[8]["eacSigned"])
+        self.assertTrue(got[9]["available"])
+        self.assertTrue(got[9]["ok"])
+        self.assertEqual(got[9]["passed"], 4)
+        self.assertEqual(got[9]["eacSignature"], "ok")
+        self.assertEqual(got[9]["scx"], "ok")
+        self.assertTrue(got[10]["available"])
+        self.assertFalse(got[10]["ok"])
+        self.assertEqual(got[10]["failed"], 1)
+        self.assertEqual(got[10]["warned"], 2)
+        self.assertEqual(got[10]["scx"], "warn")
+        self.assertFalse(got[11]["available"])
+
+        data_qml = read("hornero-gaming-hud", "GamingHudData.qml")
+        self.assertIn('["horneroctl", "mode", "set", target]', data_qml)
+        self.assertNotIn('"experience", "set"', data_qml)
 
 
 if __name__ == "__main__":

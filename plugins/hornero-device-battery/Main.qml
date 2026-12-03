@@ -154,8 +154,11 @@ Item {
     readonly property int lowCount: shownRows.filter(d => d.percent >= 0 && d.percent <= lowPercent && d.state !== "charging").length
 
     property bool pendingRun: false
+    property bool binaryMissing: false
 
     function refresh(): void {
+        if (binaryMissing)
+            return;
         if (!proc.running) {
             buffer = "";
             pendingRun = true;
@@ -172,6 +175,7 @@ Item {
         onTriggered: {
             if (root.pendingRun) {
                 root.pendingRun = false;
+                root.binaryMissing = true;
                 root.loaded = true;
                 root.failed = true;
             }
@@ -208,13 +212,13 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
+        running: root.visible && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh()
     }
 
-    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh()
-    Component.onCompleted: if (root.visible && Theme.experience !== "gaming")
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh()
 
     function tone(d) {

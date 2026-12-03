@@ -168,7 +168,7 @@ Item {
     }
 
     function refresh(): void {
-        if (scanning)
+        if (scanning || binaryMissing)
             return;
         const repos = splitRepos(repoSetting, maxRepos);
         if (repos.length === 0) {
@@ -184,6 +184,7 @@ Item {
     property var collected: []
     property bool _statusPending: false
     property bool _logPending: false
+    property bool binaryMissing: false
 
     function next(): void {
         if (queue.length === 0) {
@@ -227,10 +228,12 @@ Item {
         onTriggered: {
             if (root._statusPending && !statusProc.running) {
                 root._statusPending = false;
+                root.binaryMissing = true;
                 root._failCurrentStatus();
             }
             if (root._logPending && !logProc.running) {
                 root._logPending = false;
+                root.binaryMissing = true;
                 const entry = root.pending;
                 root.pending = null;
                 if (!entry)
@@ -319,11 +322,11 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && root.repoSetting.length > 0 && Theme.experience !== "gaming"
+        running: root.visible && root.repoSetting.length > 0 && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh()
     }
 
-    onVisibleChanged: if (visible && root.repoSetting.length > 0 && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && root.repoSetting.length > 0 && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh()
 
     // Re-scan when the repository list changes.
@@ -335,10 +338,14 @@ Item {
         id: refreshDelay
 
         interval: 1000
-        onTriggered: root.refresh()
+        onTriggered: if (root.visible && Theme.experience !== "gaming") {
+            root.binaryMissing = false;
+            root.refresh();
+        }
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming")
+        refresh()
 
     function chipTone(r) {
         return r.error ? "alert" : r.conflicted > 0 ? "alert" : dirtyCount(r) > 0 ? "signal" : (r.ahead > 0 || r.behind > 0) ? "cue" : "phosphor";

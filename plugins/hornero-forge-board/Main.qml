@@ -237,7 +237,7 @@ Item {
     Timer {
         interval: root.refreshMinutes * 60000
         repeat: true
-        running: root.visible && root.repoSetting.length > 0 && Theme.experience !== "gaming"
+        running: root.visible && root.repoSetting.length > 0 && Theme.experience !== "gaming" && !root.missingGh
         onTriggered: root.refresh()
     }
 
@@ -248,10 +248,12 @@ Item {
         id: settle
 
         interval: 1500
-        onTriggered: root.refresh()
+        onTriggered: if (root.visible && Theme.experience !== "gaming")
+            root.refresh()
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming")
+        refresh()
 
     function tone(state) {
         return state === "pass" ? "phosphor" : state === "fail" ? "alert" : state === "running" ? "cue" : "neutral";

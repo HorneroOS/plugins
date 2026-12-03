@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-countdown",
   "name": "Hornero Countdown",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Bar timers: a countdown with 5/10/25 minute presets and a stopwatch behind one indicator, deadline and anchor based so sleep never loses time.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -92,6 +92,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.2.2",
+        "notes": "Scale flash timer via Theme.effectiveDuration and hide bar label on vertical rails"
+      },
       {
         "version": "3.2.1",
         "notes": "Use UiPopover.hostOpen and keep popover layouts horizontal on vertical bar rails."

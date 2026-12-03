@@ -152,8 +152,14 @@ Item {
         root.loading = false;
     }
 
+    property bool binaryMissing: false
+
     function refresh(force: bool): void {
         if (!force && !root.active)
+            return;
+        if (force)
+            root.binaryMissing = false;
+        if (root.binaryMissing)
             return;
         if (root._pending > 0)
             return;
@@ -203,15 +209,18 @@ Item {
         if (root._statsPending && !statsProc.running) {
             root._statsPending = false;
             root._statsOk = false;
+            root.binaryMissing = true;
             root._done();
         }
         if (root._inboxPending && !inboxProc.running) {
             root._inboxPending = false;
             root._inboxOk = false;
+            root.binaryMissing = true;
             root._done();
         }
         if (root._agentPending && !agentProc.running) {
             root._agentPending = false;
+            root.binaryMissing = true;
             root.agentRecords = [];
             root._done();
         }
@@ -313,7 +322,7 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000 * root._backoff
         repeat: true
-        running: root.active && Theme.experience !== "gaming"
+        running: root.active && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh(false)
     }
 

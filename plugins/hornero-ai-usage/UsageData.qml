@@ -255,8 +255,14 @@ Item {
         root.lastUpdatedMs = snap.lastUpdatedMs;
     }
 
+    property bool binaryMissing: false
+
     function refresh(force: bool): void {
         if (!force && !root.active)
+            return;
+        if (force)
+            root.binaryMissing = false;
+        if (root.binaryMissing)
             return;
         if (agentProc.running || legacyProc.running)
             return;
@@ -493,7 +499,7 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000 * root._backoff
         repeat: true
-        running: root.active && Theme.experience !== "gaming"
+        running: root.active && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh(false)
     }
 
@@ -502,10 +508,14 @@ Item {
 
         interval: 400
         onTriggered: {
-            if (root._agentPending && !agentProc.running)
+            if (root._agentPending && !agentProc.running) {
+                root.binaryMissing = true;
                 root._finishAgent(-1);
-            if (root._legacyPending && !legacyProc.running)
+            }
+            if (root._legacyPending && !legacyProc.running) {
+                root.binaryMissing = true;
                 root._finishLegacy(-1);
+            }
         }
     }
 

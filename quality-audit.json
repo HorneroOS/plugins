@@ -1611,7 +1611,7 @@
         },
         "performance": {
           "status": "unverified",
-          "note": "Timer pauses in Gaming experience; live idle cost not yet measured."
+          "note": "Timer pauses in Gaming experience and after missing-binary detection across Main, Bar, and Tile; live idle cost not yet measured."
         },
         "screenshots": {
           "status": "fail",
@@ -1676,7 +1676,7 @@
     {
       "id": "hornero-game-library",
       "classification": "needs-upgrade",
-      "valueProposition": "Local-only, read-only game discovery across Steam, Heroic (Epic/GOG/Amazon), and Lutris with Proton/runtime hints, search filter, and safe URI launching.",
+      "valueProposition": "Local-only, read-only game discovery across Steam, Heroic (Epic/GOG/Amazon), Legendary, Lutris (YAML + pga.db), and Epic Games Launcher (.item manifests) with Proton/runtime hints, search filter, and safe URI launching.",
       "nativeOverlap": "No native shell equivalent; complements Control Center Apps with game store manifest discovery.",
       "dimensions": {
         "tooltips": {
@@ -1693,7 +1693,7 @@
         },
         "settings": {
           "status": "pass",
-          "note": "Typed showSteam/showHeroic/showLutris/maxResults settings declared and read via PluginKit Settings (static probe)."
+          "note": "Typed showSteam/showHeroic/showLutris/showEpic/maxResults settings declared and read via PluginKit Settings (static probe)."
         },
         "themeTokens": {
           "status": "pass",
@@ -1725,8 +1725,8 @@
     {
       "id": "hornero-gaming-hud",
       "classification": "needs-upgrade",
-      "valueProposition": "Gaming workstation readiness indicator and dashboard card for GameMode, Gamescope, MangoHud, connected UPower controller batteries, and Gaming experience toggle.",
-      "nativeOverlap": "No native shell equivalent for GameMode/Gamescope/MangoHud readiness; uses native Power facade for profile and horneroctl for Gaming experience mode.",
+      "valueProposition": "Gaming workstation readiness indicator and dashboard card for GameMode, Gamescope, MangoHud, active SCX/power profile, kernel/EAC readiness summary, connected UPower controller batteries, and Gaming experience toggle.",
+      "nativeOverlap": "No native shell equivalent for GameMode/Gamescope/MangoHud readiness; uses horneroctl --json (with Power/sysfs/proc fallbacks) for SCX, kernel, and Gaming experience mode.",
       "dimensions": {
         "tooltips": {
           "status": "pass",
@@ -1742,7 +1742,7 @@
         },
         "settings": {
           "status": "pass",
-          "note": "Typed showTools/showControllers/refreshSeconds settings declared and read via PluginKit Settings (static probe)."
+          "note": "Typed showTools/showReadiness/showControllers/refreshSeconds settings declared and read via PluginKit Settings (static probe)."
         },
         "themeTokens": {
           "status": "pass",

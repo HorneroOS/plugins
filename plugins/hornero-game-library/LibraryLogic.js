@@ -2,6 +2,8 @@
 
 // Pure JS parsers and shared in-memory cache for hornero-game-library.
 // Zero network calls, zero background timers; scans only on explicit load/refresh.
+// Strictly read-only manifest parsing: never reads or retains auth tokens,
+// cookies, refresh tokens, or credentials.
 
 var cachedGames = [];
 var hasScanned = false;
@@ -199,19 +201,96 @@ function parseHeroicInstalled(text, storeKind, titleMap) {
             continue;
         if (item.is_dlc === true)
             continue;
-        const runner = storeKind === "gog" ? "gog" : storeKind === "nile" ? "nile" : "legendary";
+        const runner = storeKind === "gog" ? "gog" : storeKind === "nile" ? "nile" : storeKind === "legendary-cli" ? "legendary-cli" : "legendary";
         const platform = String(item.platform || item.install_platform || "").toLowerCase();
         const runtime = platform === "linux" ? "Native" : platform === "windows" ? "Wine/Proton" : "";
         out.push({
             id: appName,
             title: title,
             store: "heroic",
-            storeLabel: "Heroic",
+            storeLabel: runner === "legendary-cli" ? "Legendary" : "Heroic",
             runner: runner,
             runtime: runtime,
             installed: true,
             sizeBytes: Number(item.install_size || 0) || 0,
             lastPlayed: 0
+        });
+    }
+    return out;
+}
+
+// Parse an Epic Games Launcher local `.item` manifest (ProgramData/Epic/EpicGamesLauncher/Data/Manifests/*.item).
+// Strictly read-only: extracts display/install metadata only, never tokens or credentials.
+function parseEpicItem(text, filePath) {
+    let data;
+    try {
+        data = JSON.parse(String(text || ""));
+    } catch (e) {
+        return null;
+    }
+    if (!data || typeof data !== "object")
+        return null;
+    if (data.bIsIncompleteInstall === true || data.bIsApplication === false)
+        return null;
+    const appName = String(data.AppName || "").trim();
+    const title = String(data.DisplayName || appName).trim();
+    if (!appName || !title || !/^[A-Za-z0-9_.-]+$/.test(appName))
+        return null;
+    // Skip DLC / add-on manifests when MainGameAppName differs from AppName.
+    const mainApp = String(data.MainGameAppName || "").trim();
+    if (mainApp && mainApp !== appName)
+        return null;
+    // Skip Epic runtime prerequisites and launcher self-updates.
+    if (/^(?:LauncherPrerequisites|EpicOnlineServices|UnrealEngineLauncher|UE_)/i.test(appName))
+        return null;
+    const sizeBytes = Number(data.InstallSize || 0);
+    return {
+        id: appName,
+        title: title,
+        store: "epic",
+        storeLabel: "Epic",
+        runner: "epic-launcher",
+        runtime: "Wine/Proton",
+        installed: true,
+        sizeBytes: isFinite(sizeBytes) && sizeBytes > 0 ? sizeBytes : 0,
+        lastPlayed: 0
+    };
+}
+
+// Parse Lutris SQLite `pga.db` JSON export (`SELECT name, slug, runner, installed, lastplayed FROM games ...`).
+function parseLutrisDbJson(text) {
+    let rows;
+    try {
+        rows = JSON.parse(String(text || ""));
+    } catch (e) {
+        return [];
+    }
+    if (!Array.isArray(rows))
+        return [];
+    const out = [];
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        if (!row || typeof row !== "object")
+            continue;
+        if (row.installed !== 1 && row.installed !== true)
+            continue;
+        const slug = String(row.slug || "").trim();
+        const title = String(row.name || slug).trim();
+        if (!slug || !title || !/^[A-Za-z0-9_.-]+$/.test(slug))
+            continue;
+        const runner = String(row.runner || "").trim();
+        const runtime = runner === "wine" ? "Wine" : runner === "linux" ? "Native" : runner;
+        const lastPlayed = Number(row.lastplayed || 0);
+        out.push({
+            id: slug,
+            title: title,
+            store: "lutris",
+            storeLabel: "Lutris",
+            runner: runner || "lutris",
+            runtime: runtime,
+            installed: true,
+            sizeBytes: 0,
+            lastPlayed: isFinite(lastPlayed) && lastPlayed > 0 ? lastPlayed : 0
         });
     }
     return out;
