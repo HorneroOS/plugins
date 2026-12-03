@@ -149,6 +149,7 @@ Item {
 
     property bool podmanMissing: false
     property bool dockerMissing: false
+    readonly property bool _allRuntimesMissing: (runtimeMode === "podman" && podmanMissing) || (runtimeMode === "docker" && dockerMissing) || (podmanMissing && dockerMissing)
 
     // stage 0: podman (unless docker-only); stage 1: docker (when asked or as auto fallback); 2: done.
     function runStage(): void {
@@ -241,14 +242,20 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
+        running: root.visible && Theme.experience !== "gaming" && !root._allRuntimesMissing
         onTriggered: root.refresh()
     }
 
-    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && Theme.experience !== "gaming" && !root._allRuntimesMissing)
         refresh()
-    onRuntimeModeChanged: refresh()
-    Component.onCompleted: refresh()
+    onRuntimeModeChanged: {
+        podmanMissing = false;
+        dockerMissing = false;
+        if (root.visible && Theme.experience !== "gaming")
+            refresh();
+    }
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming")
+        refresh()
 
     function chipTone(s) {
         return s === "running" ? "phosphor" : (s === "paused" || s === "restarting") ? "cue" : s === "dead" ? "alert" : "neutral";

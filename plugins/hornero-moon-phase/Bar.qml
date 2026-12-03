@@ -77,8 +77,9 @@ Item {
         id: indicator
 
         variant: "quiet"
-        text: root.hostCompact ? "~" + String(Math.round(root.illumination * 100)) + "%" : i18n.tr("Moon ~%1%").arg(String(Math.round(root.illumination * 100)))
-        tooltipText: i18n.tr("Moon Phase: activate for details (approximate)")
+        glyph: "moon"
+        text: root.hostOrientation === "vertical" ? "" : (root.hostCompact ? "~" + String(Math.round(root.illumination * 100)) + "%" : i18n.tr("Moon ~%1%").arg(String(Math.round(root.illumination * 100))))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : i18n.tr("Moon Phase: activate for details (approximate)")
         accessibleName: i18n.tr("Moon Phase details (approximate)")
         onClicked: popover.toggle()
     }

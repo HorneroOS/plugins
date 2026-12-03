@@ -34,7 +34,7 @@ Item {
     Timer {
         interval: 30000
         repeat: true
-        running: root.visible
+        running: root.visible && Theme.experience !== "gaming"
         triggeredOnStart: true
         onTriggered: root.nowMs = Date.now()
     }

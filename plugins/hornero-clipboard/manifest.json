@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-clipboard",
   "name": "Hornero Clipboard",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Opt-in local clipboard history (off by default): text only, kept in memory and never written to disk, skips password-manager secrets. When built-in >clip owns >clipboard, search is inactive; pause, resume and clear stay available as commands.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -73,6 +73,10 @@
       "minShellVersion": "1.3.0"
     },
     "changelog": [
+      {
+        "version": "1.0.2",
+        "notes": "Pause clipboard age/count timers in Gaming experience"
+      },
       {
         "version": "1.0.1",
         "notes": "Require explicit opt-in (recording defaults false) before spawning wl-paste --watch and clarify local-only privacy copy."

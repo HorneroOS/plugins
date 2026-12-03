@@ -28,6 +28,8 @@ Item {
     implicitHeight: content.implicitHeight
 
     function refresh(): void {
+        if (binaryMissing)
+            return;
         if (!listProc.running) {
             root.buffer = "";
             root._pendingRun = true;
@@ -42,7 +44,8 @@ Item {
         return parts[parts.length - 1] || String(path);
     }
 
-    Component.onCompleted: refresh()
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming")
+        refresh()
 
     Translations {
         id: i18n
@@ -61,14 +64,16 @@ Item {
     readonly property bool showAdapter: pluginSettings.value("showAdapter", true) !== false
     readonly property bool showFinished: pluginSettings.value("showFinished", true) !== false
 
+    property bool binaryMissing: false
+
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
+        running: root.visible && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh()
     }
 
-    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh()
 
     Timer {
@@ -76,8 +81,10 @@ Item {
 
         interval: 400
         onTriggered: {
-            if (root._pendingRun && !listProc.running)
+            if (root._pendingRun && !listProc.running) {
+                root.binaryMissing = true;
                 root.finishRun(-1);
+            }
         }
     }
 

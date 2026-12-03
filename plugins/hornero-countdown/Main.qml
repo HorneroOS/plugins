@@ -206,7 +206,7 @@ Item {
     }
 
     Timer {
-        interval: 600
+        interval: Math.max(200, Theme.effectiveDuration(600))
         repeat: true
         running: root.finished && root.visible && !Theme.reducedMotion
         onTriggered: root.flashOn = !root.flashOn
@@ -217,7 +217,7 @@ Item {
 
         variant: root.finished && root.flashOn && !Theme.reducedMotion ? "primary" : "quiet"
         glyph: root.showStopwatch ? "clock" : "hourglass"
-        text: root.showStopwatch ? root.swFmt(root.swElapsedMs, root.showTenths && !root.hostCompact) : root.finished ? i18n.tr("DONE") : root.fmt(root.remainingSeconds)
+        text: (root.hostOrientation === "vertical") ? "" : (root.showStopwatch ? root.swFmt(root.swElapsedMs, root.showTenths && !root.hostCompact) : root.finished ? i18n.tr("DONE") : root.fmt(root.remainingSeconds))
         tooltipText: (popover.hostOpen || popover.opened) ? "" : i18n.tr("Timers: activate for countdown and stopwatch")
         accessibleName: root.showStopwatch ? i18n.tr("Stopwatch %1").arg(root.swFmt(root.swElapsedMs, root.showTenths)) : root.finished ? i18n.tr("Countdown finished") : i18n.tr("Countdown %1 remaining").arg(root.fmt(root.remainingSeconds))
         onClicked: popover.toggle()

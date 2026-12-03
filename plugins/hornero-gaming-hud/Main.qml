@@ -3,9 +3,10 @@ import QtQuick.Layouts
 import Hornero.PluginKit
 
 // Hornero Gaming Readiness (bar surface): compact bar status indicator and
-// popover showing GameMode, Gamescope, MangoHud, connected controllers,
-// power profile, and Gaming experience toggle. Zero overlays, zero
-// notifications, and zero background polling in Gaming mode or while hidden.
+// popover showing GameMode, Gamescope, MangoHud, active SCX/power profile,
+// kernel/EAC readiness summary, connected controllers, and Gaming mode toggle.
+// Zero overlays, zero notifications, zero process/memory injection, zero
+// fabricated FPS/latency metrics, and zero background polling in Gaming mode or while hidden.
 Item {
     id: root
 
@@ -36,6 +37,36 @@ Item {
         active: (root.visible || popover.hostOpen || popover.opened) && !hud.gamingExperience
     }
 
+    function scxText(): string {
+        if (hud.scxState === "enabled")
+            return hud.scxScheduler.length > 0 ? hud.scxScheduler : i18n.tr("Active");
+        if (hud.scxState === "disabled")
+            return i18n.tr("Native (EEVDF)");
+        return i18n.tr("Unavailable");
+    }
+
+    function kernelText(): string {
+        if (hud.kernelRelease.length === 0)
+            return i18n.tr("Unavailable");
+        let suffix = "";
+        if (hud.kernelEacSigned)
+            suffix = " · EAC";
+        else if (hud.doctor.ntsync === "ok")
+            suffix = " · NTSYNC";
+        return hud.kernelRelease + suffix;
+    }
+
+    function readinessText(): string {
+        if (!hud.doctor.available)
+            return i18n.tr("Unavailable");
+        const base = i18n.tr("%1/%2 checks ok").arg(hud.doctor.passed).arg(hud.doctor.total);
+        if (hud.doctor.eacSignature === "ok")
+            return base + " · " + i18n.tr("EAC signed");
+        if (hud.doctor.failed > 0)
+            return base + " · " + i18n.tr("Attention");
+        return base;
+    }
+
     UiButton {
         id: indicator
 
@@ -58,7 +89,7 @@ Item {
         accessibleName: i18n.tr("Gaming readiness")
 
         Column {
-            width: 310
+            width: 320
             spacing: Theme.spacing.small
 
             UiStack {
@@ -72,8 +103,8 @@ Item {
                 }
 
                 UiChip {
-                    text: hud.gamingExperience ? i18n.tr("GAMING MODE") : i18n.tr("READY")
-                    tone: hud.gamingExperience ? "signal" : "neutral"
+                    text: hud.gamingExperience ? i18n.tr("GAMING MODE") : (hud.loaded && hud.doctor.available && !hud.doctor.ok ? i18n.tr("CHECK") : i18n.tr("READY"))
+                    tone: hud.gamingExperience ? "signal" : (hud.loaded && hud.doctor.available && !hud.doctor.ok ? "cue" : "neutral")
                 }
             }
 
@@ -117,11 +148,35 @@ Item {
                 }
             }
 
-            UiDetailRow {
-                visible: Power.profile !== ""
+            Column {
+                visible: hud.showReadiness && hud.loaded
                 width: parent.width
-                label: i18n.tr("Power profile")
-                value: Power.profile
+                spacing: Theme.spacing.small
+
+                UiDetailRow {
+                    visible: (hud.perfProfile || Power.profile) !== ""
+                    width: parent.width
+                    label: i18n.tr("Power profile")
+                    value: hud.perfProfile || Power.profile
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("Scheduler")
+                    value: root.scxText()
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("Kernel")
+                    value: root.kernelText()
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("Local readiness")
+                    value: root.readinessText()
+                }
             }
 
             Column {

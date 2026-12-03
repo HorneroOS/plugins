@@ -175,7 +175,7 @@ Item {
     Timer {
         interval: 60000
         repeat: true
-        running: History.count() > 0
+        running: History.count() > 0 && Theme.experience !== "gaming"
         onTriggered: {
             History.purge(Date.now(), root.retentionMinutes);
             root.tick++;

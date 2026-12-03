@@ -87,7 +87,7 @@ Item {
                 visible: lib.scanning && !lib.hasScanned
                 width: parent.width
                 kind: "loading"
-                message: i18n.tr("Scanning local Steam, Heroic, and Lutris manifests…")
+                message: i18n.tr("Scanning local Steam, Heroic, Lutris, and Epic manifests…")
             }
 
             UiState {
@@ -95,7 +95,7 @@ Item {
                 width: parent.width
                 kind: "empty"
                 glyph: "device-gamepad-2"
-                message: i18n.tr("No local games found. Install games via Steam, Heroic, or Lutris, then refresh.")
+                message: i18n.tr("No local games found. Install games via Steam, Heroic, Lutris, or Epic Games Launcher, then refresh.")
             }
 
             Repeater {
@@ -103,14 +103,17 @@ Item {
 
                 UiActionRow {
                     required property var modelData
+                    readonly property bool launchable: Logic.launchUri(modelData).length > 0
 
                     width: parent.width
-                    glyph: "player-play"
+                    glyph: launchable ? "player-play" : "device-gamepad-2"
+                    enabled: launchable
                     text: modelData.title + " · " + modelData.storeLabel + (modelData.runtime ? " (" + modelData.runtime + ")" : "")
-                    accessibleName: i18n.tr("Launch %1").arg(modelData.title)
+                    tooltipText: launchable ? i18n.tr("Launch %1 via %2").arg(modelData.title).arg(modelData.storeLabel) : i18n.tr("Discovered from local manifest; launch from %1").arg(modelData.storeLabel)
+                    accessibleName: launchable ? i18n.tr("Launch %1").arg(modelData.title) : modelData.title
                     onClicked: {
-                        lib.launchGame(modelData);
-                        popover.dismiss();
+                        if (lib.launchGame(modelData))
+                            popover.dismiss();
                     }
                 }
             }

@@ -177,8 +177,11 @@ Item {
     readonly property var shownRows: compose(sockets, watched, protocolMode, scopeMode, Math.min(maxRows, fitRows))
 
     property bool pendingRun: false
+    property bool binaryMissing: false
 
     function refresh(): void {
+        if (binaryMissing)
+            return;
         if (!proc.running) {
             buffer = "";
             pendingRun = true;
@@ -193,6 +196,7 @@ Item {
         onTriggered: {
             if (root.pendingRun) {
                 root.pendingRun = false;
+                root.binaryMissing = true;
                 root.loaded = true;
                 root.failed = true;
             }
@@ -229,13 +233,14 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
+        running: root.visible && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh()
     }
 
-    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh()
-    Component.onCompleted: refresh()
+    Component.onCompleted: if (root.visible && Theme.experience !== "gaming" && !root.binaryMissing)
+        refresh()
 
     function reachText(r) {
         return r.reach === 2 ? i18n.tr("EXPOSED") : r.reach === 1 ? i18n.tr("LAN") : i18n.tr("LOCAL");

@@ -116,12 +116,16 @@
     },
     "hornero-game-library": {
       "program:find": {
-        "en": "Finds local Steam, Heroic, and Lutris game manifest files on demand (read-only).",
-        "es": "Busca archivos de manifiesto locales de Steam, Heroic y Lutris a pedido (solo lectura)."
+        "en": "Finds local Steam, Heroic, Lutris, and Epic Games Launcher manifest files on demand (read-only).",
+        "es": "Busca archivos de manifiesto locales de Steam, Heroic, Lutris y Epic Games Launcher a pedido (solo lectura)."
       },
       "program:head": {
-        "en": "Reads the headers of discovered local Steam and Lutris game manifests (read-only).",
-        "es": "Lee los encabezados de los manifiestos locales descubiertos de Steam y Lutris (solo lectura)."
+        "en": "Reads discovered local Steam, Heroic, Lutris, and Epic manifest files (read-only; never reads tokens or credentials).",
+        "es": "Lee los manifiestos locales descubiertos de Steam, Heroic, Lutris y Epic (solo lectura; nunca lee tokens ni credenciales)."
+      },
+      "program:sqlite3": {
+        "en": "Reads installed game titles from the local Lutris pga.db SQLite database in read-only mode.",
+        "es": "Lee títulos de juegos instalados desde la base de datos SQLite local pga.db de Lutris en modo solo lectura."
       },
       "program:xdg-open": {
         "en": "Launches the game you choose using its validated steam://, heroic://, or lutris: URI.",
@@ -146,8 +150,8 @@
         "es": "Lee el nivel de batería de controles de juego conectados con upower -d (solo lectura; pausado cuando está oculto o en modo Gaming)."
       },
       "program:horneroctl": {
-        "en": "Switches the shell between Everyday and Gaming experience modes when you click the Gaming mode toggle.",
-        "es": "Alterna el shell entre las experiencias Everyday y Gaming cuando activás el botón de modo Gaming."
+        "en": "Reads local gaming readiness, active SCX/power profile, and kernel status with horneroctl --json (read-only), and switches between Everyday and Gaming experience modes when you click the Gaming mode toggle.",
+        "es": "Lee el estado local de juego, el perfil SCX/energía activo y el estado del kernel con horneroctl --json (solo lectura), y alterna entre las experiencias Everyday y Gaming cuando activás el botón de modo Gaming."
       }
     }
   }

@@ -92,6 +92,7 @@ Item {
 
     function _applyStore(snap: var, followUp: bool): void {
         if (snap && snap.hasResult && !root._waitingFollowUp) {
+            root.binaryMissing = !!snap.binaryMissing;
             root.failed = !(snap.ok && root.parseStatus(snap.raw));
             root.loaded = true;
         }
@@ -101,8 +102,14 @@ Item {
         }
     }
 
+    property bool binaryMissing: false
+
     function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
+            return;
+        if (force)
+            binaryMissing = false;
+        if (binaryMissing)
             return;
         const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force);
         if (gate === "queued") {
@@ -136,9 +143,10 @@ Item {
         onTriggered: {
             if (root._statusPending && !statusProc.running) {
                 root._statusPending = false;
+                root.binaryMissing = true;
                 root.failed = true;
                 root.loaded = true;
-                Store.finishFetch(root._ownerId, false, "");
+                Store.finishFetch(root._ownerId, false, "", true);
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
@@ -164,10 +172,11 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
+            root.binaryMissing = false;
             const ok = code === 0 && root.parseStatus(root.buffer);
             root.failed = !ok;
             root.loaded = true;
-            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "");
+            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "", false);
         }
     }
 
@@ -189,18 +198,18 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: (root.visible || popover.hostOpen || popover.opened) && Theme.experience !== "gaming"
+        running: (root.visible || popover.hostOpen || popover.opened) && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh(false)
     }
 
-    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh(false)
     Component.onCompleted: {
         root._storeCb = (snap, followUp) => root._applyStore(snap, followUp);
         const existing = Store.subscribe(root._storeCb);
         if (existing && existing.hasResult)
             root._applyStore(existing, false);
-        if (root.visible && Theme.experience !== "gaming")
+        if (root.visible && Theme.experience !== "gaming" && !root.binaryMissing)
             refresh(false);
     }
     Component.onDestruction: {
@@ -214,7 +223,7 @@ Item {
 
         variant: "quiet"
         glyph: root.isConnected ? "shield-lock" : "shield"
-        text: root.hostCompact ? "" : (root.failed ? i18n.tr("VPN") : root.isConnected ? (root.exitNodeName.length > 0 ? root.exitNodeName : i18n.tr("VPN On")) : i18n.tr("VPN Off"))
+        text: (root.hostCompact || root.hostOrientation === "vertical") ? "" : (root.failed ? i18n.tr("VPN") : root.isConnected ? (root.exitNodeName.length > 0 ? root.exitNodeName : i18n.tr("VPN On")) : i18n.tr("VPN Off"))
         tooltipText: (popover.hostOpen || popover.opened) ? "" : (root.isConnected ? i18n.tr("Tailscale connected") : i18n.tr("Tailscale disconnected"))
         accessibleName: root.isConnected ? i18n.tr("Tailscale connected") : i18n.tr("Tailscale disconnected")
         onClicked: popover.toggle()

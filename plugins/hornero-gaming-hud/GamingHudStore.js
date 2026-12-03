@@ -1,7 +1,8 @@
 .pragma library
 
 // Shared in-memory store and pure JS parsers for hornero-gaming-hud.
-// Never emits notifications or overlays; polling stops in Gaming mode or when hidden.
+// Never emits notifications or overlays, never injects into games, never
+// fabricates FPS/latency metrics, and stops polling in Gaming mode or when hidden.
 
 var snapshot = {
     loaded: false,
@@ -10,6 +11,27 @@ var snapshot = {
     gamescopeVersion: "",
     mangohudVersion: "",
     controllers: [],
+    perfProfile: "",
+    scxState: "unavailable",
+    scxScheduler: "",
+    kernelRelease: "",
+    kernelId: "",
+    kernelEacSigned: false,
+    kernelSchedExt: false,
+    kernelRebootRequired: false,
+    doctor: {
+        available: false,
+        ok: false,
+        passed: 0,
+        total: 0,
+        warned: 0,
+        failed: 0,
+        ntsync: "",
+        secureBoot: "",
+        tpm2: "",
+        eacSignature: "",
+        scx: ""
+    },
     lastUpdatedMs: 0
 };
 var lastAttemptMs = 0;
@@ -127,4 +149,139 @@ function parseControllers(upowerText) {
         }
     }
     return out.filter(d => d.present && d.type === "gaming-input");
+}
+
+function _parseJsonEnvelope(stdoutText) {
+    const raw = String(stdoutText || "").trim();
+    if (!raw)
+        return null;
+    try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object")
+            return null;
+        return parsed;
+    } catch (e) {
+        return null;
+    }
+}
+
+function _isTrue(v) {
+    return v === true || v === "true" || v === "1" || v === 1;
+}
+
+// Parse `horneroctl --json perf status` with graceful fallback to Power.profile and sysfs sched_ext.
+function parsePerfStatus(code, stdoutText, sysfsScxState, sysfsScxOps, powerProfile) {
+    const env = code === 0 ? _parseJsonEnvelope(stdoutText) : null;
+    const data = (env && env.ok === true && env.data && typeof env.data === "object") ? env.data : null;
+    const fallbackProfile = String(powerProfile || "").trim();
+    const rawState = String(sysfsScxState || "").trim().toLowerCase();
+    const rawOps = String(sysfsScxOps || "").trim();
+
+    if (data) {
+        const profile = String(data.profile || data.power_profile || data.current || fallbackProfile).trim();
+        const sched = String(data.scheduler || data.scx_scheduler || data.scx_ops || rawOps).trim();
+        let scxState = String(data.scx_state || "").trim().toLowerCase();
+        if (!scxState) {
+            if (_isTrue(data.scx_active))
+                scxState = "enabled";
+            else if (data.scx_available === false || data.scx_available === "false")
+                scxState = "unavailable";
+            else if (rawState === "enabled" || rawState === "disabled")
+                scxState = rawState;
+            else
+                scxState = "disabled";
+        }
+        return {
+            profile: profile,
+            scxState: scxState,
+            scxScheduler: scxState === "enabled" ? sched : ""
+        };
+    }
+
+    let scxState = "unavailable";
+    if (rawState === "enabled")
+        scxState = "enabled";
+    else if (rawState === "disabled")
+        scxState = "disabled";
+
+    return {
+        profile: fallbackProfile,
+        scxState: scxState,
+        scxScheduler: scxState === "enabled" ? rawOps : ""
+    };
+}
+
+// Parse `horneroctl --json kernel status` with graceful fallback to /proc/sys/kernel/osrelease.
+function parseKernelStatus(code, stdoutText, osReleaseText) {
+    const fallbackRelease = String(osReleaseText || "").trim();
+    const env = code === 0 ? _parseJsonEnvelope(stdoutText) : null;
+    const data = (env && env.ok === true && env.data && typeof env.data === "object") ? env.data : null;
+    if (!data) {
+        return {
+            release: fallbackRelease,
+            kernelId: "",
+            eacSigned: false,
+            schedExt: false,
+            rebootRequired: false
+        };
+    }
+    return {
+        release: String(data.running || data.running_release || data.release || fallbackRelease).trim(),
+        kernelId: String(data.running_id || data.kernel_id || "").trim(),
+        eacSigned: _isTrue(data.eac_signed) || _isTrue(data.eacSigned),
+        schedExt: _isTrue(data.sched_ext) || _isTrue(data.schedExt),
+        rebootRequired: _isTrue(data.reboot_required) || _isTrue(data.rebootRequired)
+    };
+}
+
+// Parse `horneroctl --json gaming doctor` output (including non-zero exit when checks fail).
+function parseGamingDoctor(code, stdoutText) {
+    const empty = {
+        available: false,
+        ok: false,
+        passed: 0,
+        total: 0,
+        warned: 0,
+        failed: 0,
+        ntsync: "",
+        secureBoot: "",
+        tpm2: "",
+        eacSignature: "",
+        scx: ""
+    };
+    const env = _parseJsonEnvelope(stdoutText);
+    if (!env || typeof env.data !== "object" || env.data === null)
+        return empty;
+    if (code !== 0 && env.command !== "gaming doctor")
+        return empty;
+    const data = env.data;
+    const keys = Object.keys(data);
+    let passed = 0;
+    let warned = 0;
+    let failed = 0;
+    for (let i = 0; i < keys.length; i++) {
+        const val = String(data[keys[i]] || "").toLowerCase();
+        if (val === "ok")
+            passed += 1;
+        else if (val === "warn")
+            warned += 1;
+        else if (val === "fail")
+            failed += 1;
+    }
+    const total = passed + warned + failed;
+    if (total === 0)
+        return empty;
+    return {
+        available: true,
+        ok: env.ok === true && failed === 0,
+        passed: passed,
+        total: total,
+        warned: warned,
+        failed: failed,
+        ntsync: String(data["ntsync"] || ""),
+        secureBoot: String(data["secure-boot"] || ""),
+        tpm2: String(data["tpm2"] || ""),
+        eacSignature: String(data["eac-kernel-signature"] || data["eac"] || ""),
+        scx: String(data["scx"] || "")
+    };
 }

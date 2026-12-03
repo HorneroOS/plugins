@@ -3,7 +3,9 @@ import QtQuick.Layouts
 import Hornero.PluginKit
 
 // Hornero Gaming Readiness (dashboard surface): workstation readiness
-// card for GameMode, Gamescope, MangoHud, controllers, and Gaming mode.
+// card for GameMode, Gamescope, MangoHud, active SCX/power profile,
+// kernel/EAC local readiness, controllers, and Gaming mode.
+// Strictly non-injecting and never fabricates FPS/latency metrics.
 Item {
     id: root
 
@@ -36,6 +38,48 @@ Item {
         active: root.visible && !hud.gamingExperience
     }
 
+    function scxText(): string {
+        if (hud.scxState === "enabled")
+            return hud.scxScheduler.length > 0 ? hud.scxScheduler : i18n.tr("Active");
+        if (hud.scxState === "disabled")
+            return i18n.tr("Native (EEVDF)");
+        return i18n.tr("Unavailable");
+    }
+
+    function kernelText(): string {
+        if (hud.kernelRelease.length === 0)
+            return i18n.tr("Unavailable");
+        let suffix = "";
+        if (hud.kernelEacSigned)
+            suffix = " · EAC";
+        else if (hud.doctor.ntsync === "ok")
+            suffix = " · NTSYNC";
+        return hud.kernelRelease + suffix;
+    }
+
+    function readinessText(): string {
+        if (!hud.doctor.available)
+            return i18n.tr("Unavailable");
+        const base = i18n.tr("%1/%2 checks ok").arg(hud.doctor.passed).arg(hud.doctor.total);
+        if (hud.doctor.eacSignature === "ok")
+            return base + " · " + i18n.tr("EAC signed");
+        if (hud.doctor.failed > 0)
+            return base + " · " + i18n.tr("Attention");
+        return base;
+    }
+
+    function secureBootSummary(): string {
+        if (hud.doctor.eacSignature === "ok")
+            return i18n.tr("EAC signed");
+        if (hud.doctor.secureBoot === "ok")
+            return i18n.tr("Ready");
+        if (hud.doctor.secureBoot === "warn")
+            return i18n.tr("Firmware action");
+        if (hud.doctor.secureBoot === "fail")
+            return i18n.tr("Attention");
+        return "";
+    }
+
     UiCard {
         id: card
 
@@ -54,8 +98,8 @@ Item {
                 spacing: Theme.spacing.small
 
                 UiChip {
-                    text: hud.gamingExperience ? i18n.tr("GAMING MODE") : i18n.tr("READY")
-                    tone: hud.gamingExperience ? "signal" : "neutral"
+                    text: hud.gamingExperience ? i18n.tr("GAMING MODE") : (hud.loaded && hud.doctor.available && !hud.doctor.ok ? i18n.tr("CHECK") : i18n.tr("READY"))
+                    tone: hud.gamingExperience ? "signal" : (hud.loaded && hud.doctor.available && !hud.doctor.ok ? "cue" : "neutral")
                 }
 
                 Item {
@@ -112,11 +156,47 @@ Item {
                 }
             }
 
-            UiDetailRow {
-                visible: Power.profile !== ""
+            Column {
+                visible: hud.showReadiness && hud.loaded
                 width: parent.width
-                label: i18n.tr("Power profile")
-                value: Power.profile
+                spacing: Theme.spacing.small
+
+                UiText {
+                    role: "eyebrow"
+                    text: i18n.tr("SYSTEM & READINESS")
+                }
+
+                UiDetailRow {
+                    visible: (hud.perfProfile || Power.profile) !== ""
+                    width: parent.width
+                    label: i18n.tr("Power profile")
+                    value: hud.perfProfile || Power.profile
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("Scheduler")
+                    value: root.scxText()
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("Kernel")
+                    value: root.kernelText()
+                }
+
+                UiDetailRow {
+                    width: parent.width
+                    label: i18n.tr("Local readiness")
+                    value: root.readinessText()
+                }
+
+                UiDetailRow {
+                    visible: root.secureBootSummary().length > 0
+                    width: parent.width
+                    label: i18n.tr("EAC / Secure Boot")
+                    value: root.secureBootSummary()
+                }
             }
 
             Column {
@@ -158,7 +238,7 @@ Item {
                 role: "caption"
                 wrapMode: Text.WordWrap
                 color: Theme.palette.inkMuted
-                text: i18n.tr("Zero overlays and zero background polling while Gaming mode is active or hidden.")
+                text: i18n.tr("Local telemetry only: no overlay injection, no fabricated FPS/latency, and zero background polling while Gaming mode is active or hidden.")
             }
         }
     }

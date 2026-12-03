@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-toolbox",
   "name": "Hornero Toolbox",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Eight everyday tools in one Signal card: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter (network fetch only on explicit refresh).",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -29,6 +29,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.5",
+        "notes": "Pause currency clock timer in Gaming experience"
+      },
       {
         "version": "1.0.4",
         "notes": "Inherit Theme.personalityMeta radii and borders on colour preview swatch with backwards-compatible fallbacks."

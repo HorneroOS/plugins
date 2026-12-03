@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-device-battery",
   "name": "Hornero Device Battery",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -36,6 +36,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.5",
+        "notes": "Stop polling after missing upower binary detection"
+      },
       {
         "version": "1.0.4",
         "notes": "Inherit Theme.personalityMeta radii and borders on device rows with backwards-compatible fallbacks."

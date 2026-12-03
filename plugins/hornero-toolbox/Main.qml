@@ -857,7 +857,7 @@ Item {
             Timer {
                 interval: 60000
                 repeat: true
-                running: currencyTab.visible && currencyTab.cache.ok && !currencyTab.cache.stale
+                running: currencyTab.visible && currencyTab.cache.ok && !currencyTab.cache.stale && Theme.experience !== "gaming"
                 onTriggered: currencyTab.clockNowMs = Date.now()
             }
 

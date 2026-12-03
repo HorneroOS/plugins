@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-studio-jobs",
   "name": "Hornero Studio Jobs",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "description": "Render and export job monitor for HorneroOS Studio: shows queued, running, finished and interrupted jobs from the typed horneroctl studio jobs contract. Read-only; jobs are submitted and cancelled from the CLI or Control Center.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -52,6 +52,10 @@
       "minShellVersion": "1.2.72"
     },
     "changelog": [
+      {
+        "version": "2.1.4",
+        "notes": "Skip initial refresh in Gaming experience and stop polling when horneroctl binary is missing"
+      },
       {
         "version": "2.1.3",
         "notes": "Add missing-executable watchdog, loading state, accessible labels, and responsive width"

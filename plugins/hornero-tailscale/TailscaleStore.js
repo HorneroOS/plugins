@@ -6,6 +6,7 @@
 var hasResult = false;
 var lastOk = false;
 var lastRaw = "";
+var binaryMissing = false;
 var lastAttemptMs = 0;
 var inFlightOwner = 0;
 var pendingForce = false;
@@ -20,7 +21,8 @@ function snapshot() {
     return {
         hasResult: hasResult,
         ok: lastOk,
-        raw: lastRaw
+        raw: lastRaw,
+        binaryMissing: binaryMissing
     };
 }
 
@@ -38,6 +40,10 @@ function unsubscribe(cb) {
 
 // Returns "start", "queued" (if forced while another owner's fetch is in flight), or "skip".
 function tryStartFetch(ownerId, nowMs, minIntervalMs, force) {
+    if (force)
+        binaryMissing = false;
+    else if (binaryMissing)
+        return "skip";
     if (inFlightOwner !== 0) {
         if (force) {
             pendingForce = true;
@@ -63,7 +69,7 @@ function _notify(followUpNeeded) {
     }
 }
 
-function finishFetch(ownerId, ok, rawText) {
+function finishFetch(ownerId, ok, rawText, missing) {
     if (inFlightOwner === ownerId)
         inFlightOwner = 0;
     const followUp = pendingForce;
@@ -71,6 +77,7 @@ function finishFetch(ownerId, ok, rawText) {
     hasResult = true;
     lastOk = !!ok;
     lastRaw = ok ? String(rawText || "") : "";
+    binaryMissing = !!missing;
     _notify(followUp);
 }
 

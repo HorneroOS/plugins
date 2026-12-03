@@ -127,6 +127,7 @@ Item {
 
     function _applyStore(snap: var, followUp: bool): void {
         if (snap && snap.hasResult && !root._waitingFollowUp) {
+            root.binaryMissing = !!snap.binaryMissing;
             root.failed = !(snap.ok && root.parseStatus(snap.raw));
             root.loaded = true;
         }
@@ -180,7 +181,7 @@ Item {
                 root.binaryMissing = true;
                 root.failed = true;
                 root.loaded = true;
-                Store.finishFetch(root._ownerId, false, "");
+                Store.finishFetch(root._ownerId, false, "", true);
             }
             if (root._togglePending && !toggleProc.running) {
                 root._togglePending = false;
@@ -206,10 +207,11 @@ Item {
             if (!root._statusPending)
                 return;
             root._statusPending = false;
+            root.binaryMissing = false;
             const ok = code === 0 && root.parseStatus(root.buffer);
             root.failed = !ok;
             root.loaded = true;
-            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "");
+            Store.finishFetch(root._ownerId, ok, ok ? root.buffer : "", false);
         }
     }
 
@@ -235,14 +237,14 @@ Item {
         onTriggered: root.refresh(false)
     }
 
-    onVisibleChanged: if (visible && Theme.experience !== "gaming")
+    onVisibleChanged: if (visible && Theme.experience !== "gaming" && !root.binaryMissing)
         refresh(false)
     Component.onCompleted: {
         root._storeCb = (snap, followUp) => root._applyStore(snap, followUp);
         const existing = Store.subscribe(root._storeCb);
         if (existing && existing.hasResult)
             root._applyStore(existing, false);
-        if (root.visible && Theme.experience !== "gaming")
+        if (root.visible && Theme.experience !== "gaming" && !root.binaryMissing)
             refresh(false);
     }
     Component.onDestruction: {

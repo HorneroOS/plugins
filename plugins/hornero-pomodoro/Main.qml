@@ -390,7 +390,7 @@ Item {
 
         variant: root.finished && root.flashOn && !Theme.reducedMotion ? "primary" : "quiet"
         glyph: root.finished ? "bell" : root.onBreak ? "coffee" : "hourglass"
-        text: root.finished ? i18n.tr("Done") : root.fmt(root.remainingSeconds)
+        text: (root.hostCompact || root.hostOrientation === "vertical") ? "" : (root.finished ? i18n.tr("Done") : root.fmt(root.remainingSeconds))
         tooltipText: (popover.hostOpen || popover.opened) ? "" : i18n.tr("Pomodoro: activate for timer controls")
         accessibleName: root.finished ? i18n.tr("Pomodoro finished") : i18n.tr("Pomodoro, %1, %2 remaining").arg(root.phaseLabel(root.phase)).arg(root.fmt(root.remainingSeconds))
         onClicked: popover.toggle()
