@@ -352,51 +352,119 @@ class GamingEssentialsLogicTests(unittest.TestCase):
         perf_json = json.dumps({
             "command": "perf status",
             "ok": True,
-            "data": {"profile": "competitive-gaming", "scx_active": True, "scheduler": "scx_bpfland"}
+            "data": {
+                "active_profile": "competitive-gaming",
+                "sched_ext_supported": "true",
+                "sched_ext_state": "enabled",
+                "active_scx_scheduler": "scx_bpfland",
+                "effective_scheduler": "scx_bpfland",
+                "power_profile": "performance",
+            },
         })
-        kern_json = json.dumps({
+        perf_eevdf_json = json.dumps({
+            "command": "perf status",
+            "ok": True,
+            "data": {
+                "active_profile": "balanced",
+                "sched_ext_supported": "true",
+                "sched_ext_state": "disabled",
+                "active_scx_scheduler": "",
+                "effective_scheduler": "eevdf (native)",
+                "power_profile": "balanced",
+            },
+        })
+        perf_unsupported_json = json.dumps({
+            "command": "perf status",
+            "ok": True,
+            "data": {
+                "active_profile": "gaming",
+                "sched_ext_supported": "false",
+                "sched_ext_state": "unsupported",
+                "active_scx_scheduler": "",
+                "effective_scheduler": "eevdf (native)",
+                "power_profile": "performance",
+            },
+        })
+        kern_eac_json = json.dumps({
             "command": "kernel status",
             "ok": True,
-            "data": {"running": "7.3.6-cachyos-eac", "running_id": "linux-cachyos-eac", "eac_signed": True, "sched_ext": True, "reboot_required": False}
+            "data": {
+                "running_release": "7.3.6-cachyos-eac",
+                "running_pkgbase": "linux-cachyos-eac",
+                "sched_ext_available": "true",
+                "ntsync_available": "true",
+                "reboot_required": "false",
+            },
+        })
+        kern_arch_json = json.dumps({
+            "command": "kernel status",
+            "ok": True,
+            "data": {
+                "running_release": "7.3.6-arch1-2",
+                "running_pkgbase": "linux",
+                "sched_ext_available": "true",
+                "ntsync_available": "true",
+                "eac_signed": "false",
+                "reboot_required": "false",
+            },
         })
         doc_ok = json.dumps({
             "command": "gaming doctor",
             "ok": True,
-            "data": {"ntsync": "ok", "secure-boot": "ok", "eac-kernel-signature": "ok", "scx": "ok"}
+            "data": {"ntsync": "ok", "secure-boot": "ok", "eac-kernel-signature": "ok", "scx-scheduler": "ok"},
         })
         doc_fail = json.dumps({
             "command": "gaming doctor",
             "ok": False,
-            "data": {"ntsync": "ok", "secure-boot": "warn", "gpu-driver-coherence": "fail"}
+            "data": {"ntsync": "ok", "secure-boot": "warn", "scx-scheduler": "warn", "gpu-driver-coherence": "fail"},
         })
         got = run_gaming_hud_js([
             f"parsePerfStatus(0, {json.dumps(perf_json)}, 'disabled', '', 'balanced')",
+            f"parsePerfStatus(0, {json.dumps(perf_eevdf_json)}, 'disabled', '', 'performance')",
+            f"parsePerfStatus(0, {json.dumps(perf_unsupported_json)}, 'disabled', '', 'balanced')",
             "parsePerfStatus(127, '', 'enabled\\n', 'lavd_1.0\\n', 'performance')",
             "parsePerfStatus(127, '', 'disabled\\n', '', 'balanced')",
             "parsePerfStatus(127, '', '', '', '')",
-            f"parseKernelStatus(0, {json.dumps(kern_json)}, '7.3.6-arch1-2')",
+            f"parseKernelStatus(0, {json.dumps(kern_eac_json)}, '7.3.6-arch1-2')",
+            f"parseKernelStatus(0, {json.dumps(kern_arch_json)}, '7.3.6-arch1-2')",
             "parseKernelStatus(127, '', '7.3.6-arch1-2\\n')",
             f"parseGamingDoctor(0, {json.dumps(doc_ok)})",
             f"parseGamingDoctor(1, {json.dumps(doc_fail)})",
             "parseGamingDoctor(127, '')",
         ])
         self.assertEqual(got[0], {"profile": "competitive-gaming", "scxState": "enabled", "scxScheduler": "scx_bpfland"})
-        self.assertEqual(got[1], {"profile": "performance", "scxState": "enabled", "scxScheduler": "lavd_1.0"})
-        self.assertEqual(got[2], {"profile": "balanced", "scxState": "disabled", "scxScheduler": ""})
-        self.assertEqual(got[3], {"profile": "", "scxState": "unavailable", "scxScheduler": ""})
-        self.assertEqual(got[4]["release"], "7.3.6-cachyos-eac")
-        self.assertTrue(got[4]["eacSigned"])
-        self.assertEqual(got[5]["release"], "7.3.6-arch1-2")
-        self.assertFalse(got[5]["eacSigned"])
-        self.assertTrue(got[6]["available"])
-        self.assertTrue(got[6]["ok"])
-        self.assertEqual(got[6]["passed"], 4)
-        self.assertEqual(got[6]["eacSignature"], "ok")
-        self.assertTrue(got[7]["available"])
-        self.assertFalse(got[7]["ok"])
-        self.assertEqual(got[7]["failed"], 1)
-        self.assertEqual(got[7]["warned"], 1)
-        self.assertFalse(got[8]["available"])
+        self.assertEqual(got[1], {"profile": "balanced", "scxState": "disabled", "scxScheduler": ""})
+        self.assertEqual(got[2], {"profile": "gaming", "scxState": "unavailable", "scxScheduler": ""})
+        self.assertEqual(got[3], {"profile": "performance", "scxState": "enabled", "scxScheduler": "lavd_1.0"})
+        self.assertEqual(got[4], {"profile": "balanced", "scxState": "disabled", "scxScheduler": ""})
+        self.assertEqual(got[5], {"profile": "", "scxState": "unavailable", "scxScheduler": ""})
+        self.assertEqual(got[6]["release"], "7.3.6-cachyos-eac")
+        self.assertEqual(got[6]["kernelId"], "linux-cachyos-eac")
+        self.assertTrue(got[6]["eacSigned"])
+        self.assertTrue(got[6]["schedExt"])
+        self.assertTrue(got[6]["ntsyncAvailable"])
+        self.assertEqual(got[7]["release"], "7.3.6-arch1-2")
+        self.assertEqual(got[7]["kernelId"], "linux")
+        self.assertFalse(got[7]["eacSigned"])
+        self.assertTrue(got[7]["schedExt"])
+        self.assertTrue(got[7]["ntsyncAvailable"])
+        self.assertEqual(got[8]["release"], "7.3.6-arch1-2")
+        self.assertFalse(got[8]["eacSigned"])
+        self.assertTrue(got[9]["available"])
+        self.assertTrue(got[9]["ok"])
+        self.assertEqual(got[9]["passed"], 4)
+        self.assertEqual(got[9]["eacSignature"], "ok")
+        self.assertEqual(got[9]["scx"], "ok")
+        self.assertTrue(got[10]["available"])
+        self.assertFalse(got[10]["ok"])
+        self.assertEqual(got[10]["failed"], 1)
+        self.assertEqual(got[10]["warned"], 2)
+        self.assertEqual(got[10]["scx"], "warn")
+        self.assertFalse(got[11]["available"])
+
+        data_qml = read("hornero-gaming-hud", "GamingHudData.qml")
+        self.assertIn('["horneroctl", "mode", "set", target]', data_qml)
+        self.assertNotIn('"experience", "set"', data_qml)
 
 
 if __name__ == "__main__":

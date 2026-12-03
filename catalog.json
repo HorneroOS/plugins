@@ -1697,7 +1697,7 @@
     {
       "id": "hornero-gaming-hud",
       "name": "Hornero Gaming Readiness",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Genuine gaming readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers, SCX/power profile, kernel/EAC summary, and Gaming mode toggle. Zero injection, zero fake metrics, zero polling in Gaming mode.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1743,12 +1743,16 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "435dddbc54046bf93f46bfb54270ac154cb3a763323a3b7ada9e5ae310afdd67",
+      "sha256": "78dcbe0eeec706882a2466bb7623d4d139fc62ad8aef25f8dfb6e8551330a9fd",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.2",
+            "notes": "Align horneroctl --json perf/kernel/gaming doctor parsers and horneroctl mode set command with canonical M2 hornero_core contracts"
+          },
           {
             "version": "1.0.1",
             "notes": "Add active SCX/power profile, kernel/EAC local readiness via horneroctl --json with sysfs/proc fallback, and missing-binary guards"

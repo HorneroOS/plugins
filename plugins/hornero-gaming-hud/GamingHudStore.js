@@ -18,6 +18,7 @@ var snapshot = {
     kernelId: "",
     kernelEacSigned: false,
     kernelSchedExt: false,
+    kernelNtsync: false,
     kernelRebootRequired: false,
     doctor: {
         available: false,
@@ -178,18 +179,30 @@ function parsePerfStatus(code, stdoutText, sysfsScxState, sysfsScxOps, powerProf
     const rawOps = String(sysfsScxOps || "").trim();
 
     if (data) {
-        const profile = String(data.profile || data.power_profile || data.current || fallbackProfile).trim();
-        const sched = String(data.scheduler || data.scx_scheduler || data.scx_ops || rawOps).trim();
-        let scxState = String(data.scx_state || "").trim().toLowerCase();
-        if (!scxState) {
+        const profile = String(data.active_profile || data.profile || data.power_profile || data.current || fallbackProfile).trim();
+        let scxState = String(data.sched_ext_state || data.scx_state || "").trim().toLowerCase();
+        if (scxState === "unsupported")
+            scxState = "unavailable";
+        if (data.sched_ext_supported === false || data.sched_ext_supported === "false" || data.scx_available === false || data.scx_available === "false") {
+            scxState = "unavailable";
+        } else if (!scxState) {
             if (_isTrue(data.scx_active))
                 scxState = "enabled";
-            else if (data.scx_available === false || data.scx_available === "false")
-                scxState = "unavailable";
             else if (rawState === "enabled" || rawState === "disabled")
                 scxState = rawState;
             else
                 scxState = "disabled";
+        }
+        const hasActiveScx = Object.prototype.hasOwnProperty.call(data, "active_scx_scheduler");
+        let sched = hasActiveScx
+            ? String(data.active_scx_scheduler || "").trim()
+            : String(data.scheduler || data.scx_scheduler || data.scx_ops || "").trim();
+        if (!sched && scxState === "enabled") {
+            const eff = String(data.effective_scheduler || "").trim();
+            if (eff && eff.toLowerCase().indexOf("eevdf") !== 0)
+                sched = eff;
+            else if (rawOps)
+                sched = rawOps;
         }
         return {
             profile: profile,
@@ -222,14 +235,17 @@ function parseKernelStatus(code, stdoutText, osReleaseText) {
             kernelId: "",
             eacSigned: false,
             schedExt: false,
+            ntsyncAvailable: false,
             rebootRequired: false
         };
     }
+    const pkgbase = String(data.running_pkgbase || data.running_id || data.kernel_id || "").trim();
     return {
-        release: String(data.running || data.running_release || data.release || fallbackRelease).trim(),
-        kernelId: String(data.running_id || data.kernel_id || "").trim(),
-        eacSigned: _isTrue(data.eac_signed) || _isTrue(data.eacSigned),
-        schedExt: _isTrue(data.sched_ext) || _isTrue(data.schedExt),
+        release: String(data.running_release || data.running || data.release || fallbackRelease).trim(),
+        kernelId: pkgbase,
+        eacSigned: _isTrue(data.eac_signed) || _isTrue(data.eacSigned) || pkgbase === "linux-cachyos-eac",
+        schedExt: _isTrue(data.sched_ext_available) || _isTrue(data.sched_ext) || _isTrue(data.schedExt),
+        ntsyncAvailable: _isTrue(data.ntsync_available) || _isTrue(data.ntsync),
         rebootRequired: _isTrue(data.reboot_required) || _isTrue(data.rebootRequired)
     };
 }
@@ -271,6 +287,9 @@ function parseGamingDoctor(code, stdoutText) {
     const total = passed + warned + failed;
     if (total === 0)
         return empty;
+    const scxVal = Object.prototype.hasOwnProperty.call(data, "scx-scheduler")
+        ? data["scx-scheduler"]
+        : data["scx"];
     return {
         available: true,
         ok: env.ok === true && failed === 0,
@@ -282,6 +301,6 @@ function parseGamingDoctor(code, stdoutText) {
         secureBoot: String(data["secure-boot"] || ""),
         tpm2: String(data["tpm2"] || ""),
         eacSignature: String(data["eac-kernel-signature"] || data["eac"] || ""),
-        scx: String(data["scx"] || "")
+        scx: String(scxVal || "")
     };
 }

@@ -52,7 +52,7 @@ Item {
         let suffix = "";
         if (hud.kernelEacSigned)
             suffix = " · EAC";
-        else if (hud.doctor.ntsync === "ok")
+        else if (hud.doctor.ntsync === "ok" || hud.kernelNtsync)
             suffix = " · NTSYNC";
         return hud.kernelRelease + suffix;
     }

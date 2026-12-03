@@ -25,6 +25,7 @@ Item {
     property string kernelId: ""
     property bool kernelEacSigned: false
     property bool kernelSchedExt: false
+    property bool kernelNtsync: false
     property bool kernelRebootRequired: false
     property var doctor: Store.snapshot.doctor
     property double lastUpdatedMs: 0
@@ -95,6 +96,7 @@ Item {
         root.kernelId = snap.kernelId || "";
         root.kernelEacSigned = !!snap.kernelEacSigned;
         root.kernelSchedExt = !!snap.kernelSchedExt;
+        root.kernelNtsync = !!snap.kernelNtsync;
         root.kernelRebootRequired = !!snap.kernelRebootRequired;
         root.doctor = snap.doctor || Store.snapshot.doctor;
         root.lastUpdatedMs = snap.lastUpdatedMs;
@@ -187,7 +189,7 @@ Item {
         const target = root.gamingExperience ? "everyday" : "gaming";
         root.switchingExperience = true;
         root._expPending = true;
-        expProc.command = ["horneroctl", "experience", "set", target];
+        expProc.command = ["horneroctl", "mode", "set", target];
         expProc.running = true;
     }
 
@@ -222,6 +224,7 @@ Item {
             kernelId: kern.kernelId,
             kernelEacSigned: kern.eacSigned,
             kernelSchedExt: kern.schedExt || perf.scxState === "enabled" || perf.scxState === "disabled",
+            kernelNtsync: kern.ntsyncAvailable,
             kernelRebootRequired: kern.rebootRequired,
             doctor: doc,
             lastUpdatedMs: Date.now()
@@ -461,7 +464,7 @@ Item {
     Process {
         id: expProc
 
-        command: ["horneroctl", "experience", "set", "gaming"]
+        command: ["horneroctl", "mode", "set", "gaming"]
         onRunningChanged: if (!running && root._expPending)
             lostExit.restart()
         onExited: {
