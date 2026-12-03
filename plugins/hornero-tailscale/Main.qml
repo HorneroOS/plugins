@@ -136,8 +136,14 @@ Item {
         }
     }
 
+    property bool binaryMissing: false
+
     function refresh(force: bool): void {
         if (statusProc.running || toggleProc.running)
+            return;
+        if (force)
+            binaryMissing = false;
+        if (binaryMissing)
             return;
         const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(5000, root.refreshSeconds * 1000), !!force);
         if (gate === "queued") {
@@ -171,6 +177,7 @@ Item {
         onTriggered: {
             if (root._statusPending && !statusProc.running) {
                 root._statusPending = false;
+                root.binaryMissing = true;
                 root.failed = true;
                 root.loaded = true;
                 Store.finishFetch(root._ownerId, false, "");
@@ -224,7 +231,7 @@ Item {
     Timer {
         interval: root.refreshSeconds * 1000
         repeat: true
-        running: root.visible && Theme.experience !== "gaming"
+        running: root.visible && Theme.experience !== "gaming" && !root.binaryMissing
         onTriggered: root.refresh(false)
     }
 

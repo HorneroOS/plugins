@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-tailscale",
   "name": "Hornero Tailscale",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -46,6 +46,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.2",
+        "notes": "Skip repeated tailscale status polls after missing binary detection"
+      },
       {
         "version": "1.1.1",
         "notes": "Use UiPopover.hostOpen, refresh bar on show, and deduplicate polling across surfaces via TailscaleStore."
