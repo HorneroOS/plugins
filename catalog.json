@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "92be72060fc621b1d16eb97ca6e2bad4257dc1ba",
+  "generatedFrom": "3b12c0dae1d52479243f61744ba911bb317cfc11",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "92be72060fc621b1d16eb97ca6e2bad4257dc1ba"
+    "rev": "3b12c0dae1d52479243f61744ba911bb317cfc11"
   },
   "plugins": [
     {
@@ -813,7 +813,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "2d77b0e3bf209d64e5c3ab68d0cdcc37bb223dd7db7acb9d4bcdc6d42b81a8e5",
+      "sha256": "55dcfa1972cdc9275dc54a00b69633842a9512bb79bbfa9e7994730250282419",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3231,7 +3231,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "d402566c0882bcc3d3bead1885271841a5f79be0eb3dd63da12ff994d5809333",
+      "sha256": "d038e54acbf2395f8c88be910d07f3c6df4e04e8ed06096e44c9054873db237b",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
