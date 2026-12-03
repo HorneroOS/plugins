@@ -147,15 +147,18 @@ Item {
         runStage();
     }
 
+    property bool podmanMissing: false
+    property bool dockerMissing: false
+
     // stage 0: podman (unless docker-only); stage 1: docker (when asked or as auto fallback); 2: done.
     function runStage(): void {
-        if (stage === 0 && runtimeMode !== "docker") {
+        if (stage === 0 && runtimeMode !== "docker" && !podmanMissing) {
             buffer = "";
             pendingRuntime = "podman";
             podmanProc.running = true;
             return;
         }
-        if (stage <= 1 && (runtimeMode === "docker" || runtimeMode === "both" || (runtimeMode === "auto" && !podmanOk))) {
+        if (stage <= 1 && !dockerMissing && (runtimeMode === "docker" || runtimeMode === "both" || (runtimeMode === "auto" && !podmanOk))) {
             stage = 1;
             buffer = "";
             pendingRuntime = "docker";
@@ -175,8 +178,13 @@ Item {
 
         interval: 400
         onTriggered: {
-            if (root.pendingRuntime.length > 0)
+            if (root.pendingRuntime.length > 0) {
+                if (root.pendingRuntime === "podman")
+                    root.podmanMissing = true;
+                else if (root.pendingRuntime === "docker")
+                    root.dockerMissing = true;
                 root.consume(root.pendingRuntime, -1);
+            }
         }
     }
 
