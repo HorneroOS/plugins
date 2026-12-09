@@ -175,6 +175,8 @@ can detect it:
 
 ```sh
 python3 scripts/bump_version.py <id> "Short changelog note"
+python3 scripts/sync_plugin_metadata.py --sync --plugin <id> --category <category>
+python3 scripts/sync_plugin_metadata.py --check
 python3 scripts/validate_plugins.py
 python3 -m unittest discover -s tests
 ```
