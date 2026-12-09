@@ -93,6 +93,41 @@ class SyncPluginMetadataTests(unittest.TestCase):
             0,
         )
 
+    def test_sync_normalizes_multiline_description_and_rejects_researched_id_conflict(self) -> None:
+        manifest_path = self.root / "plugins" / "sample-widget" / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["description"] = "Line one\nLine two"
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+        rc = sync_plugin_metadata.main([
+            "--sync",
+            "--root", str(self.root),
+            "--plugin", "sample-widget",
+            "--category", "productivity",
+            "--no-catalog",
+        ])
+        self.assertEqual(rc, 0)
+        self.assertEqual(
+            sync_plugin_metadata.main(["--check", "--root", str(self.root), "--plugin", "sample-widget"]),
+            0,
+        )
+
+        # Preflight must reject an existing researched entry before bumping manifest version.
+        inv_path = self.root / "inventory.yaml"
+        inv_path.write_text(
+            inv_path.read_text().replace("status: implemented", "status: researched"),
+            encoding="utf-8",
+        )
+        rc_conflict = sync_plugin_metadata.main([
+            "--sync",
+            "--root", str(self.root),
+            "--plugin", "sample-widget",
+            "--bump", "Should not apply",
+            "--no-catalog",
+        ])
+        self.assertEqual(rc_conflict, 1)
+        self.assertEqual(json.loads(manifest_path.read_text())["version"], "1.0.0")
+
 
 if __name__ == "__main__":
     unittest.main()

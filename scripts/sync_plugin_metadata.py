@@ -56,7 +56,8 @@ def _bump_manifest_version(manifest_path: Path, note: str) -> str:
 
 
 def _yaml_quote(value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    single_line = re.sub(r"\s+", " ", value).strip()
+    escaped = single_line.replace("\\", "\\\\").replace('"', '\\"')
     return f'"{escaped}"'
 
 
@@ -193,12 +194,13 @@ def check_metadata(root: Path, plugin_id: str | None = None) -> list[str]:
     else:
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
         by_id = {e.get("id"): e for e in audit.get("entries", []) if isinstance(e, dict) and e.get("id")}
+        official_probe_map = {oid: probes.get(oid, {}) for oid in official_ids}
         for pid in sorted(probes):
             entry = by_id.get(pid)
             if entry is None:
                 errors.append(f"quality-audit.json: missing entry for {pid}")
             else:
-                errors.extend(validate_plugins.validate_audit_entry(pid, entry, probes))
+                errors.extend(validate_plugins.validate_audit_entry(pid, entry, official_probe_map))
 
     # Check gen_catalog.py CATEGORIES coverage
     gen_cat_path = root / "scripts" / "gen_catalog.py"
@@ -239,40 +241,27 @@ def sync_metadata(
         if plugin_id is not None
         else sorted(p for p in plugins_dir.iterdir() if p.is_dir())
     )
-    summary: list[str] = []
-
-    if bump_note is not None and plugin_id is not None:
-        new_ver = _bump_manifest_version(plugins_dir / plugin_id / "manifest.json", bump_note)
-        summary.append(f"manifest: bumped {plugin_id} to {new_ver}")
-
-    manifests: dict[str, dict] = {}
-    probes: dict[str, dict] = {}
     for pdir in target_dirs:
         if not pdir.is_dir():
             raise FileNotFoundError(f"plugin directory missing: {pdir}")
-        manifest = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
-        code = _load_plugin_code(pdir, manifest)
-        manifests[pdir.name] = manifest
-        probes[pdir.name] = validate_plugins.quality_probe(pdir, manifest, code, root)
 
-    # 1. inventory.yaml
+    # Preflight inventory.yaml and quality-audit.json before mutating manifest.json.
     inv_path = root / validate_plugins.INVENTORY_FILE
     inv_text = inv_path.read_text(encoding="utf-8") if inv_path.is_file() else "schemaVersion: 2\ncapabilities:\n"
     inv_data, parse_errs = validate_plugins.parse_inventory(inv_text)
     if parse_errs:
         raise ValueError("; ".join(parse_errs))
-    existing_inv = {e.get("id") for e in inv_data["capabilities"] if isinstance(e, dict)}
-    inv_additions = []
-    for pid in sorted(manifests):
-        if pid not in existing_inv:
-            inv_cat = "companion" if resolved_category == "companions" else resolved_category
-            inv_additions.append(_format_inventory_entry(pid, manifests[pid], inv_cat))
-            summary.append(f"inventory.yaml: added {pid}")
-    if inv_additions:
-        base = inv_text.rstrip("\n") + "\n"
-        inv_path.write_text(base + "".join(inv_additions), encoding="utf-8")
+    existing_inv_by_id = {
+        e.get("id"): e for e in inv_data["capabilities"] if isinstance(e, dict) and e.get("id")
+    }
+    for pdir in target_dirs:
+        existing_entry = existing_inv_by_id.get(pdir.name)
+        if existing_entry is not None and existing_entry.get("status") != "implemented":
+            raise ValueError(
+                f"inventory.yaml: {pdir.name} already exists with status {existing_entry.get('status')!r}; "
+                "official plugins cannot reuse researched entry IDs"
+            )
 
-    # 2. quality-audit.json
     audit_path = root / validate_plugins.AUDIT_FILE
     if audit_path.is_file():
         audit = json.loads(audit_path.read_text(encoding="utf-8"))
@@ -282,6 +271,33 @@ def sync_metadata(
             "disclaimer": "Static quality gate only; passing is NOT graphical acceptance.",
             "entries": [],
         }
+
+    summary: list[str] = []
+
+    if bump_note is not None and plugin_id is not None:
+        new_ver = _bump_manifest_version(plugins_dir / plugin_id / "manifest.json", bump_note)
+        summary.append(f"manifest: bumped {plugin_id} to {new_ver}")
+
+    manifests: dict[str, dict] = {}
+    probes: dict[str, dict] = {}
+    for pdir in target_dirs:
+        manifest = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
+        code = _load_plugin_code(pdir, manifest)
+        manifests[pdir.name] = manifest
+        probes[pdir.name] = validate_plugins.quality_probe(pdir, manifest, code, root)
+
+    # 1. inventory.yaml
+    inv_additions = []
+    for pid in sorted(manifests):
+        if pid not in existing_inv_by_id:
+            inv_cat = "companion" if resolved_category == "companions" else resolved_category
+            inv_additions.append(_format_inventory_entry(pid, manifests[pid], inv_cat))
+            summary.append(f"inventory.yaml: added {pid}")
+    if inv_additions:
+        base = inv_text.rstrip("\n") + "\n"
+        inv_path.write_text(base + "".join(inv_additions), encoding="utf-8")
+
+    # 2. quality-audit.json
     entries_by_id = {e["id"]: e for e in audit["entries"] if isinstance(e, dict) and "id" in e}
     audit_changed = False
     for pid in sorted(probes):
@@ -304,6 +320,8 @@ def sync_metadata(
             if pid not in cats or (plugin_id is not None and category is not None and cats.get(pid) != category):
                 target_cat = resolved_category
                 if _upsert_category_in_gen_catalog(gen_cat_path, pid, target_cat):
+                    if root == ROOT:
+                        gen_catalog.CATEGORIES[pid] = target_cat
                     summary.append(f"scripts/gen_catalog.py: set CATEGORIES[{pid!r}] = {target_cat!r}")
 
     # 4. catalog.json
