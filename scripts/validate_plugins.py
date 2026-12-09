@@ -38,6 +38,7 @@ into errors.
 This is a static gate only. Passing it is NOT graphical acceptance:
 no plugin is rendered, screenshotted, or exercised in a shell here.
 """
+import base64
 import json
 import math
 import re
@@ -45,7 +46,13 @@ import stat
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import sign_catalog  # noqa: E402
+
+ROOT = SCRIPTS_DIR.parent
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 SEMVER_RE = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$")
 REQUIRED = ["schemaVersion", "id", "name", "version", "description", "author", "license", "entrypoint", "files", "capabilities"]
@@ -271,6 +278,38 @@ def settings_need_level(settings: dict) -> int:
     return 3
 
 
+def validate_signing_block(tag: str, signing) -> list:
+    """Validate Minisign legacy Ed publicKey and signature framing."""
+    if not isinstance(signing, dict) or set(signing) != {"publicKey", "signature"}:
+        return [f"{tag}: signing must have exactly publicKey and signature"]
+    pub = signing["publicKey"]
+    sig = signing["signature"]
+    errors = []
+    key_id = None
+    if not isinstance(pub, str) or not pub:
+        errors.append(f"{tag}: signing.publicKey is malformed")
+    else:
+        try:
+            key_id, _ = sign_catalog.parse_minisign_public_key(pub)
+        except sign_catalog.SigningError:
+            errors.append(f"{tag}: signing.publicKey is malformed")
+    if not isinstance(sig, str) or not sig:
+        errors.append(f"{tag}: signing.signature is malformed")
+    else:
+        try:
+            sig_raw = base64.b64decode(sig, validate=True)
+        except ValueError:
+            sig_raw = b""
+        if (
+            len(sig_raw) != 74
+            or sig_raw[:2] != b"Ed"
+            or base64.b64encode(sig_raw).decode("ascii") != sig
+            or (key_id is not None and sig_raw[2:10] != key_id)
+        ):
+            errors.append(f"{tag}: signing.signature is malformed")
+    return errors
+
+
 def validate_manifest_fields(tag: str, manifest: dict) -> list:
     errors = []
     for field in REQUIRED:
@@ -304,13 +343,7 @@ def validate_manifest_fields(tag: str, manifest: dict) -> list:
         errors.append(f"{tag}: placement must be one of {sorted(PLACEMENTS)}")
     signing = manifest.get("signing")
     if signing is not None:
-        if not isinstance(signing, dict) or set(signing) != {"publicKey", "signature"}:
-            errors.append(f"{tag}: signing must have exactly publicKey and signature")
-        else:
-            if not re.fullmatch(r"[A-Za-z0-9+/]{40,80}={0,2}", str(signing["publicKey"])):
-                errors.append(f"{tag}: signing.publicKey is malformed")
-            if not re.fullmatch(r"[A-Za-z0-9+/]{80,120}={0,2}", str(signing["signature"])):
-                errors.append(f"{tag}: signing.signature is malformed")
+        errors += validate_signing_block(tag, signing)
     entrypoint = manifest.get("entrypoint")
     if entrypoint is not None and (not is_safe_relpath(entrypoint) or not str(entrypoint).endswith(".qml")):
         errors.append(f"{tag}: entrypoint must be a safe relative .qml path")
@@ -1189,6 +1222,13 @@ def validate_plugin_dir(plugin_dir: Path):
                 errors.append(f"{tag}: executable file not allowed: {path.relative_to(plugin_dir)}")
             if path.suffix in BINARY_SUFFIXES:
                 errors.append(f"{tag}: binary file not allowed: {path.relative_to(plugin_dir)}")
+    if "signing" in manifest and not any(": signing" in e for e in errors):
+        try:
+            sign_catalog.verify_plugin_signature(plugin_dir, require_signature=True)
+        except sign_catalog.SigningError as exc:
+            msg = str(exc)
+            prefix = f"{plugin_dir.name}: "
+            errors.append(f"{tag}: {msg[len(prefix):]}" if msg.startswith(prefix) else f"{tag}: {msg}")
     declared_theme = manifest.get("theme")
     if isinstance(declared_theme, dict) and isinstance(declared_theme.get("templates"), list):
         for item in declared_theme["templates"]:
