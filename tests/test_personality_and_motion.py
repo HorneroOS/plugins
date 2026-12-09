@@ -1,4 +1,4 @@
-"""Static enforcement of Hornero Signal Visual Personality & Motion System contracts across all 37 plugins."""
+"""Static enforcement of Hornero Signal Visual Personality & Motion System contracts across all 38 plugins."""
 
 from __future__ import annotations
 
@@ -109,9 +109,9 @@ def all_plugin_qml_files() -> list[Path]:
 
 
 class PersonalityAndMotionTests(unittest.TestCase):
-    def test_catalog_covers_37_official_plugins(self):
+    def test_catalog_covers_38_official_plugins(self):
         ids = official_plugin_ids()
-        self.assertEqual(len(ids), 37)
+        self.assertEqual(len(ids), 38)
         for pid in ids:
             self.assertTrue((PLUGINS_DIR / pid / "manifest.json").is_file(), pid)
 
