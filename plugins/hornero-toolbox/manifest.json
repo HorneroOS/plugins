@@ -3,8 +3,8 @@
   "pluginKit": 4,
   "id": "hornero-toolbox",
   "name": "Hornero Toolbox",
-  "version": "1.0.5",
-  "description": "Eight everyday tools in one Signal card: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter (network fetch only on explicit refresh).",
+  "version": "1.1.0",
+  "description": "Eight everyday tools in one Signal card plus >toolbox launcher quick actions: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -15,6 +15,9 @@
       "entrypoint": "Main.qml",
       "size": "standard",
       "category": "Utilities"
+    },
+    "launcher": {
+      "entrypoint": "Launcher.qml"
     }
   },
   "translations": {
@@ -26,9 +29,13 @@
   },
   "marketplace": {
     "compatibility": {
-      "minShellVersion": "1.0.0"
+      "minShellVersion": "1.3.0"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "notes": "Add >toolbox launcher provider (Launcher.qml + ToolboxLauncher.js) for quick math, unit, base, colour, date, JSON and text workflows while keeping the dashboard card unchanged."
+      },
       {
         "version": "1.0.5",
         "notes": "Pause currency clock timer in Gaming experience"
@@ -57,6 +64,8 @@
   },
   "files": [
     "Main.qml",
+    "Launcher.qml",
+    "ToolboxLauncher.js",
     "README.md",
     "LICENSE",
     "translations/es.json"

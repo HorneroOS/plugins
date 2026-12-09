@@ -1,4 +1,6 @@
 {
+  "Album": "Álbum",
+  "Album artwork": "Portada del álbum",
   "Artist": "Artista",
   "Next track": "Tema siguiente",
   "No media player is active": "No hay ningún reproductor activo",
@@ -14,5 +16,6 @@
   "Playing": "Reproduciendo",
   "Previous track": "Tema anterior",
   "The player reported no track information. It may be idle or stale.": "El reproductor no informó ningún tema. Puede que esté sin reproducir o que sus datos hayan quedado viejos.",
-  "Track": "Tema"
+  "Track": "Tema",
+  "Track progress": "Progreso del tema"
 }

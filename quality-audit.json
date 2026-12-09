@@ -859,7 +859,7 @@
     {
       "id": "hornero-now-playing",
       "classification": "needs-upgrade",
-      "valueProposition": "Now Playing 2.0: compact bar indicator with details popover and dashboard card over the shared PluginKit Media (MPRIS) facade: player identity, title, artist and playing state, with previous/play-pause/next in the popover and card. No-player and idle-player states are labelled.",
+      "valueProposition": "Now Playing 3.1: compact bar indicator with details popover and dashboard card over the shared PluginKit Media (MPRIS) facade: player identity, cover artwork (artUrl), title, artist, album, track progress (position/length), and capability-gated previous/play-pause/next controls. No-player and idle-player states are labelled.",
       "nativeOverlap": "Overlaps the shell's native bar media component (inline transport, collapses when idle); distinct value is an opt-in single-button indicator that stays labelled with no player, names player/state in a popover, and adds a dashboard card. Users keeping the native component do not need the bar surface.",
       "dimensions": {
         "tooltips": {
@@ -876,7 +876,7 @@
         },
         "settings": {
           "status": "pass",
-          "note": "Typed showArtist/showWhenNoPlayer (boolean, default true) and maxTitleWidth (integer 80-240, default 180) settings declared in the manifest and read via PluginKit Settings; defaults equal the 1.x hardcoded behaviour (static probe)."
+          "note": "Typed showArtist/showArtwork/showWhenNoPlayer (boolean, default true) and maxTitleWidth (integer 80-240, default 180) settings declared in the manifest and read via PluginKit Settings (static probe)."
         },
         "themeTokens": {
           "status": "pass",
@@ -1198,7 +1198,7 @@
     {
       "id": "hornero-toolbox",
       "classification": "needs-upgrade",
-      "valueProposition": "Toolbox 1.0: calculator, units (with data sizes), base, colour with WCAG contrast, date maths, JSON and text tools in one tabbed Signal card; replaces seven single-purpose extensions.",
+      "valueProposition": "Toolbox 1.1: calculator, units (with data sizes), base, colour with WCAG contrast, date maths, JSON, text tools and optional daily-cached currency converter in one tabbed Signal card plus >toolbox launcher quick actions; replaces seven single-purpose extensions.",
       "nativeOverlap": "No native equivalent. Supersedes hornero-calculator, hornero-unit-converter, hornero-base-converter, hornero-color-converter, hornero-date-calculator, hornero-json-tools and hornero-text-tools.",
       "dimensions": {
         "tooltips": {
