@@ -18,7 +18,14 @@ def toolbox_block() -> str:
     return text[text.index("\n", begin):end]
 
 
-def run_node(exprs):
+def launcher_block() -> str:
+    text = (ROOT / "plugins" / "hornero-toolbox" / "ToolboxLauncher.js").read_text()
+    begin = text.index("TOOLBOX-LAUNCHER-BEGIN")
+    end = text.index("TOOLBOX-LAUNCHER-END")
+    return text[text.index("\n", begin):end]
+
+
+def run_node(exprs, block: str | None = None):
     driver = (
         "const cases = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));\n"
         "process.stdout.write(JSON.stringify(cases.map(c => eval(c))));\n"
@@ -26,7 +33,7 @@ def run_node(exprs):
     with tempfile.TemporaryDirectory() as tmp:
         script = Path(tmp) / "harness.js"
         cases_file = Path(tmp) / "cases.json"
-        script.write_text(toolbox_block() + "\n" + driver)
+        script.write_text((block or toolbox_block()) + "\n" + driver)
         cases_file.write_text(json.dumps(exprs))
         out = subprocess.run([NODE, str(script), str(cases_file)], capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
@@ -36,6 +43,11 @@ class Structure(unittest.TestCase):
     def test_manifest(self):
         m = json.loads((ROOT / "plugins" / "hornero-toolbox" / "manifest.json").read_text())
         self.assertEqual(m["schemaVersion"], 3)
+        self.assertEqual(m["surfaces"]["launcher"]["entrypoint"], "Launcher.qml")
+        launcher_qml = (ROOT / "plugins" / "hornero-toolbox" / "Launcher.qml").read_text()
+        self.assertIn("property string query", launcher_qml)
+        self.assertIn("readonly property var results", launcher_qml)
+        self.assertIn("readonly property var result", launcher_qml)
 
     def test_logic_block_present(self):
         block = toolbox_block()
@@ -110,6 +122,36 @@ class ToolboxOracle(unittest.TestCase):
         self.assertEqual(got[3], {"ok": True, "text": "90.91 EUR"})
         self.assertEqual(got[4], {"ok": True, "text": "80 GBP"})
         self.assertFalse(got[5]["ok"])
+
+    def test_launcher_query_routes(self):
+        got = run_node([
+            'evaluateQuery("", 6, true, 2)',
+            'evaluateQuery("(2 + 3) * 4", 6, true, 2)',
+            'evaluateQuery("10 km to mi", 4, true, 2)',
+            'evaluateQuery("100 C in F", 2, true, 2)',
+            'evaluateQuery("255", 6, true, 2)',
+            'evaluateQuery("0xff", 6, true, 2)',
+            'evaluateQuery("#369", 6, true, 2)',
+            'evaluateQuery("2026-01-01 + 30", 6, true, 2)',
+            'evaluateQuery("2026-01-01 to 2026-01-31", 6, true, 2)',
+            'evaluateQuery("{\\"a\\": 1}", 6, true, 2)',
+            'evaluateQuery("upper hola mundo", 6, true, 2)',
+            'evaluateQuery("count hola mundo", 6, true, 2)',
+            'evaluateQuery("not a query ??", 6, true, 2)',
+        ], block=launcher_block())
+        self.assertEqual(got[0], [])
+        self.assertEqual(got[1][0]["text"], "20")
+        self.assertEqual(got[2][0]["text"], "6.2137 mi")
+        self.assertEqual(got[3][0]["text"], "212 F")
+        self.assertEqual([r["text"] for r in got[4]], ["255", "0xFF", "11111111", "377"])
+        self.assertEqual(got[5][0]["text"], "255")
+        self.assertEqual([r["text"] for r in got[6]], ["#336699", "rgb(51, 102, 153)", "hsl(210, 50%, 40%)"])
+        self.assertEqual(got[7][0]["text"], "2026-01-31")
+        self.assertEqual(got[8][0]["text"], "30")
+        self.assertEqual(got[9][0]["text"], '{"a":1}')
+        self.assertEqual(got[10][0]["text"], "HOLA MUNDO")
+        self.assertEqual(got[11][0]["text"], "10 chars, 2 words")
+        self.assertEqual(got[12], [])
 
 
 if __name__ == "__main__":

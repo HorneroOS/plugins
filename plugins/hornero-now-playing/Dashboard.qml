@@ -1,10 +1,11 @@
 import QtQuick
+import QtQuick.Layouts
 import Hornero.PluginKit
 
-// Now Playing 2.0 dashboard surface: the rich card the bar popover
-// summarises — player identity, track, artist and playing state
-// from the shared PluginKit Media facade, with transport that runs
-// only on click and explicit no-player / idle-player states.
+// Now Playing 3.1 dashboard surface: the rich card the bar popover
+// summarises — player identity, artwork, track, artist, album,
+// track progress, and capability-gated transport from the shared
+// PluginKit Media facade, with explicit no-player / idle-player states.
 Item {
     id: root
 
@@ -17,7 +18,33 @@ Item {
     property bool hostCompact: false
     property string hostScreenName: ""
 
-    readonly property bool idlePlayer: Media.hasPlayer && Media.title.length === 0 && Media.artist.length === 0
+    // LOGIC-BEGIN
+    function formatTrackTime(seconds) {
+        const s = Number(seconds);
+        if (!isFinite(s) || s < 0)
+            return "0:00";
+        const total = Math.floor(s);
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const sec = total % 60;
+        const secStr = sec < 10 ? "0" + sec : String(sec);
+        if (h > 0)
+            return h + ":" + (m < 10 ? "0" + m : String(m)) + ":" + secStr;
+        return m + ":" + secStr;
+    }
+
+    function progressFraction(position, length, lengthSupported) {
+        if (lengthSupported !== true)
+            return 0;
+        const pos = Number(position);
+        const len = Number(length);
+        if (!isFinite(pos) || !isFinite(len) || len <= 0)
+            return 0;
+        return Math.max(0, Math.min(1, pos / len));
+    }
+    // LOGIC-END
+
+    readonly property bool idlePlayer: Media.hasPlayer && Media.title.length === 0 && Media.artist.length === 0 && Media.album.length === 0
 
     implicitWidth: hostAvailableWidth > 0 ? Math.min(360, hostAvailableWidth) : 320
     implicitHeight: card.implicitHeight
@@ -39,6 +66,14 @@ Item {
     }
 
     readonly property bool showArtist: pluginSettings.value("showArtist", true) !== false
+    readonly property bool showArtwork: pluginSettings.value("showArtwork", true) !== false
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: root.visible && Media.hasPlayer && Media.isPlaying && Media.lengthSupported && Theme.experience !== "gaming"
+        onTriggered: Media.refreshPosition()
+    }
 
     UiCard {
         id: card
@@ -72,18 +107,50 @@ Item {
                 spacing: Theme.spacing.small
 
                 UiStack {
+                    width: parent.width
                     orientation: root.hostOrientation
                     compact: root.hostCompact
 
-                    UiMetric {
-                        size: "value"
-                        label: i18n.tr("Player")
-                        value: Media.identity
+                    Rectangle {
+                        visible: root.showArtwork && Media.artUrl.length > 0 && cardArt.status === Image.Ready
+                        width: 64
+                        height: 64
+                        radius: Theme.personalityMeta ? Theme.personalityMeta.cardRadius : Theme.rounding.small
+                        color: Theme.palette.sunken
+                        border.width: Theme.personalityMeta ? Theme.personalityMeta.borderWidth : 1
+                        border.color: Theme.palette.rule
+                        clip: true
+
+                        Image {
+                            id: cardArt
+
+                            anchors.fill: parent
+                            source: root.showArtwork ? Media.artUrl : ""
+                            asynchronous: true
+                            fillMode: Image.PreserveAspectCrop
+                            Accessible.name: i18n.tr("Album artwork")
+                        }
                     }
 
-                    UiChip {
-                        text: Media.isPlaying ? i18n.tr("Playing") : i18n.tr("Paused")
-                        tone: Media.isPlaying ? "signal" : "neutral"
+                    Column {
+                        Layout.fillWidth: true
+                        spacing: Theme.spacing.smaller
+
+                        UiStack {
+                            orientation: root.hostOrientation
+                            compact: root.hostCompact
+
+                            UiMetric {
+                                size: "value"
+                                label: i18n.tr("Player")
+                                value: Media.identity
+                            }
+
+                            UiChip {
+                                text: Media.isPlaying ? i18n.tr("Playing") : i18n.tr("Paused")
+                                tone: Media.isPlaying ? "signal" : "neutral"
+                            }
+                        }
                     }
                 }
 
@@ -101,6 +168,30 @@ Item {
                     value: Media.artist
                 }
 
+                UiMetric {
+                    size: "value"
+                    visible: Media.album.length > 0
+                    label: i18n.tr("Album")
+                    value: Media.album
+                }
+
+                Column {
+                    visible: Media.lengthSupported
+                    width: parent.width
+                    spacing: Theme.spacing.smaller
+
+                    UiProgress {
+                        width: parent.width
+                        value: root.progressFraction(Media.position, Media.length, Media.lengthSupported)
+                        accessibleName: i18n.tr("Track progress")
+                    }
+
+                    UiText {
+                        role: "caption"
+                        text: root.formatTrackTime(Media.position) + " / " + root.formatTrackTime(Media.length)
+                    }
+                }
+
                 UiStack {
                     orientation: root.hostOrientation
                     compact: root.hostCompact
@@ -108,6 +199,7 @@ Item {
                     UiButton {
                         variant: "quiet"
                         glyph: "player-skip-back"
+                        enabled: Media.canGoPrevious
                         tooltipText: i18n.tr("Previous track")
                         accessibleName: i18n.tr("Previous track")
                         onClicked: Media.previous()
@@ -116,6 +208,7 @@ Item {
                     UiButton {
                         variant: "primary"
                         glyph: Media.isPlaying ? "player-pause" : "player-play"
+                        enabled: Media.canTogglePlaying
                         tooltipText: Media.isPlaying ? i18n.tr("Pause") : i18n.tr("Play")
                         accessibleName: Media.isPlaying ? i18n.tr("Pause") : i18n.tr("Play")
                         onClicked: Media.playPause()
@@ -124,6 +217,7 @@ Item {
                     UiButton {
                         variant: "quiet"
                         glyph: "player-skip-forward"
+                        enabled: Media.canGoNext
                         tooltipText: i18n.tr("Next track")
                         accessibleName: i18n.tr("Next track")
                         onClicked: Media.next()

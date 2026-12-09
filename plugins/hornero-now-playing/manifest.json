@@ -2,8 +2,8 @@
   "schemaVersion": 3,
   "id": "hornero-now-playing",
   "name": "Hornero Now Playing",
-  "version": "3.0.3",
-  "description": "Compact bar indicator, details popover and dashboard card over the shared PluginKit Media (MPRIS) facade, with graceful no-player and idle-player states.",
+  "version": "3.1.0",
+  "description": "Compact bar indicator, details popover and dashboard card over the shared PluginKit Media (MPRIS) facade with album artwork, playback progress, capability-gated transport, and graceful no-player and idle-player states.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Display cover artwork (Media.artUrl), album metadata, track progress bar and timecodes (Media.position/length), and gate transport buttons on Media.canGoPrevious/canTogglePlaying/canGoNext."
+      },
       {
         "version": "3.0.3",
         "notes": "Keep popover layout horizontal on vertical rails."
@@ -69,6 +73,11 @@
         "type": "boolean",
         "default": true,
         "description": "Show the track artist under the title when the player reports one."
+      },
+      "showArtwork": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show track album artwork in the popover and dashboard card when the player provides artUrl."
       },
       "showWhenNoPlayer": {
         "type": "boolean",
