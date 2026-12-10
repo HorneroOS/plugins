@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "e3644ff761b948f9a709caad4f27c085c99186ff",
+  "generatedFrom": "91a7d8e60cbefc4bd396d6536f96b1ac67d5e163",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "e3644ff761b948f9a709caad4f27c085c99186ff"
+    "rev": "91a7d8e60cbefc4bd396d6536f96b1ac67d5e163"
   },
   "plugins": [
     {
@@ -42,7 +42,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-agenda",
-      "sha256": "1eca9b3d607986611274fc95b8a8430372fb8917a9ae634541d1eaee43a4871d",
+      "sha256": "4c264cd2a4b8e7e788171e2d40ea35efd5bc23578c66fba61e9c5d03e181a52f",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
@@ -50,7 +50,6 @@
         "changelog": [
           {
             "version": "3.0.5",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -161,7 +160,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "2dbb968a648a405a30f1df03f657b3f098d8a5043fd4bdc966aace7f304a0e9b",
+      "sha256": "3b8a14cffbc7201665feeec49bf9c0006d6869ee5769b2d3d116b1a3b22e9178",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
@@ -170,7 +169,6 @@
         "changelog": [
           {
             "version": "4.2.8",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -300,7 +298,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-audio-deck",
-      "sha256": "8b12afe6821191c1eb97abbcf1815bdba1c030cdbf71f706d8948f0a3bcc2ebe",
+      "sha256": "303378f67378961f6ac304240ec33c2bc4e0031262bbe046df06fff9f3c6417c",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -308,7 +306,6 @@
         "changelog": [
           {
             "version": "1.1.2",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -403,7 +400,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-battery",
-      "sha256": "65b2755f2b2526298081346103c4ddad5cfc5448e54d75687c149502c33e6618",
+      "sha256": "e30c3d1a6e1f457a8a1d08a0130ef2867793b2ae31ec56a290164355235bc022",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -411,7 +408,6 @@
         "changelog": [
           {
             "version": "3.0.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -476,7 +472,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-bitin",
-      "sha256": "0374f96631288701799b3e192c153acb36ec40de3e5f358d6b1eb4e66beeebca",
+      "sha256": "347695883dc036accaea5ca0aee64fc90f095c672fa3239906559254b43dd28e",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
@@ -485,7 +481,6 @@
         "changelog": [
           {
             "version": "1.0.2",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -563,7 +558,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-calendar",
-      "sha256": "01f6719e3367f56fd903ad4bc559a64e34ce7f0f1aeaefe12ab3d14a3978b56c",
+      "sha256": "fe8807a0c6da11c72e30ad7e0e4b615bc7d0d8234b6ed7d0dc002f18aca160cc",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
@@ -571,7 +566,6 @@
         "changelog": [
           {
             "version": "3.1.6",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -668,7 +662,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-capi",
-      "sha256": "2fd1c6bd8f265bdf9fa21722c0dcddd20602e5bc6b70b5e4a8a7acb22148539e",
+      "sha256": "a84caba5da25c79b45778fc8871916d29aba0a514a551f0dea974b5be5b1193d",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
@@ -677,7 +671,6 @@
         "changelog": [
           {
             "version": "1.0.2",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -758,7 +751,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-clipboard",
-      "sha256": "04632c87afceed7f579e443f3aae0dab24502a3c5b2c24e668ed2d10471e5268",
+      "sha256": "196038e85e2e7684dc1011a6e3e1f03c71776f7b85b74aa9b156da62bc7ab296",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -767,7 +760,6 @@
         "changelog": [
           {
             "version": "1.0.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -861,7 +853,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "731b2bcc156c3057bb86c5093a41ce5acda6f36020a7882e763f5df065d6a894",
+      "sha256": "3920d5ba7c1996cee425140e81502d6a60a84751cdd815d16960019753385394",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -869,7 +861,6 @@
         "changelog": [
           {
             "version": "1.0.7",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1007,7 +998,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-countdown",
-      "sha256": "72e9331e4027d0b094fb84ae85502f72be66b3b7db2cfaf22981f7d1033ab8cf",
+      "sha256": "cf954fbf36f9a244ccbc8bc4ae674263c59814e64653c6c1a29d328e7d3d6c46",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -1016,7 +1007,6 @@
         "changelog": [
           {
             "version": "3.2.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1127,7 +1117,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "637c465ac871b5bf0edd388cc1a2de5cc36ff16f48143c0d7f70ac66769b2eef",
+      "sha256": "175f008d050b43942859ce48a28d420554c4f3b5052f1fa9a8ef33017fbd935e",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1135,7 +1125,6 @@
         "changelog": [
           {
             "version": "1.0.6",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1220,7 +1209,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-disk-usage",
-      "sha256": "69e81ef4235db3f5ddf719061b3593fc07c11469aab1e72abb50f641e499e863",
+      "sha256": "7d795d943cf623807cdcd59b79a5c1eba0380fea669e332a78e7c48a18eecca1",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1228,7 +1217,6 @@
         "changelog": [
           {
             "version": "3.0.4",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1325,7 +1313,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-elsewhen",
-      "sha256": "7e40f6471de1d513bb0686e14372d616b12b7391d0911ac098e03b4747a43cbd",
+      "sha256": "f5a864d7e19288bd75974b91d3d758bce548d768e3304f6a55ab62ffbcd4a4fc",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1333,7 +1321,6 @@
         "changelog": [
           {
             "version": "1.0.1",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1402,7 +1389,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-emoji",
-      "sha256": "0944cd045e24f9d94948978fd1757dd7fdccd47898516fa135e9ecb701f2536a",
+      "sha256": "94f375fbf9edd0e9ac5a191f0f0e1c3a3b8cfcdbb28993d5eeb712ca5fe37364",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1410,7 +1397,6 @@
         "changelog": [
           {
             "version": "1.0.1",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1494,7 +1480,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-equalizer",
-      "sha256": "581732659e80deeac29575aa8774b5b949319261d187d7861de8d494e5eed446",
+      "sha256": "fd7e708a0eaeae23ce11f51c61bb52045d56492d2be38b77d068a1032bd32c63",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1502,7 +1488,6 @@
         "changelog": [
           {
             "version": "1.0.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1600,7 +1585,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-forge-board",
-      "sha256": "de325e577de3dfe36066f4724714807062b8600150a3af41c5e6e734e86988ae",
+      "sha256": "b59f5620adb22d9efedde9f5b1b88f311c1c02cb46c30225ddcd7426f6ee72f1",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1608,7 +1593,6 @@
         "changelog": [
           {
             "version": "1.0.7",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1687,7 +1671,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-frieren",
-      "sha256": "902898d1820f17aee01092d88c7f6ca1d825eeb4165fc0b209f40ec07354c959",
+      "sha256": "2531f0ff4c09aab85ac72251d6aed482e0d588ae3dca040de4fd818e512bc3a1",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
@@ -1696,7 +1680,6 @@
         "changelog": [
           {
             "version": "0.1.1",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1757,7 +1740,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "83d80501d8c28c54461e48e3b454809ec74859bb444fdd6914232bacece9ce95",
+      "sha256": "42005a43652157da44fbe141560b6505ea6837abf600b97a933ff54dfdc9175a",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -1766,7 +1749,6 @@
         "changelog": [
           {
             "version": "1.0.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1865,7 +1847,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "4ecc81512cfa19967bf355b9105c87d9e3d26e4ca6ad9d72f2702a0ad3d04003",
+      "sha256": "d94480da26eaff166709e56e25f0c51244b195edb88c5709a3775def83fa730f",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1873,7 +1855,6 @@
         "changelog": [
           {
             "version": "1.0.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -1994,7 +1975,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-git-board",
-      "sha256": "026e92f0f44360002f45b18f4b4b1dbacb7f27d9e86365d0b444c9b461134dc0",
+      "sha256": "28e38b04f828553eff4a01648419ff53b374b212420df6a4b66b4a9e3bb28b1d",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2002,7 +1983,6 @@
         "changelog": [
           {
             "version": "1.0.7",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2118,7 +2098,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "3cac7bb4c8b5a4de782919f5d6f2b074bff88218a6465c0de08e75f1765ac626",
+      "sha256": "29fdf786a2f20a32053ad07520ad130b167c81648fc271c4c13ce68621de06fb",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
@@ -2127,7 +2107,6 @@
         "changelog": [
           {
             "version": "1.0.9",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2238,7 +2217,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-metronome",
-      "sha256": "7319dbced1ac86b3163ddeab6a4e84eeebaa6306386c8ed084286eb8daf1db04",
+      "sha256": "e5f1393a9199806df8d5c802510675f022d4f6ece26ae7822df8720b86e15440",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2246,7 +2225,6 @@
         "changelog": [
           {
             "version": "3.0.5",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2327,7 +2305,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-microphone",
-      "sha256": "03cab1538648d29c392561dd8c1031b2655352ac958cbea5bbd82c74e7a356e1",
+      "sha256": "d6481210cd5d1e7cdfb21773b6230f9c1bbbbbe490f01c7e8818aa72996bd6db",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2335,7 +2313,6 @@
         "changelog": [
           {
             "version": "3.0.5",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2446,7 +2423,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-moon-phase",
-      "sha256": "48a1e9b591239f3f85f70da8d8a96d994e4aced299c81133ab6cc7c307795abc",
+      "sha256": "db47b12da4d80d531836502683cee4d727f8829f77f97fc473c7898805c1c5ea",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
@@ -2454,7 +2431,6 @@
         "changelog": [
           {
             "version": "3.1.4",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2568,7 +2544,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-network-scope",
-      "sha256": "90066e6662ab7c63ecefb2cc124e44a1f98a2b512be0230b599e42e52c8c40d9",
+      "sha256": "67b02b0c970b467b7d1b617a2f07ad09e4b5a1044c8bff617be7b84dfc49d698",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2576,7 +2552,6 @@
         "changelog": [
           {
             "version": "1.1.2",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2659,7 +2634,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-now-playing",
-      "sha256": "d7aa1b4f84e7ff22f617f298700145381c42b00602803605c99d795a482aa1fc",
+      "sha256": "c615d58e6e20ae5cdde029ea1dea652767ba2eabf151a24502a2d33091956796",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2667,7 +2642,6 @@
         "changelog": [
           {
             "version": "3.1.1",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2819,13 +2793,12 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "f5d82b6b6e521e8844f9384054bea765f3e31000aef2ee29cf5b75a59552b12d",
+      "sha256": "515c3d1843a4d2c6c52a32c25c7652f8369c6f8981ea2798653a0105dc4041b9",
       "pluginKit": 4,
       "marketplace": {
         "changelog": [
           {
             "version": "4.1.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -2973,7 +2946,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-port-watch",
-      "sha256": "f4b89cc76a17171a5360dc24de9f59feed16985ea1408ee5c6f813bfd15f312a",
+      "sha256": "f72ab30ef095aea8517acac62406ab18916e78f24d449b30aadea115e72beeac",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2981,7 +2954,6 @@
         "changelog": [
           {
             "version": "1.0.5",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3065,7 +3037,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-quick-notes",
-      "sha256": "dd45254bcfa35ed7548ac464836eb90e20d1b27a69f612ca2ae64b6633813153",
+      "sha256": "111bd4c99b5e20020fc4aaceb2ce78db34ad105b215bcc8e95a9c46f931d155b",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3073,7 +3045,6 @@
         "changelog": [
           {
             "version": "3.0.4",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3154,7 +3125,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "5094517b02a443ad12b9b93b230420206c2c9484fc72193b48249702a87e25f1",
+      "sha256": "e1ad6150f0b57aaa58cad8821707e43c4368ca17f9936365b6ab2352c56552b8",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3163,7 +3134,6 @@
         "changelog": [
           {
             "version": "3.1.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3301,7 +3271,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-jobs",
-      "sha256": "6406379a7af2ebb94245d8ac7e892b60f5db59f6c46494ef79c075b9359164da",
+      "sha256": "722ec7d016d1bd8921f26f3cccf627d263006dc08e2717fa9849ea32e351210b",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.72"
@@ -3309,7 +3279,6 @@
         "changelog": [
           {
             "version": "2.1.5",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3422,7 +3391,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-system-insight",
-      "sha256": "41b1a4cc94fdd8da4af0956f73d366b46f6ba43254256c2b6361f78f660b61da",
+      "sha256": "efe7223dedc5522830dd69abf15aba1dd2b23af6bb9695e6b31c963770e66338",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3430,7 +3399,6 @@
         "changelog": [
           {
             "version": "1.1.3",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3517,7 +3485,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "a315b995a7cd06e3434c8f6d8cbe2007620bbee07648ec14d7ebd9c70b4d6387",
+      "sha256": "4b210169c517da3199915c7895d41941d23811491c580761dbb13b0f28528a45",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3526,7 +3494,6 @@
         "changelog": [
           {
             "version": "1.1.4",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3675,7 +3642,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "d356ef3e97e6df5b0b440e4e2e920b1236c5be2e7e67492ef4a6887319f70985",
+      "sha256": "c144052ef6e48306a8b6ed45040af8fc7380b0eb868bf8604a3813c49bcec52b",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3684,7 +3651,6 @@
         "changelog": [
           {
             "version": "1.1.1",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3771,7 +3737,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-uptime",
-      "sha256": "59f16780e64ab3f8e97848ddc4961812909e22e18185a8fae06987014340d0ed",
+      "sha256": "367ddffd69f36636e5aaa52d0aa17b93c1adf5e5bbd002d7e0126a868a21a099",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.10"
@@ -3779,7 +3745,6 @@
         "changelog": [
           {
             "version": "3.0.6",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -3874,7 +3839,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-volume",
-      "sha256": "c69ea9e6c5d5cf1db60dc95b526b0012ecfdb8d521de2e11b34c04bbd41bb061",
+      "sha256": "66eb8be32ac2905e0bc42349eb167903a8072c23594c935ebec2e965c16ab4f2",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3882,7 +3847,6 @@
         "changelog": [
           {
             "version": "3.0.5",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -4013,7 +3977,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-weather",
-      "sha256": "2017696e1a93bd52f3b9ad26ac1591f6611ba113784034e35a4e6cee02113ac4",
+      "sha256": "cfd4b6de832ca215a8b5083e7af87b363f35daa9a47e9d131237c2a858b64657",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -4021,7 +3985,6 @@
         "changelog": [
           {
             "version": "3.1.4",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
@@ -4213,7 +4176,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-world-clock",
-      "sha256": "942196b18a38621fa4907517429b24a517a6afec54ee08387b77b4e0ef54651c",
+      "sha256": "01aabf9779476974731c9ce78067f21a5486864660fc77af64079d12ff301d21",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -4221,7 +4184,6 @@
         "changelog": [
           {
             "version": "3.2.4",
-            "date": "2026-12-09",
             "notes": "Signed with official HorneroOS Minisign catalog key."
           },
           {
