@@ -53,6 +53,11 @@
     },
     "changelog": [
       {
+        "version": "3.0.5",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.0.4",
         "notes": "Use Theme.effectiveDuration for visual beat flash timer and inherit Theme.personalityMeta on beat indicator."
       },

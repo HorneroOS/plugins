@@ -53,6 +53,11 @@
     },
     "changelog": [
       {
+        "version": "2.1.5",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "2.1.4",
         "notes": "Skip initial refresh in Gaming experience and stop polling when horneroctl binary is missing"
       },

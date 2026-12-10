@@ -29,6 +29,11 @@
     },
     "changelog": [
       {
+        "version": "3.0.3",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.0.2",
         "notes": "Keep popover layout horizontal on vertical rails, remove duplicate tooltip and charging emoji."
       },

@@ -29,6 +29,11 @@
     },
     "changelog": [
       {
+        "version": "3.1.1",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.1.0",
         "notes": "Display cover artwork (Media.artUrl), album metadata, track progress bar and timecodes (Media.position/length), and gate transport buttons on Media.canGoPrevious/canTogglePlaying/canGoNext."
       },

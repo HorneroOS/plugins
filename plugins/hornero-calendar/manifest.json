@@ -32,6 +32,11 @@
     },
     "changelog": [
       {
+        "version": "3.1.6",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.1.5",
         "notes": "Replace hardcoded cell/dot radii with Theme.personalityMeta and width/2 tokens."
       },

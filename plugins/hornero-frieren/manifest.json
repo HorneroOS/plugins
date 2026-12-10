@@ -17,6 +17,11 @@
     },
     "changelog": [
       {
+        "version": "0.1.1",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "0.1.0",
         "notes": "First data-only Frieren companion pack (default + nocturna skins, PluginKit 6)."
       }

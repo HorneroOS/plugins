@@ -22,6 +22,11 @@
     },
     "changelog": [
       {
+        "version": "3.0.4",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.0.3",
         "notes": "Fix error chip tone check, guard destruction save, and remove redundant persistence copy"
       },

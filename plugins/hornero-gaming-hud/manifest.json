@@ -34,6 +34,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.3",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.2",
         "notes": "Align horneroctl --json perf/kernel/gaming doctor parsers and horneroctl mode set command with canonical M2 hornero_core contracts"
       },

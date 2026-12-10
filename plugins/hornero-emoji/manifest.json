@@ -32,6 +32,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.1",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.0",
         "notes": "Initial release: >emoji launcher provider (several rows, Enter copies) and a dashboard picker over Unicode 16.0 names. Needs the Hornero Shell with multi-row launcher results; older shells keep the dashboard card and skip the launcher provider."
       }

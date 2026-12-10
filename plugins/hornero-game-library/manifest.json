@@ -34,6 +34,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.3",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.2",
         "notes": "Add read-only Epic Games Launcher (.item), standalone Legendary, and Lutris pga.db discovery without reading credentials"
       },

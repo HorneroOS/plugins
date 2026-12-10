@@ -29,6 +29,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.1",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.0",
         "notes": "Initial release: interactive timezone converter across UTC, Americas, Europe and Asia with hour scrubber and working-hour overlap indicators."
       }

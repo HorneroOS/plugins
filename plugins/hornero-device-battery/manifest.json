@@ -37,6 +37,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.6",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.5",
         "notes": "Stop polling after missing upower binary detection"
       },

@@ -85,6 +85,11 @@
     },
     "changelog": [
       {
+        "version": "4.2.8",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "4.2.7",
         "notes": "Guard missing horneroctl binary and pause bar/tab countdown timers in Gaming experience"
       },

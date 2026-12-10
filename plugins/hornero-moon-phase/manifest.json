@@ -35,6 +35,11 @@
     },
     "changelog": [
       {
+        "version": "3.1.4",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.1.3",
         "notes": "Add moon glyph, hide bar text on vertical rails, and suppress bar tooltip when popover is open"
       },

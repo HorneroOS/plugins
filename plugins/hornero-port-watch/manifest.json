@@ -37,6 +37,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.5",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.4",
         "notes": "Skip initial refresh in Gaming experience and stop polling when ss binary is missing"
       },

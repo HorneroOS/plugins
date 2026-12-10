@@ -74,6 +74,11 @@
     },
     "changelog": [
       {
+        "version": "1.0.3",
+        "date": "2026-12-09",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.2",
         "notes": "Pause clipboard age/count timers in Gaming experience"
       },
