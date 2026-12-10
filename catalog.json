@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "e2595a8eee6324c0e4653ba4da09b3acc278dce8",
+  "generatedFrom": "e3644ff761b948f9a709caad4f27c085c99186ff",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "e2595a8eee6324c0e4653ba4da09b3acc278dce8"
+    "rev": "e3644ff761b948f9a709caad4f27c085c99186ff"
   },
   "plugins": [
     {
@@ -42,12 +42,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-agenda",
-      "sha256": "4ddb28ce952d8b04782ab0db31b161431030bc5dbab84333e35db979e7b97599",
+      "sha256": "1eca9b3d607986611274fc95b8a8430372fb8917a9ae634541d1eaee43a4871d",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.0.5",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.4",
             "notes": "Support optional shared calendar events with graceful dates-only fallback."
@@ -156,13 +161,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "6d60c7c3cc669a9fa995eee2808e7d87fa2abcd7e1b33e163ac5a30b0a31cec3",
+      "sha256": "2dbb968a648a405a30f1df03f657b3f098d8a5043fd4bdc966aace7f304a0e9b",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "4.2.8",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "4.2.7",
             "notes": "Guard missing horneroctl binary and pause bar/tab countdown timers in Gaming experience"
@@ -290,12 +300,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-audio-deck",
-      "sha256": "03ee4c678b8740e7f940bae61fb7d54490945ae0fb1a9ddfb1e10dc54d62482c",
+      "sha256": "8b12afe6821191c1eb97abbcf1815bdba1c030cdbf71f706d8948f0a3bcc2ebe",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.2",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.1.1",
             "notes": "Inherit Theme.personalityMeta radii and borders on spectrum well with backwards-compatible fallbacks."
@@ -388,12 +403,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-battery",
-      "sha256": "5c3c814241bfec19313e98e7d6611641273a7002717f034f34e01f530754eb4b",
+      "sha256": "65b2755f2b2526298081346103c4ddad5cfc5448e54d75687c149502c33e6618",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.2",
             "notes": "Keep popover layout horizontal on vertical rails, remove duplicate tooltip and charging emoji."
@@ -456,13 +476,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-bitin",
-      "sha256": "e8241c8ab0f678017c48bfc37f98d0692c578cf940b38baf2da59bc13d7579e2",
+      "sha256": "0374f96631288701799b3e192c153acb36ec40de3e5f358d6b1eb4e66beeebca",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.7"
         },
         "changelog": [
+          {
+            "version": "1.0.2",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.1",
             "notes": "First catalogue-complete release: full license text, marketplace metadata and shell compatibility floor."
@@ -538,12 +563,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-calendar",
-      "sha256": "28c996a479f3ce9c6761bd32844556fc55599639eade6bf51d9de6243d9d5c63",
+      "sha256": "01f6719e3367f56fd903ad4bc559a64e34ce7f0f1aeaefe12ab3d14a3978b56c",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.6",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.1.5",
             "notes": "Replace hardcoded cell/dot radii with Theme.personalityMeta and width/2 tokens."
@@ -638,13 +668,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-capi",
-      "sha256": "f34a3c47e29c9e8bd3791adab77794a6594655220f28916623991b10e1ea24a6",
+      "sha256": "2fd1c6bd8f265bdf9fa21722c0dcddd20602e5bc6b70b5e4a8a7acb22148539e",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.7"
         },
         "changelog": [
+          {
+            "version": "1.0.2",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.1",
             "notes": "First catalogue-complete release: full license text, marketplace metadata and shell compatibility floor."
@@ -723,13 +758,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-clipboard",
-      "sha256": "45ef43ba31b24274fb5ccaffdc99e481150a80ef1939f4dd0fcad32a12dcd206",
+      "sha256": "04632c87afceed7f579e443f3aae0dab24502a3c5b2c24e668ed2d10471e5268",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.2",
             "notes": "Pause clipboard age/count timers in Gaming experience"
@@ -821,12 +861,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "a6533fd17ade2fa4f82c7880f73220c0ec9616890ed81eccf5a603f6a20ebe5f",
+      "sha256": "731b2bcc156c3057bb86c5093a41ce5acda6f36020a7882e763f5df065d6a894",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.7",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.6",
             "notes": "Skip initial refresh in Gaming experience and stop timer when all runtimes are missing"
@@ -962,13 +1007,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-countdown",
-      "sha256": "339265dff520e72f79821fe9d07b46106e0f24a0e95fbf3e412105b5d7f1ad34",
+      "sha256": "72e9331e4027d0b094fb84ae85502f72be66b3b7db2cfaf22981f7d1033ab8cf",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.2.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.2.2",
             "notes": "Scale flash timer via Theme.effectiveDuration and hide bar label on vertical rails"
@@ -1077,12 +1127,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "0cebd9658c168e09b2f733858df277ca2f9c458966d93d0945675f7f9f27397d",
+      "sha256": "637c465ac871b5bf0edd388cc1a2de5cc36ff16f48143c0d7f70ac66769b2eef",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.6",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.5",
             "notes": "Stop polling after missing upower binary detection"
@@ -1165,12 +1220,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-disk-usage",
-      "sha256": "c7d86d7327efac540117df2b33f23af0ad08b271cfab9402e0e11b1dd820850a",
+      "sha256": "69e81ef4235db3f5ddf719061b3593fc07c11469aab1e72abb50f641e499e863",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.4",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.3",
             "notes": "Guard malformed disk metrics and remove limitation note from widget body"
@@ -1265,12 +1325,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-elsewhen",
-      "sha256": "742e6335724d289d7f02a84973263b2d9098fe76e8fbc2286164f41bbc003264",
+      "sha256": "7e40f6471de1d513bb0686e14372d616b12b7391d0911ac098e03b4747a43cbd",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.1",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.0",
             "notes": "Initial release: interactive timezone converter across UTC, Americas, Europe and Asia with hour scrubber and working-hour overlap indicators."
@@ -1337,12 +1402,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-emoji",
-      "sha256": "5da26791e244d92588acf3a80a84b37d5350d5dc3acd7c9b55e24a6e83fe6edf",
+      "sha256": "0944cd045e24f9d94948978fd1757dd7fdccd47898516fa135e9ecb701f2536a",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.1",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.0",
             "notes": "Initial release: >emoji launcher provider (several rows, Enter copies) and a dashboard picker over Unicode 16.0 names. Needs the Hornero Shell with multi-row launcher results; older shells keep the dashboard card and skip the launcher provider."
@@ -1424,12 +1494,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-equalizer",
-      "sha256": "73ff0a7627c12e5da48b7bcd4d838a7aa452f88278db7906ce8be1f8e15895c7",
+      "sha256": "581732659e80deeac29575aa8774b5b949319261d187d7861de8d494e5eed446",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.2",
             "notes": "Inherit Theme.personalityMeta radii and borders on spectrum well with backwards-compatible fallbacks."
@@ -1525,12 +1600,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-forge-board",
-      "sha256": "24a1c4791abfa4942930dc8e296d6821751ca227a427a11aacb6bd656cc5cdaa",
+      "sha256": "de325e577de3dfe36066f4724714807062b8600150a3af41c5e6e734e86988ae",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.7",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.6",
             "notes": "Skip initial refresh in Gaming experience and stop timer when gh binary is missing"
@@ -1607,13 +1687,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-frieren",
-      "sha256": "327e7408038bf418352f3ab445224ed0194f72e0026aa9c6f3059c45c05aaf93",
+      "sha256": "902898d1820f17aee01092d88c7f6ca1d825eeb4165fc0b209f40ec07354c959",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.7"
         },
         "changelog": [
+          {
+            "version": "0.1.1",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "0.1.0",
             "notes": "First data-only Frieren companion pack (default + nocturna skins, PluginKit 6)."
@@ -1672,13 +1757,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "779ef24114cd4cfd7833efeee0d69b8a2e81e0e2314eb29b7510007e8a8ea8d1",
+      "sha256": "83d80501d8c28c54461e48e3b454809ec74859bb444fdd6914232bacece9ce95",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.2",
             "notes": "Add read-only Epic Games Launcher (.item), standalone Legendary, and Lutris pga.db discovery without reading credentials"
@@ -1775,12 +1865,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "98b528583193745053e66ea671b58fab30fc767c37de7a3065f362cdebd5ea7b",
+      "sha256": "4ecc81512cfa19967bf355b9105c87d9e3d26e4ca6ad9d72f2702a0ad3d04003",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.0.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.2",
             "notes": "Align horneroctl --json perf/kernel/gaming doctor parsers and horneroctl mode set command with canonical M2 hornero_core contracts"
@@ -1899,12 +1994,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-git-board",
-      "sha256": "f1dded16cbd298a64d108bd981b04da90901a54f557d3f82d829bb6db5806b6e",
+      "sha256": "026e92f0f44360002f45b18f4b4b1dbacb7f27d9e86365d0b444c9b461134dc0",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.7",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.6",
             "notes": "Skip initial refresh in Gaming experience and stop polling when git binary is missing"
@@ -2018,13 +2118,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "892fed1b7d85d35d2e69096ec737f64c3fe8ad01e6d275b453ba1af013611910",
+      "sha256": "3cac7bb4c8b5a4de782919f5d6f2b074bff88218a6465c0de08e75f1765ac626",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "1.0.9",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.8",
             "notes": "Stop polling when horneroctl binary is missing"
@@ -2133,12 +2238,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-metronome",
-      "sha256": "a31589b19ca2c98cc90a837fac9d5d1d62649fa039a20b40d468368ab3622a41",
+      "sha256": "7319dbced1ac86b3163ddeab6a4e84eeebaa6306386c8ed084286eb8daf1db04",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.5",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.4",
             "notes": "Use Theme.effectiveDuration for visual beat flash timer and inherit Theme.personalityMeta on beat indicator."
@@ -2217,12 +2327,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-microphone",
-      "sha256": "f8e56b5e983fcefc3e7a421e963fd283442ac208f07a4b3e4ba1dfb0952765dc",
+      "sha256": "03cab1538648d29c392561dd8c1031b2655352ac958cbea5bbd82c74e7a356e1",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.5",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.4",
             "notes": "Keep popover layout horizontal on vertical rails."
@@ -2331,12 +2446,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-moon-phase",
-      "sha256": "1f59486bb464428db7587af98d197b870d9655d4f38c83f5923c1f853b5c7af4",
+      "sha256": "48a1e9b591239f3f85f70da8d8a96d994e4aced299c81133ab6cc7c307795abc",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.4",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.1.3",
             "notes": "Add moon glyph, hide bar text on vertical rails, and suppress bar tooltip when popover is open"
@@ -2448,12 +2568,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-network-scope",
-      "sha256": "21b3506f6f6254d3c25653a479e3c7a815c72c8f7e8e3fd1779e1ddf9a41797e",
+      "sha256": "90066e6662ab7c63ecefb2cc124e44a1f98a2b512be0230b599e42e52c8c40d9",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.2",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.1.1",
             "notes": "Guard session totals against negative/invalid counters and extend byte formatting up to PiB."
@@ -2534,12 +2659,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-now-playing",
-      "sha256": "59d9e231edc0680ceb182437ae086992f6b328157c9b1097d569ff7fbdf89197",
+      "sha256": "d7aa1b4f84e7ff22f617f298700145381c42b00602803605c99d795a482aa1fc",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.1.1",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.1.0",
             "notes": "Display cover artwork (Media.artUrl), album metadata, track progress bar and timecodes (Media.position/length), and gate transport buttons on Media.canGoPrevious/canTogglePlaying/canGoNext."
@@ -2689,10 +2819,15 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "c172bff7e06512fb5c2af7a5076ef484e4c32b95f755b46ec90d9d863822132e",
+      "sha256": "f5d82b6b6e521e8844f9384054bea765f3e31000aef2ee29cf5b75a59552b12d",
       "pluginKit": 4,
       "marketplace": {
         "changelog": [
+          {
+            "version": "4.1.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "4.1.2",
             "notes": "Hide bar countdown text on compact or vertical rails"
@@ -2838,12 +2973,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-port-watch",
-      "sha256": "06eefb590e8216305e96638a135e45d316208210dedf0e09a3e7c8bbc9a5b48a",
+      "sha256": "f4b89cc76a17171a5360dc24de9f59feed16985ea1408ee5c6f813bfd15f312a",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.0.5",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.0.4",
             "notes": "Skip initial refresh in Gaming experience and stop polling when ss binary is missing"
@@ -2925,12 +3065,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-quick-notes",
-      "sha256": "6a784fa9b93f63e4e0f2b77b82d24b400d9e78976b9c489a52ae959ec7cb64f5",
+      "sha256": "dd45254bcfa35ed7548ac464836eb90e20d1b27a69f612ca2ae64b6633813153",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.4",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.3",
             "notes": "Fix error chip tone check, guard destruction save, and remove redundant persistence copy"
@@ -3009,13 +3154,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "d1998d89c39b8fe2cd1c618c8a83b8cc5ed366265031159796c55fdca28c3939",
+      "sha256": "5094517b02a443ad12b9b93b230420206c2c9484fc72193b48249702a87e25f1",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.1.2",
             "notes": "Stop polling across bar, dashboard, and tile when horneroctl binary is missing"
@@ -3151,12 +3301,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-jobs",
-      "sha256": "b5ebc28e9e6c7be62ff4f0ea1817905318c893a807d5fb1b9d7fa957984548b5",
+      "sha256": "6406379a7af2ebb94245d8ac7e892b60f5db59f6c46494ef79c075b9359164da",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.72"
         },
         "changelog": [
+          {
+            "version": "2.1.5",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "2.1.4",
             "notes": "Skip initial refresh in Gaming experience and stop polling when horneroctl binary is missing"
@@ -3267,12 +3422,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-system-insight",
-      "sha256": "82db54039f7b82a319d8941e5b6757e089436142c51eac48a7026af52a6f1744",
+      "sha256": "41b1a4cc94fdd8da4af0956f73d366b46f6ba43254256c2b6361f78f660b61da",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.3",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.1.2",
             "notes": "Wrap per-core meters in Flow so high-thread CPUs never overflow."
@@ -3357,13 +3517,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "c46f43a526d7d648987979696ef55afca55fa30d4d5b4e8c13efe1097c44a102",
+      "sha256": "a315b995a7cd06e3434c8f6d8cbe2007620bbee07648ec14d7ebd9c70b4d6387",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.4",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.1.3",
             "notes": "Stop repeating tailscale status polls after missing binary detection in Bar and Tile and hide bar text on vertical rails"
@@ -3510,13 +3675,18 @@
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "5239185a3f8e1119c20f99950953d931e9a01ec1fbbea0727dd2aaa04e40b6d7",
+      "sha256": "d356ef3e97e6df5b0b440e4e2e920b1236c5be2e7e67492ef4a6887319f70985",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.1.1",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "1.1.0",
             "notes": "Add >toolbox launcher provider (Launcher.qml + ToolboxLauncher.js) for quick math, unit, base, colour, date, JSON and text workflows while keeping the dashboard card unchanged."
@@ -3601,12 +3771,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-uptime",
-      "sha256": "5000019fd680052f2c65f87cc31b726dff4cde6489a6491c6f1f3f80ee92e033",
+      "sha256": "59f16780e64ab3f8e97848ddc4961812909e22e18185a8fae06987014340d0ed",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.10"
         },
         "changelog": [
+          {
+            "version": "3.0.6",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.5",
             "notes": "Format boot time in unambiguous 24-hour HH:mm."
@@ -3699,12 +3874,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-volume",
-      "sha256": "937d564d245a14a70f3ce74f8565799ae516750ad3c57a90f90f50110b5cef77",
+      "sha256": "c69ea9e6c5d5cf1db60dc95b526b0012ecfdb8d521de2e11b34c04bbd41bb061",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.0.5",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.0.4",
             "notes": "Keep popover layout horizontal on vertical rails."
@@ -3833,12 +4013,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-weather",
-      "sha256": "72e89d37c3cba4b7e523c0f9a57abdb17f9c9431624d3d61f1c192e2573ec159",
+      "sha256": "2017696e1a93bd52f3b9ad26ac1591f6611ba113784034e35a4e6cee02113ac4",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.1.4",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.1.3",
             "notes": "Respect configured temperature units (°C/°F) in forecasts and use UiPopover.hostOpen."
@@ -4028,12 +4213,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-world-clock",
-      "sha256": "06764245bdb0c881256c3408e0974a64fc3aa3c09829a5b0ab56dc3a5e2c589b",
+      "sha256": "942196b18a38621fa4907517429b24a517a6afec54ee08387b77b4e0ef54651c",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.2.4",
+            "date": "2026-12-09",
+            "notes": "Signed with official HorneroOS Minisign catalog key."
+          },
           {
             "version": "3.2.3",
             "notes": "Use UiPopover.hostOpen for hosted bar popout tooltip suppression."
