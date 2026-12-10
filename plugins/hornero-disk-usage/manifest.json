@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-disk-usage",
   "name": "Hornero Disk Usage",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Every physical disk as a partition bar with a dimension line, free space and a near-full flag from the shared system provider. Read-only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.0.4",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
       {
         "version": "3.0.3",
         "notes": "Guard malformed disk metrics and remove limitation note from widget body"
@@ -80,5 +84,9 @@
     "providers": [
       "system"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtZqOQ8CEM6IZ7MAH9/UbqTRlEhkDJqG4c7rLRUXIaPSmMBM4aTsAq1Il6LMUlRA9V5igPf2iQ2+RmUnZOhsRpgQ="
   }
 }

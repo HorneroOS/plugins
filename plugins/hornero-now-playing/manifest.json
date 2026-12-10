@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-now-playing",
   "name": "Hornero Now Playing",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Compact bar indicator, details popover and dashboard card over the shared PluginKit Media (MPRIS) facade with album artwork, playback progress, capability-gated transport, and graceful no-player and idle-player states.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.1.1",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
       {
         "version": "3.1.0",
         "notes": "Display cover artwork (Media.artUrl), album metadata, track progress bar and timecodes (Media.position/length), and gate transport buttons on Media.canGoPrevious/canTogglePlaying/canGoNext."
@@ -95,5 +99,9 @@
     "providers": [
       "media"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtZMAgjeJbK56y7ODBDvnmhpFCva9wCaCdYU3tehQEKxHWxhN7dfsTCcN/dfuonNEYT4XN3729IlY3PoYqg3aggc="
   }
 }

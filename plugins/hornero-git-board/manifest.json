@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-git-board",
   "name": "Hornero Git Board",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "A read-only status board for the repositories you name: branch, ahead/behind, staged, changed, untracked and conflicted counts and the last commit. Local git only, no network, never writes.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -36,6 +36,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.0.7",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
       {
         "version": "1.0.6",
         "notes": "Skip initial refresh in Gaming experience and stop polling when git binary is missing"
@@ -118,5 +122,9 @@
         "description": "Keep the last commit line on clean repositories; off gives a tighter board."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtaGvq5LCFcvWmuRjUKwyWKbHhJ8LP7xWeDJAw+l66puGYyYVsTvtlMllck4grK9+da/1T5+3QBdbD/nT+NXBCQ8="
   }
 }

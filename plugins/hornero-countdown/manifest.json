@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-countdown",
   "name": "Hornero Countdown",
-  "version": "3.2.2",
+  "version": "3.2.3",
   "description": "Bar timers: a countdown with 5/10/25 minute presets and a stopwatch behind one indicator, deadline and anchor based so sleep never loses time.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -93,6 +93,10 @@
     },
     "changelog": [
       {
+        "version": "3.2.3",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.2.2",
         "notes": "Scale flash timer via Theme.effectiveDuration and hide bar label on vertical rails"
       },
@@ -129,5 +133,9 @@
         "notes": "Bar countdown with 5/10/25 minute presets, start/pause/reset and a flashing DONE ring at zero."
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtele3JNr7Z+84nELkOs9jC89Yg81MVPSYfThmCdhSMnohNdtlWu/5gg0Es0MRsaimQwkL5m8ZwFWFUFcW4SSXQg="
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-microphone",
   "name": "Hornero Microphone",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Compact bar indicator, details popover and dashboard card for microphone state over the shared PluginKit Audio facade, with honest muted and no-input-device states. Never records audio.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.0.5",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
       {
         "version": "3.0.4",
         "notes": "Keep popover layout horizontal on vertical rails."
@@ -83,5 +87,9 @@
     "providers": [
       "audio"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtX356K1389xyMlNyntf1u0F3PVLrexNzcwUi21sjPvSZJD/1Z8wiCQ7k/7qzg9jsYjYjdPD8K7S3vLuPWhWDZw4="
   }
 }

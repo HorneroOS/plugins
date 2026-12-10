@@ -3,7 +3,7 @@
   "pluginKit": 5,
   "id": "hornero-ai-usage",
   "name": "Hornero AI Usage",
-  "version": "4.2.7",
+  "version": "4.2.8",
   "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -85,6 +85,10 @@
     },
     "changelog": [
       {
+        "version": "4.2.8",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "4.2.7",
         "notes": "Guard missing horneroctl binary and pause bar/tab countdown timers in Gaming experience"
       },
@@ -141,5 +145,9 @@
         "notes": "Popover actions use the native full-width UiActionRow (shell 1.2.79 PluginKit) instead of small buttons."
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtfw2yhaoBbrRzZrp8adUgLQMTA7iz4sgL3PhNxNQIxE7iQxltb9pZHSet4PwLVcbozwoFxQlMCupinZYLsBCgwU="
   }
 }

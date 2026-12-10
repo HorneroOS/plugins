@@ -3,7 +3,7 @@
   "pluginKit": 5,
   "id": "hornero-github-stats",
   "name": "Hornero Dev Pulse",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -98,6 +98,10 @@
     },
     "changelog": [
       {
+        "version": "1.0.9",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "1.0.8",
         "notes": "Stop polling when horneroctl binary is missing"
       },
@@ -134,5 +138,9 @@
         "notes": "Dev Pulse 1.0: bar indicator, quick popover, full Dev Pulse dashboard tab, development inbox, contribution analytics and optional Agent Deck comparison, all through horneroctl github (gh owns authentication; no token is ever requested or stored)."
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtWdVNlfM2EAxj6UElJYzelAWXY4YoQNomEjAkuhsQGS2HV1icCWzaIv6ONGOVKXGYqzkZZzfwbZbRtUI3shJagw="
   }
 }

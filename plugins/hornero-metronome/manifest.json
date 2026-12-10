@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-metronome",
   "name": "Hornero Metronome",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Compact bar metronome with a popover (BPM slider plus minus/plus), deadline-scheduled beats that skip missed beats after sleep, and optional first-beat accent. No processes, no network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -53,6 +53,10 @@
     },
     "changelog": [
       {
+        "version": "3.0.5",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
+      {
         "version": "3.0.4",
         "notes": "Use Theme.effectiveDuration for visual beat flash timer and inherit Theme.personalityMeta on beat indicator."
       },
@@ -81,5 +85,9 @@
         "notes": "Bar metronome with flashing beat indicator and persisted BPM setting (default 96, clamped 40-208)."
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtZhMsQFZZf5ibY5nBsMUMzS0h6qqN017zX+REWSM1PCwOuUlIjmI3OXNvZ2qGCCTGN8GpVaWZpT5kkF+h3gUhgE="
   }
 }

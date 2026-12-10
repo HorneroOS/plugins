@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-agenda",
   "name": "Hornero Agenda",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Desktop widget of date facts (day, ISO week, quarter, day of year, days remaining, year progress) and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (dates-only fallback when none are configured).",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -31,6 +31,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.0.5",
+        "notes": "Signed with official HorneroOS Minisign catalog key."
+      },
       {
         "version": "3.0.4",
         "notes": "Support optional shared calendar events with graceful dates-only fallback."
@@ -98,5 +102,9 @@
     "providers": [
       "time"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtTXRSmjNfD92flT/AOuWc9zGzv17Apu6qiBpOQjP9OdaCKmVduUMIN49mxERMBnsdyqx2OxdPY00WO7/1GM6iQc="
   }
 }
