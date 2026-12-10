@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "0fab6c1071aa8225f92d29125ea5547b2e91a717",
+  "generatedFrom": "e2595a8eee6324c0e4653ba4da09b3acc278dce8",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "0fab6c1071aa8225f92d29125ea5547b2e91a717"
+    "rev": "e2595a8eee6324c0e4653ba4da09b3acc278dce8"
   },
   "plugins": [
     {
       "id": "hornero-agenda",
       "name": "Hornero Agenda",
-      "version": "3.0.4",
+      "version": "3.0.5",
       "description": "Desktop widget of date facts (day, ISO week, quarter, day of year, days remaining, year progress) and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (dates-only fallback when none are configured).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -42,7 +42,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-agenda",
-      "sha256": "38cc4b925dfaee58e7e703f5f6e9deaf824f98eba92fce050f53a0316f8ab852",
+      "sha256": "4ddb28ce952d8b04782ab0db31b161431030bc5dbab84333e35db979e7b97599",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
@@ -112,7 +112,7 @@
     {
       "id": "hornero-ai-usage",
       "name": "Hornero AI Usage",
-      "version": "4.2.7",
+      "version": "4.2.8",
       "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -156,7 +156,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "406933e211edbd1143c491b9cf772d1d44b8ddbeaff20abb1e92c7011a5a6bf8",
+      "sha256": "6d60c7c3cc669a9fa995eee2808e7d87fa2abcd7e1b33e163ac5a30b0a31cec3",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
@@ -253,7 +253,7 @@
     {
       "id": "hornero-audio-deck",
       "name": "Hornero Audio Deck",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Audio Deck: a desktop instrument over the shared media, audio and spectrum providers: the real PipeWire spectrum as VU strips, the current track and the output volume. Real data only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -290,7 +290,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-audio-deck",
-      "sha256": "4093e854606c245f000c73419f13b602e9231f63482ebf1cdaae6100acb0ae61",
+      "sha256": "03ee4c678b8740e7f940bae61fb7d54490945ae0fb1a9ddfb1e10dc54d62482c",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -348,7 +348,7 @@
     {
       "id": "hornero-battery",
       "name": "Hornero Battery",
-      "version": "3.0.2",
+      "version": "3.0.3",
       "description": "Contextual bar indicator with a Hornero Glyph and a popover/dashboard module showing charge, time left, rate, health and power profile from the shared power provider. Read-only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -388,7 +388,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-battery",
-      "sha256": "c7c08ef7f3f5eaac0bf46e16d0f0e7a613647a6d978f03397880c29c3ee80dc6",
+      "sha256": "5c3c814241bfec19313e98e7d6611641273a7002717f034f34e01f530754eb4b",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -442,7 +442,7 @@
     {
       "id": "hornero-bitin",
       "name": "Hornero Bitín",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A tiny retro CRT companion for warm hacker desktops.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -456,7 +456,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-bitin",
-      "sha256": "d6a7921d9c464906494e945ff84f1003bdf89c508217431ca6bc1d7fed178856",
+      "sha256": "e8241c8ab0f678017c48bfc37f98d0692c578cf940b38baf2da59bc13d7579e2",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
@@ -486,7 +486,7 @@
     {
       "id": "hornero-calendar",
       "name": "Hornero Calendar",
-      "version": "3.1.5",
+      "version": "3.1.6",
       "description": "Desktop widget with a display clock, full date, square-celled month grid and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (graceful dates-only fallback when none are configured).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -538,7 +538,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-calendar",
-      "sha256": "5db76284865714f4065185940dc5ae67a016fb2bd0c153c275df63d635d308a8",
+      "sha256": "28c996a479f3ce9c6761bd32844556fc55599639eade6bf51d9de6243d9d5c63",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
@@ -624,7 +624,7 @@
     {
       "id": "hornero-capi",
       "name": "Hornero Capi",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A calm Argentine carpincho for a quiet desktop.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -638,7 +638,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-capi",
-      "sha256": "c3f96f8667ed061459f1958e62452904fd651205cb702fdc44de316affee8559",
+      "sha256": "f34a3c47e29c9e8bd3791adab77794a6594655220f28916623991b10e1ea24a6",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
@@ -668,7 +668,7 @@
     {
       "id": "hornero-clipboard",
       "name": "Hornero Clipboard",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Opt-in local clipboard history (off by default): text only, kept in memory and never written to disk, skips password-manager secrets. When built-in >clip owns >clipboard, search is inactive; pause, resume and clear stay available as commands.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -723,7 +723,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-clipboard",
-      "sha256": "a320ee3aba558bb85e9e2cfb249cd7d852e7713e2ce43d89ab9a92822b47d986",
+      "sha256": "45ef43ba31b24274fb5ccaffdc99e481150a80ef1939f4dd0fcad32a12dcd206",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -768,7 +768,7 @@
     {
       "id": "hornero-containers",
       "name": "Hornero Containers",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -821,7 +821,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "da50d1ad2e873a31a693e69df08fddb4117e8c2e0a11ba3d981c24e9808d6128",
+      "sha256": "a6533fd17ade2fa4f82c7880f73220c0ec9616890ed81eccf5a603f6a20ebe5f",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -889,7 +889,7 @@
     {
       "id": "hornero-countdown",
       "name": "Hornero Countdown",
-      "version": "3.2.2",
+      "version": "3.2.3",
       "description": "Bar timers: a countdown with 5/10/25 minute presets and a stopwatch behind one indicator, deadline and anchor based so sleep never loses time.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -962,7 +962,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-countdown",
-      "sha256": "d1992ca068ad7f5f2d1b8fe8222168f66676fc4379d7c2ed16c08acb2be8834e",
+      "sha256": "339265dff520e72f79821fe9d07b46106e0f24a0e95fbf3e412105b5d7f1ad34",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -1027,7 +1027,7 @@
     {
       "id": "hornero-device-battery",
       "name": "Hornero Device Battery",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1077,7 +1077,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "37be594f7f4300e3aa99f2fa21d426b6709853c71eb1bdafb57a2580af681450",
+      "sha256": "0cebd9658c168e09b2f733858df277ca2f9c458966d93d0945675f7f9f27397d",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1135,7 +1135,7 @@
     {
       "id": "hornero-disk-usage",
       "name": "Hornero Disk Usage",
-      "version": "3.0.3",
+      "version": "3.0.4",
       "description": "Every physical disk as a partition bar with a dimension line, free space and a near-full flag from the shared system provider. Read-only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1165,7 +1165,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-disk-usage",
-      "sha256": "961dfd06603c4b165edb35e880da0e50865a0b517661c6f83300ff66355c5bbd",
+      "sha256": "c7d86d7327efac540117df2b33f23af0ad08b271cfab9402e0e11b1dd820850a",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1223,7 +1223,7 @@
     {
       "id": "hornero-elsewhen",
       "name": "Hornero Elsewhen",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "World timezone converter panel for distributed teams: scrub hours forward or back to compare meeting times and working-hour overlap across UTC, Americas, Europe and Asia. Pure-JS, no processes or network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1265,7 +1265,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-elsewhen",
-      "sha256": "3c50d5c4fa1777164e752d943c1e09346660535faf232df5d22ccf4196267441",
+      "sha256": "742e6335724d289d7f02a84973263b2d9098fe76e8fbc2286164f41bbc003264",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1295,7 +1295,7 @@
     {
       "id": "hornero-emoji",
       "name": "Hornero Emoji",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Emoji search in the launcher (>emoji) and an emoji picker card over the bundled Unicode 16.0 table. Local only: no history, no network, your skin tone and result count are settings.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1337,7 +1337,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-emoji",
-      "sha256": "8535b65636809f51c2c38408b454720af378fadb16f0e23a965ddd5151b5cf11",
+      "sha256": "5da26791e244d92588acf3a80a84b37d5350d5dc3acd7c9b55e24a6e83fe6edf",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1367,7 +1367,7 @@
     {
       "id": "hornero-equalizer",
       "name": "Hornero Spectrum Visualizer",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Real-time PipeWire/Cava audio spectrum visualizer for the bar and its popover. Visual bars only (not a DSP equalizer); real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects). Holds the analyser only while playing.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1424,7 +1424,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-equalizer",
-      "sha256": "1fe47080f25772145d07cf69a965f9bcd329367b16e472a8a9e36a759c69504f",
+      "sha256": "73ff0a7627c12e5da48b7bcd4d838a7aa452f88278db7906ce8be1f8e15895c7",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1474,7 +1474,7 @@
     {
       "id": "hornero-forge-board",
       "name": "Hornero Forge Board",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "CI and pull-request status for the GitHub repositories you name, through the gh CLI session you already signed in. Read-only; stores and sees no token.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1525,7 +1525,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-forge-board",
-      "sha256": "586d32ecb2d655b61443f52edf1ab2fa833685ec6d8b33f77912e3486e15359d",
+      "sha256": "24a1c4791abfa4942930dc8e296d6821751ca227a427a11aacb6bd656cc5cdaa",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1593,7 +1593,7 @@
     {
       "id": "hornero-frieren",
       "name": "Frieren",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "A calm elven mage companion for a quiet desktop.",
       "author": "jd-apprentice",
       "license": "MIT",
@@ -1607,7 +1607,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-frieren",
-      "sha256": "40762d82bcad2248f077b1fbacde9bf2e21eb9aef3891a6c90e0553d2f5f4f8f",
+      "sha256": "327e7408038bf418352f3ab445224ed0194f72e0026aa9c6f3059c45c05aaf93",
       "pluginKit": 6,
       "marketplace": {
         "compatibility": {
@@ -1625,7 +1625,7 @@
     {
       "id": "hornero-game-library",
       "name": "Hornero Game Library",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Local-only, read-only game library across Steam, Heroic, Lutris, and Epic Games Launcher local manifests with runtime hints, search, and safe launching. Zero polling, zero network, never reads credentials.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1672,7 +1672,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "5dc92af66f7d429ae38d4c836c877c17bed5f181049ea5904ad7ac8311fea737",
+      "sha256": "779ef24114cd4cfd7833efeee0d69b8a2e81e0e2314eb29b7510007e8a8ea8d1",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -1729,7 +1729,7 @@
     {
       "id": "hornero-gaming-hud",
       "name": "Hornero Gaming Readiness",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Genuine gaming readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers, SCX/power profile, kernel/EAC summary, and Gaming mode toggle. Zero injection, zero fake metrics, zero polling in Gaming mode.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1775,7 +1775,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "78dcbe0eeec706882a2466bb7623d4d139fc62ad8aef25f8dfb6e8551330a9fd",
+      "sha256": "98b528583193745053e66ea671b58fab30fc767c37de7a3065f362cdebd5ea7b",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
@@ -1843,7 +1843,7 @@
     {
       "id": "hornero-git-board",
       "name": "Hornero Git Board",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "A read-only status board for the repositories you name: branch, ahead/behind, staged, changed, untracked and conflicted counts and the last commit. Local git only, no network, never writes.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1899,7 +1899,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-git-board",
-      "sha256": "d7f4371fd860c5cea822addb557b36516fae9bcf12c85941e7860c5fc61d95d2",
+      "sha256": "f1dded16cbd298a64d108bd981b04da90901a54f557d3f82d829bb6db5806b6e",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -1961,7 +1961,7 @@
     {
       "id": "hornero-github-stats",
       "name": "Hornero Dev Pulse",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2018,7 +2018,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "717303e9a7966d3bba101679167a63215edf8ad7a8959e1e3a66e32a0a4b9966",
+      "sha256": "892fed1b7d85d35d2e69096ec737f64c3fe8ad01e6d275b453ba1af013611910",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
@@ -2099,7 +2099,7 @@
     {
       "id": "hornero-metronome",
       "name": "Hornero Metronome",
-      "version": "3.0.4",
+      "version": "3.0.5",
       "description": "Compact bar metronome with a popover (BPM slider plus minus/plus), deadline-scheduled beats that skip missed beats after sleep, and optional first-beat accent. No processes, no network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2133,7 +2133,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-metronome",
-      "sha256": "05bdfcfe5fe3e1e12747dced38d9fd7968add129864eedc1e0a94827fc1724af",
+      "sha256": "a31589b19ca2c98cc90a837fac9d5d1d62649fa039a20b40d468368ab3622a41",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2189,7 +2189,7 @@
     {
       "id": "hornero-microphone",
       "name": "Hornero Microphone",
-      "version": "3.0.4",
+      "version": "3.0.5",
       "description": "Compact bar indicator, details popover and dashboard card for microphone state over the shared PluginKit Audio facade, with honest muted and no-input-device states. Never records audio.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2217,7 +2217,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-microphone",
-      "sha256": "a577ddd4efb609933f682eb284a3e0c44b906c5860b15b1da76121670ba9c24c",
+      "sha256": "f8e56b5e983fcefc3e7a421e963fd283442ac208f07a4b3e4ba1dfb0952765dc",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2279,7 +2279,7 @@
     {
       "id": "hornero-moon-phase",
       "name": "Hornero Moon Phase",
-      "version": "3.1.3",
+      "version": "3.1.4",
       "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2331,7 +2331,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-moon-phase",
-      "sha256": "abc55fdc22712cbce64e435f26413b40e9594674cd24352ddc57bba23517092b",
+      "sha256": "1f59486bb464428db7587af98d197b870d9655d4f38c83f5923c1f853b5c7af4",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
@@ -2409,7 +2409,7 @@
     {
       "id": "hornero-network-scope",
       "name": "Hornero Network Scope",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Network Scope: a desktop instrument over the shared network provider: download and upload oscilloscopes with stated scales, current rates, Wi-Fi signal and session totals. Real telemetry only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2448,7 +2448,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-network-scope",
-      "sha256": "2b1d7b83d0c0d71e17669611e9d0f082bf2a25b95ea092d3fa10583cc0cc52e5",
+      "sha256": "21b3506f6f6254d3c25653a479e3c7a815c72c8f7e8e3fd1779e1ddf9a41797e",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2494,7 +2494,7 @@
     {
       "id": "hornero-now-playing",
       "name": "Hornero Now Playing",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "description": "Compact bar indicator, details popover and dashboard card over the shared PluginKit Media (MPRIS) facade with album artwork, playback progress, capability-gated transport, and graceful no-player and idle-player states.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2534,7 +2534,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-now-playing",
-      "sha256": "1525cda7d99f609905db17253e5b5730472abdd34b9a79a1912db4bfc2853eda",
+      "sha256": "59d9e231edc0680ceb182437ae086992f6b328157c9b1097d569ff7fbdf89197",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2596,7 +2596,7 @@
     {
       "id": "hornero-pomodoro",
       "name": "Hornero Pomodoro",
-      "version": "4.1.2",
+      "version": "4.1.3",
       "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2689,7 +2689,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "b5cfece3acb2ee8a5972e53294a8e2c90bad191ca927c6f4880ac1b65cf4f82e",
+      "sha256": "c172bff7e06512fb5c2af7a5076ef484e4c32b95f755b46ec90d9d863822132e",
       "pluginKit": 4,
       "marketplace": {
         "changelog": [
@@ -2776,7 +2776,7 @@
     {
       "id": "hornero-port-watch",
       "name": "Hornero Port Watch",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "What is listening on this machine, and what is free: ports, protocol, how far each bind reaches and the owning process when the kernel lets you see it. Watch the ports your projects need. Read-only, local.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2838,7 +2838,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-port-watch",
-      "sha256": "34f4b286b7512f434db009b1c48d5ef188f6765fea0aa2e401709520330c99ab",
+      "sha256": "06eefb590e8216305e96638a135e45d316208210dedf0e09a3e7c8bbc9a5b48a",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2892,7 +2892,7 @@
     {
       "id": "hornero-quick-notes",
       "name": "Hornero Quick Notes",
-      "version": "3.0.3",
+      "version": "3.0.4",
       "description": "Dashboard card with one persistent note saved through PluginKit Settings. Debounced autosave, Ctrl+S, flush on unload, clear confirmation, no processes or network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2925,7 +2925,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-quick-notes",
-      "sha256": "7de3026980b0286b3f97a7264803091b099f55555477ab10fdefbbba764a4ba4",
+      "sha256": "6a784fa9b93f63e4e0f2b77b82d24b400d9e78976b9c489a52ae959ec7cb64f5",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -2977,7 +2977,7 @@
     {
       "id": "hornero-studio-audio",
       "name": "Hornero Studio Audio",
-      "version": "3.1.2",
+      "version": "3.1.3",
       "description": "Bar indicator, popover and dashboard card for the Studio audio mode and Temporary Performance state from the typed horneroctl contract. Read-only; mode changes stay in the CLI and Control Center.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3009,7 +3009,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "542b544c7fc4fa1971d3f407e44e39ce207e0c5aceed63d98cbac61cfbcb453c",
+      "sha256": "d1998d89c39b8fe2cd1c618c8a83b8cc5ed366265031159796c55fdca28c3939",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3110,7 +3110,7 @@
     {
       "id": "hornero-studio-jobs",
       "name": "Hornero Studio Jobs",
-      "version": "2.1.4",
+      "version": "2.1.5",
       "description": "Render and export job monitor for HorneroOS Studio: shows queued, running, finished and interrupted jobs from the typed horneroctl studio jobs contract. Read-only; jobs are submitted and cancelled from the CLI or Control Center.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3151,7 +3151,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-jobs",
-      "sha256": "4bdb6f9c2b03cc9e52c58348ba320a195553282d2a33b007cd848d5da0cd8e8f",
+      "sha256": "b5ebc28e9e6c7be62ff4f0ea1817905318c893a807d5fb1b9d7fa957984548b5",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.72"
@@ -3213,7 +3213,7 @@
     {
       "id": "hornero-system-insight",
       "name": "Hornero System Insight",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "System Insight: a desktop instrument over the shared system provider: a CPU oscilloscope from the shared Telemetry history, segmented meters, per-core load strips and temperatures. Real telemetry only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3267,7 +3267,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-system-insight",
-      "sha256": "a5c23cecbde3cef44190e30530db3ad7934662f56b22c3b567f02f1ae9ed0196",
+      "sha256": "82db54039f7b82a319d8941e5b6757e089436142c51eac48a7026af52a6f1744",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3321,7 +3321,7 @@
     {
       "id": "hornero-tailscale",
       "name": "Hornero Tailscale",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3357,7 +3357,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "bd5b709522923727976a21918240e82475b16971e7cf3612b01c005104d87b83",
+      "sha256": "c46f43a526d7d648987979696ef55afca55fa30d4d5b4e8c13efe1097c44a102",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3408,7 +3408,7 @@
     {
       "id": "hornero-toolbox",
       "name": "Hornero Toolbox",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Eight everyday tools in one Signal card plus >toolbox launcher quick actions: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3510,7 +3510,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "66076dc0d2c659a795bfb939ab0be1e1e208c8c317cb5c5c0135fa702a558854",
+      "sha256": "5239185a3f8e1119c20f99950953d931e9a01ec1fbbea0727dd2aaa04e40b6d7",
       "pluginKit": 4,
       "marketplace": {
         "compatibility": {
@@ -3573,7 +3573,7 @@
     {
       "id": "hornero-uptime",
       "name": "Hornero Uptime",
-      "version": "3.0.5",
+      "version": "3.0.6",
       "description": "Bar indicator plus popover and dashboard session detail (live uptime and derived boot time) over the shared PluginKit system provider. Zero subprocesses; unavailable state instead of a fabricated zero.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3601,7 +3601,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-uptime",
-      "sha256": "a4e46ba164edb790fa0b707031597b85ef70a2405c857bd0361d6f95c2b93893",
+      "sha256": "5000019fd680052f2c65f87cc31b726dff4cde6489a6491c6f1f3f80ee92e033",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.10"
@@ -3671,7 +3671,7 @@
     {
       "id": "hornero-volume",
       "name": "Hornero Volume",
-      "version": "3.0.4",
+      "version": "3.0.5",
       "description": "Compact bar indicator, details popover and dashboard card for output volume over the shared PluginKit Audio facade, with honest muted and no-output-device states.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3699,7 +3699,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-volume",
-      "sha256": "77a34c3226120eb5648f2b792d27b51d170f7c0c2918ce5e447a3102499d8dc5",
+      "sha256": "937d564d245a14a70f3ce74f8565799ae516750ad3c57a90f90f50110b5cef77",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3761,7 +3761,7 @@
     {
       "id": "hornero-weather",
       "name": "Hornero Weather",
-      "version": "3.1.3",
+      "version": "3.1.4",
       "description": "Dashboard card and contextual bar indicator complementing native Weather with configurable density, a local wind-threshold alert and forecast detail from the PluginKit Weather facade only",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3833,7 +3833,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-weather",
-      "sha256": "c0ad0bd6ad3a58bb029ecfe18c169c422bf7f653ee326c8b9296325118c62e77",
+      "sha256": "72e89d37c3cba4b7e523c0f9a57abdb17f9c9431624d3d61f1c192e2573ec159",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
@@ -3909,7 +3909,7 @@
     {
       "id": "hornero-world-clock",
       "name": "Hornero World Clock",
-      "version": "3.2.3",
+      "version": "3.2.4",
       "description": "Dashboard card with local, UTC and three selectable cities. Pure-JS rule-based offsets (fixed, EU, US and southern DST rules) labelled per row; no processes or network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -4028,7 +4028,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-world-clock",
-      "sha256": "4633edeedebc06f41d1bba067b32bd7cf3655823f5aaab1663bf1cf4f6160616",
+      "sha256": "06764245bdb0c881256c3408e0974a64fc3aa3c09829a5b0ab56dc3a5e2c589b",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
