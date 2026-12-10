@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-elsewhen",
   "name": "Hornero Elsewhen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "World timezone converter panel for distributed teams: scrub hours forward or back to compare meeting times and working-hour overlap across UTC, Americas, Europe and Asia. Pure-JS, no processes or network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -72,5 +72,9 @@
     "providers": [
       "time"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtSEJ6Z+MPl8Qm4snyWktTf2rbWtGtCtokLL9JbqpYcmdiUlInrYqNPj/An/jXQmmeNr7aOnjnG350HCRLr8oGwg="
   }
 }

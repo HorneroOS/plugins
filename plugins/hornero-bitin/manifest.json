@@ -4,7 +4,7 @@
   "dataOnly": true,
   "id": "hornero-bitin",
   "name": "Hornero Bitín",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A tiny retro CRT companion for warm hacker desktops.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -53,5 +53,9 @@
         "preview": "companions/bitin/frames/idle-01.png"
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtfBaIF07rrX2dpu1AtaEaI+ZLts3IYmX9CAQQK3BqBvCy182dbsMXH76cC9CrDMxRSqBTmsKsNQs214Od7kWIQ4="
   }
 }

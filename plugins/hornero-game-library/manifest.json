@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-game-library",
   "name": "Hornero Game Library",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Local-only, read-only game library across Steam, Heroic, Lutris, and Epic Games Launcher local manifests with runtime hints, search, and safe launching. Zero polling, zero network, never reads credentials.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -93,5 +93,9 @@
         "description": "Maximum number of games shown in the library list."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtQHf23CDb7Mk3J+aucpxo9mAM217AxbzJy96pDbtWWkgUYd5Ai7v89Ejbr2wpsQ04tMFTQZ4MVXwynjo9ANOZw4="
   }
 }

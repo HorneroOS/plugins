@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-uptime",
   "name": "Hornero Uptime",
-  "version": "3.0.5",
+  "version": "3.0.6",
   "description": "Bar indicator plus popover and dashboard session detail (live uptime and derived boot time) over the shared PluginKit system provider. Zero subprocesses; unavailable state instead of a fabricated zero.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -91,5 +91,9 @@
         "description": "Keep the bar indicator visible, labelled unavailable, when uptime is not yet reported; off hides it until a reading arrives."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtX//xcamWfCLnvVPuDH3Np5qUs7VDTRBIRVBcC/OzDH8CWhdZNHqhxZqUmmWXYADn5RweA6KaODN8ystJMylswo="
   }
 }

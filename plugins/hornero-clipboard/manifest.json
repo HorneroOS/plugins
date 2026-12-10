@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-clipboard",
   "name": "Hornero Clipboard",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Opt-in local clipboard history (off by default): text only, kept in memory and never written to disk, skips password-manager secrets. When built-in >clip owns >clipboard, search is inactive; pause, resume and clear stay available as commands.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -141,5 +141,9 @@
         "description": "Skip copies that a password manager marks as secret (x-kde-passwordManagerHint)."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtUjcnzcMLwEC0aRxzaolXaNDZBeS7hBaPfwqHcOhtSiuCJr66uyBFZrjGqYLSHbah6Ggy5hSBvo252G4k2GPsgw="
   }
 }

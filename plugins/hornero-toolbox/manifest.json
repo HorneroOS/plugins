@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-toolbox",
   "name": "Hornero Toolbox",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Eight everyday tools in one Signal card plus >toolbox launcher quick actions: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -162,5 +162,9 @@
         "description": "Locally cached daily ECB exchange rates (JSON)."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtaGkVh/bOthZTawdxPhYvmocXEXmLybnzW5K/scpg/etTaraEnr5ttC2i5BMOIB+P601uttiw0yY1H7eWbkJXgg="
   }
 }

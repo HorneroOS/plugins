@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-equalizer",
   "name": "Hornero Spectrum Visualizer",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Real-time PipeWire/Cava audio spectrum visualizer for the bar and its popover. Visual bars only (not a DSP equalizer); real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects). Holds the analyser only while playing.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -94,5 +94,9 @@
         "description": "glyph keeps the indicator button while silent; hide removes it until sound plays."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtRwPJb2eNt96dpjDCqfVGUaahZ54uNc02Vy5LeTpIKOeHE8EXpLf3JjaNa3QtbJDZaXyyxk0lzuPT3JOj4/IGgg="
   }
 }

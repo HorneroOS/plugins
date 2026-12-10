@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-emoji",
   "name": "Hornero Emoji",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Emoji search in the launcher (>emoji) and an emoji picker card over the bundled Unicode 16.0 table. Local only: no history, no network, your skin tone and result count are settings.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -78,5 +78,9 @@
         "description": "Show the emoji group (for example Animals & nature) next to the name."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtTmG5pe6etXRA7hSDiIA9HBlXB5mJOJ0mW8cyRyYWh4SaeCU/wxGLGtqNucbdEaLrfUkEmIz0ULpykrBX1yu7w0="
   }
 }

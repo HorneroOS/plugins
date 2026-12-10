@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-moon-phase",
   "name": "Hornero Moon Phase",
-  "version": "3.1.3",
+  "version": "3.1.4",
   "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -129,5 +129,9 @@
         "description": "Where you observe from. The waxing moon is lit on the right in the northern hemisphere and on the left in the southern one."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtdW/cxJqSRxhs4Em3GcaoZdiPaHVDgSYT4uoSMWuuqx6ZeP7kpQn4mVvPiJMSw7IkTVkB9PT05bCHVAF+LBECQM="
   }
 }

@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-studio-audio",
   "name": "Hornero Studio Audio",
-  "version": "3.1.2",
+  "version": "3.1.3",
   "description": "Bar indicator, popover and dashboard card for the Studio audio mode and Temporary Performance state from the typed horneroctl contract. Read-only; mode changes stay in the CLI and Control Center.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -139,5 +139,9 @@
     "providers": [
       "audio"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtYeKMGxWSQgtZQrWkcYNl3+dOzY3uPWM9KW4lBqZeP1qDCO8ftHjZgIEtHaqxUNNeHxDa8lQ771ifjc3VoFHpw8="
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-quick-notes",
   "name": "Hornero Quick Notes",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Dashboard card with one persistent note saved through PluginKit Settings. Debounced autosave, Ctrl+S, flush on unload, clear confirmation, no processes or network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -76,5 +76,9 @@
         "description": "Show the character/word count line (shown in 1.x)."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtdvM/yneljAwPwCoXsP16MR6sOzP1fyUowXrSDpXvs7weJhnJJKEe/IxWUQimpCg5HeNnITUMXpR1/XcnajGdQE="
   }
 }

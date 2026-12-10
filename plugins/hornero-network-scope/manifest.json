@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-network-scope",
   "name": "Hornero Network Scope",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Network Scope: a desktop instrument over the shared network provider: download and upload oscilloscopes with stated scales, current rates, Wi-Fi signal and session totals. Real telemetry only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -80,5 +80,9 @@
         "description": "Vertical scale of both traces. auto follows the recent peak; a fixed scale makes traces comparable over time (samples above it are clipped at the top)."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtfTqFAIunSv08CQcojVst9XjgkWolPE0x7IuD/9QNjqKSbKd384ozZi7DxDzlzpNYlidNjT02ZMvgvlEAzMBTwg="
   }
 }

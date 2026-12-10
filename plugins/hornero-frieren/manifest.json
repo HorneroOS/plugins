@@ -4,7 +4,7 @@
   "dataOnly": true,
   "id": "hornero-frieren",
   "name": "Frieren",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A calm elven mage companion for a quiet desktop.",
   "author": "jd-apprentice",
   "license": "MIT",
@@ -62,5 +62,9 @@
         "preview": "companions/frieren/frames/idle-01.png"
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtcJXGcqdJyeURx+rGiF/Fo5yYvOHNeCk4H8CSJYKe2dsOfEvJHo1x40NomcaFLf/ohDakf+y1k9+D+4YiFEyOw8="
   }
 }

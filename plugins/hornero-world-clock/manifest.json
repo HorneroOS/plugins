@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-world-clock",
   "name": "Hornero World Clock",
-  "version": "3.2.3",
+  "version": "3.2.4",
   "description": "Dashboard card with local, UTC and three selectable cities. Pure-JS rule-based offsets (fixed, EU, US and southern DST rules) labelled per row; no processes or network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -182,5 +182,9 @@
     "providers": [
       "time"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtfUtisfsnP8AOD3I0i+lPAd6KHnuo16vRFe8cgiHmQjVINakDETwhnnp3SUQ1z7Z5zyiy015okPEUFcrc4r70w0="
   }
 }

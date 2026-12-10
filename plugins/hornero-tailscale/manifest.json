@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-tailscale",
   "name": "Hornero Tailscale",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -107,5 +107,9 @@
         "description": "Maximum number of peers to list in the dashboard card."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtRHFe/zA7xcIlPAK7kWJjI6hL16mdQm6IBDztC1J5nvd7kaR0iUewAWCHb+t1aJRg+P38T3vZMO9dpPi2StnYAw="
   }
 }

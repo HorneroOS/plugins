@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-forge-board",
   "name": "Hornero Forge Board",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "CI and pull-request status for the GitHub repositories you name, through the gh CLI session you already signed in. Read-only; stores and sees no token.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -113,5 +113,9 @@
         "description": "Most pull requests shown per repository."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtba+m217JuBttR1fmRG+ofkHianNmtUjc+2bGLnY8oXYKcBZ8RUaIxE9EQbGS+C7mxEUvxqnkthlQzwv8HnXzwc="
   }
 }

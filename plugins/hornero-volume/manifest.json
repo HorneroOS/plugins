@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-volume",
   "name": "Hornero Volume",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Compact bar indicator, details popover and dashboard card for output volume over the shared PluginKit Audio facade, with honest muted and no-output-device states.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -83,5 +83,9 @@
     "providers": [
       "audio"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtWpbR6e5YkChYiCdNMFAHKbLxvxh1oNGQiAdgj9+ANum+QyD4VWkAZ4RdgKdedtamVhwlcxTeislt5QI5ljw1wM="
   }
 }

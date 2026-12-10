@@ -3,7 +3,7 @@
   "pluginKit": 4,
   "id": "hornero-pomodoro",
   "name": "Hornero Pomodoro",
-  "version": "4.1.2",
+  "version": "4.1.3",
   "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -181,5 +181,9 @@
     "compatibility": {
       "minShellVersion": "1.2.74"
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtfDP+7OvsmoNBzvk8Lkxam12feKUFGG22p4SiXoB+Y9kAAlMPjQR6aiqs+k5YiHZHDSCKRnXK5T4lJbOUgoSKAE="
   }
 }

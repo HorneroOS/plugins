@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-audio-deck",
   "name": "Hornero Audio Deck",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Audio Deck: a desktop instrument over the shared media, audio and spectrum providers: the real PipeWire spectrum as VU strips, the current track and the output volume. Real data only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -78,5 +78,9 @@
         "description": "Spectrum bands drawn. Fewer bands average neighbouring bands of the real PipeWire spectrum; it never draws more than the provider reports."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtfcot99omzimR5tQ1zB+ApvzDYDVmsZt3uPWVcaPtLs72C8LSKqbwj++5cLLgEtzK1/N0i2T7ui5uMlsIldXqQ4="
   }
 }

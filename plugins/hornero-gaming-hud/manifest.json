@@ -3,7 +3,7 @@
   "pluginKit": 3,
   "id": "hornero-gaming-hud",
   "name": "Hornero Gaming Readiness",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Genuine gaming readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers, SCX/power profile, kernel/EAC summary, and Gaming mode toggle. Zero injection, zero fake metrics, zero polling in Gaming mode.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -92,5 +92,9 @@
         "description": "Seconds between readiness checks when visible outside Gaming mode. Always paused during Gaming mode or while hidden."
       }
     }
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtVZs01rXS+pEi9bUnIOqYQspUykxVvJVrsZRVp2TVB0Yz72Ww3VtStraPB6L2YuaGUxIMhv3zmBJI04G2+M0/QI="
   }
 }

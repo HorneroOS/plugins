@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-weather",
   "name": "Hornero Weather",
-  "version": "3.1.3",
+  "version": "3.1.4",
   "description": "Dashboard card and contextual bar indicator complementing native Weather with configurable density, a local wind-threshold alert and forecast detail from the PluginKit Weather facade only",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -138,5 +138,9 @@
       "time",
       "weather"
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtR4bblq06uPAnvFHhjyXGta+FU1du1RXKVI0R/haiAOwlES5w1RaTWOGl7BrG1N6joI3qQUmGrEXtHOxJUBb6Ak="
   }
 }
