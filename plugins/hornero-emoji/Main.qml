@@ -17,7 +17,7 @@ Item {
     property string hostScreenName: ""
 
     readonly property string widgetTitle: i18n.tr("Emoji")
-    readonly property string widgetContext: root.copied !== "" ? i18n.tr("Copied %1").arg(root.copied) : ""
+    readonly property string widgetContext: root.copyError !== "" ? root.copyError : (root.copied !== "" ? i18n.tr("Copied %1").arg(root.copied) : "")
     readonly property int contentWidth: hostAvailableWidth > 0 ? hostAvailableWidth : 380
 
     readonly property string skinTone: String(pluginSettings.value("skinTone", "default"))
@@ -28,6 +28,7 @@ Item {
 
     property string copied: ""
     property string pending: ""
+    property string copyError: ""
 
     implicitWidth: contentWidth
     implicitHeight: column.implicitHeight
@@ -50,7 +51,7 @@ Item {
 
     function copy(text: string): void {
         root.pending = text;
-        root.copied = text;
+        root.copyError = "";
         copyProcess.running = false;
         copyProcess.running = true;
     }
@@ -59,6 +60,15 @@ Item {
         id: copyProcess
 
         command: ["wl-copy", root.pending]
+        onExited: function (exitCode) {
+            if (exitCode === 0) {
+                root.copied = root.pending;
+                root.copyError = "";
+            } else {
+                root.copied = "";
+                root.copyError = i18n.tr("Could not copy (install wl-clipboard)");
+            }
+        }
     }
 
     Column {

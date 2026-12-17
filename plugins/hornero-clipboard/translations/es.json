@@ -12,7 +12,7 @@
   "Erase the held clipboard history now": "Borra ahora el historial retenido del portapapeles",
   "Held now": "Retenido ahora",
   "Kept for": "Se conserva",
-  "Local-only opt-in recording: off by default, kept in memory only, never written to disk, and erased when the shell restarts. Hornero's built-in >clip owns >clipboard when active.": "Registro local opcional: apagado por defecto, solo en memoria, nunca se escribe en disco y se borra al reiniciar el shell. El >clip integrado de Hornero maneja >clipboard cuando está activo.",
+  "Local-only opt-in recording: off by default, kept in memory only, never written to disk, and erased when the shell restarts. When built-in clipboard history is active, search uses it while pause, resume, and clear stay available here.": "Registro local opcional: apagado por defecto, solo en memoria, nunca se escribe en disco y se borra al reiniciar el shell. Cuando el historial integrado está activo, la búsqueda lo usa mientras pausar, reanudar y borrar siguen disponibles acá.",
   "Off (opt-in): nothing is recorded": "Apagado (opcional): no se registra nada",
   "Opt in to record copied text in local memory": "Aceptá registrar texto copiado solo en memoria local",
   "Pause": "Pausar",
