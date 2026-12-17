@@ -77,7 +77,7 @@ Item {
             width: parent.width
             role: "caption"
             wrapMode: Text.WordWrap
-            text: i18n.tr("Local-only opt-in recording: off by default, kept in memory only, never written to disk, and erased when the shell restarts. Hornero's built-in >clip owns >clipboard when active.")
+            text: i18n.tr("Local-only opt-in recording: off by default, kept in memory only, never written to disk, and erased when the shell restarts. When built-in clipboard history is active, search uses it while pause, resume, and clear stay available here.")
         }
 
         Row {

@@ -1,6 +1,7 @@
 {
   "Emoji": "Emoji",
   "Copied %1": "Copiado %1",
+  "Could not copy (install wl-clipboard)": "No se pudo copiar (instalá wl-clipboard)",
   "Search emoji": "Buscar emoji",
   "No emoji match that search": "Ningún emoji coincide con la búsqueda",
   "Smileys & emotion": "Caritas y emociones",
