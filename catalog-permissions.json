@@ -10,6 +10,10 @@
       "program:qs": {
         "en": "Asks the shell to open the Agents dashboard page when you choose Open Agents. Nothing else is sent.",
         "es": "Pide al shell que abra la página Agentes del panel cuando elegís Abrir Agentes. No se envía nada más."
+      },
+      "network:127.0.0.1": {
+        "en": "Connects only to the local Veasel daemon on 127.0.0.1:4097 (read-only) to show live Online/Offline status, reported token usage, and pending approvals.",
+        "es": "Se conecta solo al servicio local de Veasel en 127.0.0.1:4097 (solo lectura) para mostrar estado En línea/Desconectado, tokens reportados y aprobaciones pendientes."
       }
     },
     "hornero-clipboard": {

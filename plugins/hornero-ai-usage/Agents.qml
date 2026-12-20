@@ -84,6 +84,23 @@ Item {
         }
 
         UiStack {
+            visible: usage.hasPendingApprovals
+            width: parent.width
+            orientation: root.hostOrientation
+            compact: root.hostCompact
+
+            UiChip {
+                text: i18n.tr("Veasel · %1 pending approval(s)").arg(i18n.formatNumber(usage.veaselPendingApprovals))
+                tone: "alert"
+            }
+
+            UiText {
+                role: "caption"
+                text: i18n.tr("Review pending approvals in Veasel.")
+            }
+        }
+
+        UiStack {
             visible: usage.anyOk
             width: parent.width
             orientation: root.hostOrientation
@@ -131,6 +148,23 @@ Item {
             width: parent.width
             role: "caption"
             text: i18n.tr("Tightest right now: %1").arg(usage.worstLabel)
+        }
+
+        UiStack {
+            visible: usage.hasPendingApprovals
+            width: parent.width
+            orientation: root.hostOrientation
+            compact: root.hostCompact
+
+            UiChip {
+                text: i18n.tr("Veasel · %1 pending approval(s)").arg(i18n.formatNumber(usage.veaselPendingApprovals))
+                tone: "alert"
+            }
+
+            UiText {
+                role: "caption"
+                text: i18n.tr("Review pending approvals in Veasel.")
+            }
         }
 
         UiStack {
@@ -255,6 +289,105 @@ Item {
                     columns: root.width >= 1080 ? 2 : 1
                     columnSpacing: Theme.spacing.normal
                     rowSpacing: Theme.spacing.normal
+
+                    UiCard {
+                        visible: usage.veaselChecked
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignTop
+                        title: i18n.tr("Veasel")
+                        channel: 0
+                        glyph: "robot"
+                        context: usage.veaselVersion.length > 0 ? usage.veaselVersion.toUpperCase() : i18n.tr("LOCAL")
+                        Accessible.name: i18n.tr("Veasel")
+
+                        Column {
+                            width: parent.width
+                            spacing: Theme.spacing.small
+
+                            UiStack {
+                                orientation: root.hostOrientation
+                                compact: root.hostCompact
+
+                                UiChip {
+                                    text: usage.veaselOnline ? i18n.tr("Online") : i18n.tr("Offline")
+                                    tone: usage.veaselOnline ? "phosphor" : "neutral"
+                                }
+
+                                UiChip {
+                                    visible: usage.veaselOnline
+                                    text: i18n.tr("Local daemon")
+                                    tone: "signal"
+                                }
+
+                                UiChip {
+                                    visible: usage.hasPendingApprovals
+                                    text: i18n.tr("%1 pending approval(s)").arg(i18n.formatNumber(usage.veaselPendingApprovals))
+                                    tone: "alert"
+                                }
+                            }
+
+                            UiPartition {
+                                visible: usage.veaselOnline && usage.veaselUsageReported && (usage.veaselCacheReadTokens + usage.veaselCacheWriteTokens > 0)
+                                width: parent.width
+                                total: usage.veaselInputTokens + usage.veaselOutputTokens + usage.veaselCacheReadTokens + usage.veaselCacheWriteTokens
+                                used: usage.veaselInputTokens
+                                secondary: usage.veaselOutputTokens
+                                usedLabel: i18n.tr("Tokens in")
+                                secondaryLabel: i18n.tr("Tokens out")
+                            }
+
+                            UiStack {
+                                visible: usage.veaselOnline && usage.veaselUsageReported
+                                width: parent.width
+                                orientation: root.hostOrientation
+                                compact: root.hostCompact
+
+                                UiMetric {
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    size: "value"
+                                    label: i18n.tr("Total tokens (this machine)")
+                                    value: i18n.formatNumber(usage.veaselTotalTokens)
+                                }
+
+                                UiMetric {
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    size: "value"
+                                    label: i18n.tr("Tokens in")
+                                    value: i18n.formatNumber(usage.veaselInputTokens)
+                                }
+
+                                UiMetric {
+                                    Layout.fillWidth: true
+                                    Layout.preferredWidth: 1
+                                    size: "value"
+                                    label: i18n.tr("Tokens out")
+                                    value: i18n.formatNumber(usage.veaselOutputTokens)
+                                }
+                            }
+
+                            UiText {
+                                visible: usage.veaselOnline
+                                role: "caption"
+                                text: i18n.tr("Sessions: %1").arg(i18n.formatNumber(usage.veaselSessions))
+                            }
+
+                            UiText {
+                                visible: usage.veaselOnline && usage.veaselModels.length > 0
+                                width: parent.width
+                                role: "caption"
+                                text: i18n.tr("Models: %1").arg(usage.veaselModels)
+                            }
+
+                            UiText {
+                                visible: !usage.veaselOnline
+                                width: parent.width
+                                role: "caption"
+                                text: i18n.tr("Veasel daemon is offline (127.0.0.1:4097).")
+                            }
+                        }
+                    }
 
                     Repeater {
                         model: usage.sortedRecords
