@@ -162,7 +162,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "6bfe376ecace0e45336a35693c9167db6f4763c97e5755aeb69f3ccca7428cb0",
+      "sha256": "11cf228cbecd42ccaf64ec9a23dd874821b9f7d8f861ab698a367ceed4502f14",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {

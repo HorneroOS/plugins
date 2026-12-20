@@ -151,5 +151,9 @@
         "notes": "Popover actions use the native full-width UiActionRow (shell 1.2.79 PluginKit) instead of small buttons."
       }
     ]
+  },
+  "signing": {
+    "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
+    "signature": "RWQnjLS/B6bXtTR2VrvTrpcjQOlUnzoT+GRIcB4HbBNuI7PzJA6Ty8OGy/kfSiH3/hRuhPNUU559De/ahFblhQ6avgSkm9iJSgE="
   }
 }
