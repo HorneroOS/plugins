@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "f21e3f7a23249fd9657d33312e9b4f4e3f4f37ff",
+  "generatedFrom": "823100f9f57ce736b35b28d4d7c60525bf9fb28c",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "f21e3f7a23249fd9657d33312e9b4f4e3f4f37ff"
+    "rev": "823100f9f57ce736b35b28d4d7c60525bf9fb28c"
   },
   "plugins": [
     {
@@ -116,7 +116,7 @@
     {
       "id": "hornero-ai-usage",
       "name": "Hornero AI Usage",
-      "version": "4.2.8",
+      "version": "4.3.0",
       "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -128,7 +128,9 @@
           "horneroctl",
           "qs"
         ],
-        "networkHosts": [],
+        "networkHosts": [
+          "127.0.0.1"
+        ],
         "settings": {
           "refreshSeconds": {
             "type": "integer",
@@ -160,13 +162,17 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "3b8a14cffbc7201665feeec49bf9c0006d6869ee5769b2d3d116b1a3b22e9178",
+      "sha256": "6bfe376ecace0e45336a35693c9167db6f4763c97e5755aeb69f3ccca7428cb0",
       "pluginKit": 5,
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "4.3.0",
+            "notes": "Native live Veasel integration on 127.0.0.1:4097: live Online/Offline status, reported token usage, and pending-approval indicator in Bar and Agents surfaces."
+          },
           {
             "version": "4.2.8",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -249,6 +255,12 @@
           "value": "qs",
           "en": "Asks the shell to open the Agents dashboard page when you choose Open Agents. Nothing else is sent.",
           "es": "Pide al shell que abra la página Agentes del panel cuando elegís Abrir Agentes. No se envía nada más."
+        },
+        {
+          "kind": "network",
+          "value": "127.0.0.1",
+          "en": "Connects only to the local Veasel daemon on 127.0.0.1:4097 (read-only) to show live Online/Offline status, reported token usage, and pending approvals.",
+          "es": "Se conecta solo al servicio local de Veasel en 127.0.0.1:4097 (solo lectura) para mostrar estado En línea/Desconectado, tokens reportados y aprobaciones pendientes."
         },
         {
           "kind": "settings",

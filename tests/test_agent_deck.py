@@ -23,13 +23,34 @@ class AgentDeckContractTests(unittest.TestCase):
         self.assertEqual(MANIFEST["surfaces"]["dashboardTab"]["entrypoint"], "Agents.qml")
         self.assertIn("Agents.qml", MANIFEST["files"])
 
-    def test_ui_never_touches_credentials_or_network(self):
-        self.assertEqual(MANIFEST["capabilities"]["networkHosts"], [])
+    def test_ui_never_touches_credentials_or_external_network(self):
+        # Only loopback (local Veasel daemon on 127.0.0.1:4097) is allowed;
+        # no external hosts and no third-party provider credential files.
+        self.assertEqual(MANIFEST["capabilities"]["networkHosts"], ["127.0.0.1"])
         self.assertEqual(sorted(MANIFEST["capabilities"]["processCommands"]), ["horneroctl", "qs"])
         for name in ("Bar.qml", "Main.qml", "Agents.qml", "UsageData.qml"):
             src = read(name)
-            for forbidden in ("credentials.json", "accessToken", "state.vscdb", "auth.json", "XMLHttpRequest"):
+            for forbidden in ("credentials.json", "accessToken", "state.vscdb", "auth.json"):
                 self.assertNotIn(forbidden, src, f"{name} must not reference {forbidden}")
+
+    def test_veasel_live_loopback_contract(self):
+        data = read("UsageData.qml")
+        self.assertIn("http://127.0.0.1:4097", data)
+        self.assertIn("/v1/health", data)
+        self.assertIn("/v1/usage", data)
+        self.assertIn("/v1/attention?status=pending", data)
+        self.assertIn("VEASEL_API_TOKEN", data)
+        self.assertIn("/veasel/api-token", data)
+        bar = read("Bar.qml")
+        self.assertIn("hasPendingApprovals", bar)
+        self.assertIn("veaselOnline", bar)
+        agents = read("Agents.qml")
+        self.assertIn("hasPendingApprovals", agents)
+        self.assertIn("veaselOnline", agents)
+        self.assertIn("veaselTotalTokens", agents)
+        es = json.loads((PKG / "translations" / "es.json").read_text())
+        for key in ("Online", "Offline", "%1 pending approval(s)", "Veasel"):
+            self.assertIn(key, es)
 
     def test_unknown_quota_is_never_rendered_as_zero(self):
         for name in ("Bar.qml", "Main.qml", "Agents.qml"):

@@ -15,8 +15,10 @@ Item {
     property string selectedProvider: ""
     property double nowMs: Date.now()
 
-    implicitWidth: usage.anyOk ? indicator.implicitWidth : 0
-    implicitHeight: usage.anyOk ? indicator.implicitHeight : 0
+    readonly property bool barVisible: usage.anyOk || usage.veaselOnline
+
+    implicitWidth: root.barVisible ? indicator.implicitWidth : 0
+    implicitHeight: root.barVisible ? indicator.implicitHeight : 0
 
     Timer {
         interval: 30000
@@ -35,7 +37,7 @@ Item {
     UsageData {
         id: usage
 
-        active: (root.visible && (usage.lastUpdatedMs === 0 || usage.anyOk)) || popover.hostOpen || popover.opened
+        active: (root.visible && (usage.lastUpdatedMs === 0 || usage.anyOk || usage.veaselOnline || !usage.veaselChecked)) || popover.hostOpen || popover.opened
     }
 
     readonly property var current: {
@@ -50,12 +52,12 @@ Item {
     UiButton {
         id: indicator
 
-        visible: usage.anyOk
-        variant: "quiet"
+        visible: root.barVisible
+        variant: usage.hasPendingApprovals ? "primary" : "quiet"
         glyph: "robot"
-        text: root.hostCompact || root.hostOrientation === "vertical" ? "" : usage.worstPercent >= 0 ? "%1 %".arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.formatNumber(usage.subCount > 0 ? usage.subCount : usage.okCount)
-        tooltipText: (popover.hostOpen || popover.opened) ? "" : (usage.worstPercent >= 0 ? i18n.tr("Agent quotas: tightest is %1 at %2%. Activate for details.").arg(usage.worstLabel).arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage: activate for provider details"))
-        accessibleName: usage.worstPercent >= 0 ? i18n.tr("Agent quotas, tightest %1 percent used").arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage details")
+        text: root.hostCompact || root.hostOrientation === "vertical" ? "" : usage.hasPendingApprovals ? i18n.tr("%1 pending").arg(i18n.formatNumber(usage.veaselPendingApprovals)) : usage.worstPercent >= 0 ? "%1 %".arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.formatNumber(usage.subCount > 0 ? usage.subCount : (usage.okCount + (usage.veaselOnline ? 1 : 0)))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : (usage.hasPendingApprovals ? i18n.tr("Veasel: %1 approval(s) waiting. Activate for details.").arg(i18n.formatNumber(usage.veaselPendingApprovals)) : usage.worstPercent >= 0 ? i18n.tr("Agent quotas: tightest is %1 at %2%. Activate for details.").arg(usage.worstLabel).arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage: activate for provider details"))
+        accessibleName: usage.hasPendingApprovals ? i18n.tr("Veasel has %1 pending approval(s)").arg(i18n.formatNumber(usage.veaselPendingApprovals)) : usage.worstPercent >= 0 ? i18n.tr("Agent quotas, tightest %1 percent used").arg(i18n.formatNumber(Math.round(usage.worstPercent))) : i18n.tr("Agent usage details")
         onClicked: popover.toggle()
     }
 
@@ -92,6 +94,40 @@ Item {
                 width: parent.width
                 role: "caption"
                 text: i18n.tr("Showing last known data; the latest check failed.")
+            }
+
+            Column {
+                visible: usage.veaselChecked
+                width: parent.width
+                spacing: Theme.spacing.smaller
+
+                Flow {
+                    width: parent.width
+                    spacing: Theme.spacing.smaller
+
+                    UiText {
+                        role: "body"
+                        text: i18n.tr("Veasel")
+                    }
+
+                    UiChip {
+                        text: usage.veaselOnline ? i18n.tr("Online") : i18n.tr("Offline")
+                        tone: usage.veaselOnline ? "phosphor" : "neutral"
+                    }
+
+                    UiChip {
+                        visible: usage.hasPendingApprovals
+                        text: i18n.tr("%1 pending approval(s)").arg(i18n.formatNumber(usage.veaselPendingApprovals))
+                        tone: "alert"
+                    }
+                }
+
+                UiText {
+                    visible: usage.veaselOnline && usage.veaselUsageReported
+                    width: parent.width
+                    role: "caption"
+                    text: i18n.tr("Tokens: %1 · Sessions: %2").arg(i18n.formatNumber(usage.veaselTotalTokens)).arg(i18n.formatNumber(usage.veaselSessions))
+                }
             }
 
             UiState {
