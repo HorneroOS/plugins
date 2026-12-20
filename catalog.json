@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "823100f9f57ce736b35b28d4d7c60525bf9fb28c",
+  "generatedFrom": "6d8ccff58fd36d428d2a99fae9ea4273aeb96539",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "823100f9f57ce736b35b28d4d7c60525bf9fb28c"
+    "rev": "6d8ccff58fd36d428d2a99fae9ea4273aeb96539"
   },
   "plugins": [
     {
