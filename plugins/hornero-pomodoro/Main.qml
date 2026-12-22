@@ -17,7 +17,7 @@ import Hornero.PluginKit
 //
 // Experience hook (`experienceHook` = focus, default off): while a FOCUS phase
 // runs, the shell switches to the Focus experience through
-// `horneroctl experience set focus` and puts back the mode you had when the
+// `horneroctl mode set focus` and puts back the mode you had when the
 // phase ends, pauses or resets. It only restores the mode it changed: if you
 // switched modes yourself in the meantime, your choice wins. The remembered
 // mode lives in memory, so after a shell reload it falls back to Everyday.
@@ -128,6 +128,7 @@ Item {
     property bool hookHeld: false
     property string hookTarget: ""
     property string hookQueued: ""
+    property string _pendingHookTarget: ""
 
     function hookSet(mode) {
         if (!root.validMode(mode))
@@ -151,6 +152,12 @@ Item {
         if (!root.hookHeld)
             return;
         root.hookHeld = false;
+        if (root.hookQueued === "focus")
+            root.hookQueued = "";
+        // If our own "focus" switch is still in-flight, defer reconciliation
+        // until hookProc exits so Theme.experience cannot stay stuck in focus.
+        if (root._hookPending && root._pendingHookTarget === "focus")
+            return;
         // Only undo our own switch: never override a mode the person chose.
         if (Theme.experience === "focus")
             root.hookSet(root.hookPrevious);
@@ -165,6 +172,7 @@ Item {
         onTriggered: {
             if (root._hookPending && !hookProc.running) {
                 root._hookPending = false;
+                root._pendingHookTarget = "";
                 if (root.hookQueued.length > 0) {
                     const q = root.hookQueued;
                     root.hookQueued = "";
@@ -176,6 +184,7 @@ Item {
 
     function _startHook(mode: string): void {
         root.hookTarget = mode;
+        root._pendingHookTarget = mode;
         root._hookPending = true;
         hookProc.running = true;
     }
@@ -183,18 +192,26 @@ Item {
     Process {
         id: hookProc
 
-        command: ["horneroctl", "experience", "set", root.hookTarget]
+        command: ["horneroctl", "mode", "set", root.hookTarget]
         onRunningChanged: if (!running && root._hookPending)
             hookLostExit.restart()
         onExited: (code, status) => {
             if (!root._hookPending)
                 return;
+            const completedTarget = root._pendingHookTarget;
             root._hookPending = false;
+            root._pendingHookTarget = "";
             hookLostExit.stop();
             if (root.hookQueued.length > 0) {
                 const q = root.hookQueued;
                 root.hookQueued = "";
                 root.hookSet(q);
+            } else if (completedTarget === "focus" && !root.hookHeld && (!root.hookOn || !root.running || root.phase !== "focus")) {
+                // Reconcile if the hook was toggled off or the focus phase ended
+                // while our Focus switch was in-flight, without overriding an
+                // independent mode chosen by the user.
+                if (code === 0 && (Theme.experience === "focus" || Theme.experience === root.hookPrevious))
+                    root.hookSet(root.hookPrevious);
             }
         }
     }
@@ -352,6 +369,16 @@ Item {
                 root.syncStateFromSettings();
                 return;
             }
+            if (key === "experienceHook") {
+                root.hookOn = String(pluginSettings.value("experienceHook", "off")) === "focus";
+                if (root.running && root.phase === "focus") {
+                    if (root.hookOn)
+                        root.hookEngage();
+                    else
+                        root.hookRelease();
+                }
+                return;
+            }
             if (root.running)
                 return;
             const before = root.totalSeconds;
@@ -446,11 +473,24 @@ Item {
                 threshold: 1.01
             }
 
-            UiText {
+            UiToggle {
+                id: focusHookToggle
+
                 width: parent.width
-                role: "caption"
-                wrapMode: Text.WordWrap
-                text: root.hookOn ? i18n.tr("Focus phases switch the shell to the Focus experience and restore your mode afterwards.") : i18n.tr("Experience hook is off (see Settings).")
+                text: i18n.tr("Focus mode while running")
+                value: root.hookOn
+                tooltipText: i18n.tr("Switch shell to Focus experience during focus phases and restore your mode afterwards")
+                accessibleName: i18n.tr("Focus mode while running")
+                onToggled: {
+                    const next = checked;
+                    focusHookToggle.value = Qt.binding(() => root.hookOn);
+                    pluginSettings.setValue("experienceHook", next ? "focus" : "off");
+                    root.hookOn = next;
+                    if (next && root.running && root.phase === "focus")
+                        root.hookEngage();
+                    else if (!next)
+                        root.hookRelease();
+                }
             }
 
             UiStack {

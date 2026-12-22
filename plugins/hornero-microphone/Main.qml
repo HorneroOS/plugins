@@ -123,6 +123,23 @@ Item {
                     threshold: 1.01
                 }
 
+                UiSlider {
+                    id: sourceSlider
+
+                    width: parent.width
+                    from: 0
+                    to: 1
+                    value: Audio.sourceVolume
+                    enabled: Audio.hasSource && !Audio.sourceMuted
+                    tooltipText: Audio.sourceMuted ? i18n.tr("Unmute microphone to adjust input volume") : i18n.tr("Input volume")
+                    accessibleName: i18n.tr("Input volume")
+                    onMoved: {
+                        const next = value;
+                        Audio.setSourceVolume(next);
+                        sourceSlider.value = Qt.binding(() => Audio.sourceVolume);
+                    }
+                }
+
                 UiButton {
                     variant: "quiet"
                     glyph: Audio.sourceMuted ? "microphone-off" : "microphone"
@@ -133,10 +150,31 @@ Item {
                     onClicked: Audio.toggleSourceMute()
                 }
 
-                UiText {
+                Column {
+                    visible: Audio.sources && Audio.sources.length > 0
                     width: parent.width
-                    role: "caption"
-                    text: i18n.tr("Switch input devices in the shell audio settings.")
+                    spacing: 2
+
+                    UiText {
+                        role: "eyebrow"
+                        text: i18n.tr("INPUT DEVICE")
+                    }
+
+                    Repeater {
+                        model: Audio.sources || []
+
+                        delegate: UiActionRow {
+                            required property var modelData
+
+                            width: parent.width
+                            glyph: "microphone"
+                            text: modelData.name || i18n.tr("Input device")
+                            selected: modelData.id === Audio.defaultSourceId
+                            tooltipText: i18n.tr("Switch input to %1").arg(modelData.name || i18n.tr("Input device"))
+                            accessibleName: i18n.tr("Select input device %1").arg(modelData.name || i18n.tr("Input device"))
+                            onClicked: Audio.setInputDevice(modelData.id)
+                        }
+                    }
                 }
 
                 UiText {

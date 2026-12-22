@@ -75,11 +75,14 @@ class HardeningRegressionTests(unittest.TestCase):
             ("hornero-ai-usage", "Bar.qml"),
             ("hornero-battery", "Main.qml"),
             ("hornero-countdown", "Main.qml"),
+            ("hornero-gaming-hud", "Main.qml"),
             ("hornero-metronome", "Main.qml"),
             ("hornero-microphone", "Main.qml"),
             ("hornero-now-playing", "Main.qml"),
             ("hornero-pomodoro", "Main.qml"),
+            ("hornero-studio-audio", "Main.qml"),
             ("hornero-volume", "Main.qml"),
+            ("hornero-weather", "Bar.qml"),
         ):
             src = read(pid, fname)
             popover_section = src.split("UiPopover {", 1)[1]

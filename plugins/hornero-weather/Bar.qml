@@ -1,10 +1,10 @@
 import QtQuick
+import QtQuick.Layouts
 import Hornero.PluginKit
 
-// Weather 2.0 bar surface (manifest v2): contextual compact
-// indicator over the same PluginKit Weather facade as the
-// dashboard card. Compact hosts show only the temperature;
-// the popover carries the rows the typed settings enable.
+// Weather 3.2 bar surface: contextual compact indicator and interactive
+// popover over the PluginKit Weather facade with inline location setting,
+// °C / °F unit toggle, and refresh.
 Item {
     id: root
 
@@ -15,6 +15,8 @@ Item {
     property int hostAvailableHeight: 0
     property bool hostCompact: false
     property string hostScreenName: ""
+
+    property bool editingLocation: false
 
     implicitWidth: indicator.implicitWidth
     implicitHeight: indicator.implicitHeight
@@ -39,6 +41,18 @@ Item {
     readonly property bool showWind: pluginSettings.value("showWind", true) !== false
     readonly property bool sunIndicator: String(pluginSettings.value("barIndicator", "temperature")) === "sun"
     readonly property bool showSunTimes: pluginSettings.value("showSunTimes", true) !== false
+    readonly property var unitOptions: [
+        { "id": "c", "label": "°C" },
+        { "id": "f", "label": "°F" }
+    ]
+
+    function applyLocation(): void {
+        const next = locationField.text.trim();
+        if (next.length === 0)
+            return;
+        Weather.setLocation(next);
+        root.editingLocation = false;
+    }
 
     UiButton {
         id: indicator
@@ -47,7 +61,7 @@ Item {
         glyph: !Weather.locationConfigured || !Weather.ready ? "cloud-off" : root.sunIndicator ? "sunset" : "cloud"
         // Glyph plus the temperature; without data the glyph and tooltip say so.
         text: Weather.locationConfigured && Weather.ready && !root.hostCompact && root.hostOrientation !== "vertical" ? (root.sunIndicator ? i18n.tr("%1 / %2").arg(Weather.sunrise).arg(Weather.sunset) : Weather.temp) : ""
-        tooltipText: (popover.hostOpen || popover.opened) ? "" : (!Weather.locationConfigured ? i18n.tr("Weather: set a location in Settings") : Weather.ready ? i18n.tr("Weather %1: activate for details").arg(Weather.temp) : i18n.tr("Weather: activate for details"))
+        tooltipText: (popover.hostOpen || popover.opened) ? "" : (!Weather.locationConfigured ? i18n.tr("Weather: choose a location") : Weather.ready ? i18n.tr("Weather %1: activate for details").arg(Weather.temp) : i18n.tr("Weather: activate for details"))
         accessibleName: i18n.tr("Weather details")
         onClicked: popover.toggle()
     }
@@ -59,19 +73,104 @@ Item {
         accessibleName: i18n.tr("Weather details")
 
         Column {
-            width: 280
+            width: 300
             spacing: Theme.spacing.small
 
-            UiText {
-                role: "title"
-                text: i18n.tr("Weather")
+            RowLayout {
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiText {
+                    Layout.fillWidth: true
+                    role: "title"
+                    text: i18n.tr("Weather")
+                }
+
+                UiSegmentedControl {
+                    model: root.unitOptions
+                    currentIndex: Weather.useFahrenheit ? 1 : 0
+                    accessibleName: i18n.tr("Temperature unit")
+                    onActivated: index => Weather.setUseFahrenheit(index === 1)
+                }
+
+                UiButton {
+                    variant: "quiet"
+                    glyph: "refresh"
+                    enabled: Weather.locationConfigured
+                    tooltipText: i18n.tr("Refresh weather")
+                    accessibleName: i18n.tr("Refresh weather")
+                    onClicked: Weather.refresh()
+                }
+            }
+
+            RowLayout {
+                visible: Weather.locationConfigured && !root.editingLocation
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiIcon {
+                    name: "map-pin"
+                    color: Theme.palette.inkMuted
+                }
+
+                UiText {
+                    Layout.fillWidth: true
+                    role: "caption"
+                    text: Weather.location
+                    elide: Text.ElideRight
+                    wrapMode: Text.NoWrap
+                }
+
+                UiButton {
+                    variant: "quiet"
+                    glyph: "pencil"
+                    tooltipText: i18n.tr("Change location")
+                    accessibleName: i18n.tr("Change location")
+                    onClicked: {
+                        locationField.text = Weather.location;
+                        root.editingLocation = true;
+                    }
+                }
+            }
+
+            RowLayout {
+                visible: !Weather.locationConfigured || root.editingLocation
+                width: parent.width
+                spacing: Theme.spacing.smaller
+
+                UiTextField {
+                    id: locationField
+
+                    Layout.fillWidth: true
+                    placeholderText: i18n.tr("City or location")
+                    text: Weather.location
+                    tooltipText: i18n.tr("City or location for weather forecast")
+                    accessibleName: i18n.tr("Weather location")
+                    onAccepted: root.applyLocation()
+                    Keys.onEscapePressed: event => {
+                        event.accepted = true;
+                        if (root.editingLocation)
+                            root.editingLocation = false;
+                        else
+                            popover.dismiss();
+                    }
+                }
+
+                UiButton {
+                    variant: "primary"
+                    text: i18n.tr("Apply")
+                    enabled: locationField.text.trim().length > 0
+                    tooltipText: i18n.tr("Save weather location")
+                    accessibleName: i18n.tr("Apply weather location")
+                    onClicked: root.applyLocation()
+                }
             }
 
             UiState {
                 visible: !Weather.locationConfigured
                 width: parent.width
                 kind: "empty"
-                message: i18n.tr("No weather location configured. Set a location in Settings.")
+                message: i18n.tr("Enter a city or location above to enable forecasts.")
             }
 
             UiState {

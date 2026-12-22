@@ -1,36 +1,34 @@
 # Hornero Studio Audio
 
-Audio Extensions 3.0 (manifest v3, PluginKit 3 on Hornero Signal, HorneroOS/plugins#25): one
-package, two surfaces. Studio mode and Temporary Performance
-come from the existing typed contract
-`horneroctl --json studio mode` (HorneroOS/hornero#286/#287);
-current output state comes read-only from the shared PluginKit
-`Audio` facade (the surfaces hold a
-`Subscription { domain: "audio" }` lease). No PipeWire object is
-manipulated from this QML.
+Studio Audio 3.2 (manifest v3, PluginKit 7 on Hornero Signal): one
+package, three surfaces (`bar`, `dashboard`, and `quickSetting` tile),
+synchronized via `StudioAudioStore.js`. Studio mode (`Balanced`,
+`Low Latency`, `Advanced`) and Temporary Performance are read and
+switched through the typed `horneroctl --json studio mode` contract;
+output volume and mute use the shared PluginKit `Audio` facade
+(`Subscription { domain: "audio" }`).
 
 - **Bar** (`"placement": "bar"`, primary): a compact mode-code
-  indicator (`BAL` / `LL` / `ADV`, `?` while unavailable, as in
-  1.x) with the `ST`/`PERF` captions on roomy horizontal bars.
-  Activating it opens a host-owned `UiPopover` with the full
-  mode name, Temporary Performance state, read-only output
-  state and a refresh button.
+  indicator (`ST`/`PERF` captions on roomy horizontal bars).
+  Activating it opens a host-owned `UiPopover` with a segmented
+  Studio audio mode switcher, a `Temporary Performance` toggle,
+  an output volume slider/mute control, and a refresh button.
 - **Dashboard** (`surfaces.dashboard`, `size: "standard"`,
-  `category: "Audio"`): the same detail as a card.
+  `category: "Audio"`): the same direct interactive controls as a card.
+- **Quick Setting** (`surfaces.quickSetting`): toggles `Temporary
+  Performance` and stays synchronized with Bar and Dashboard.
 
-## Safe controls: deliberately read-only
+## Direct interactive controls
 
-The issue asks for safe device/profile controls *through
-existing typed contracts*. The typed studio contract this
-package already uses is a status read; mode switching is an
-explicit opt-in owned by `horneroctl` and Control Center, and
-PluginKit `Audio` exposes no device/profile selection at all
-(shell `docs/PLUGINS.md`). So 2.0 keeps mode control where the
-typed contract puts it and says so in the popover/card, instead
-of shelling out to arbitrary PipeWire manipulation from QML.
-The only user-initiated action here is Refresh (a re-read; 1.x
-did the same on click, now via a real keyboard-operable button
-instead of a mouse-only area).
+- **Studio Audio Mode**: 1-click segmented control (`Balanced`,
+  `Low Latency`, `Advanced`) invoking `horneroctl --json studio mode
+  audio <id> [--yes]`.
+- **Temporary Performance**: `UiToggle` invoking `horneroctl --json
+  studio mode performance --yes` / `restore` with action locking and
+  inline refusal reporting if `performance` is already active outside
+  Studio.
+- **Output Volume & Mute**: `UiSlider` and mute `UiButton` over
+  PluginKit `Audio`.
 
 ## States
 
@@ -54,8 +52,8 @@ instead of a mouse-only area).
 - The 1.x mouse-only click-to-refresh is replaced by the
   popover Refresh button (keyboard contract); the 60-second
   timer behaviour is unchanged at the default.
-- Installing this package needs a shell with PluginKit 3 (Hornero Signal): it declares
-  `schemaVersion: 3` and `capabilities.providers`, and earlier shells refuse or cannot render it.
+- Installing this package needs a shell with PluginKit 7 (Hornero Signal): it declares
+  `schemaVersion: 3`, `pluginKit: 7`, and `capabilities.providers`, and earlier shells refuse or cannot render it.
 
 Both surfaces use PluginKit `Ui*` primitives, host context,
 host-owned tooltips, accessible names, Theme tokens (1.x used

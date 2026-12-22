@@ -2,8 +2,8 @@
   "schemaVersion": 3,
   "id": "hornero-studio-jobs",
   "name": "Hornero Studio Jobs",
-  "version": "2.1.5",
-  "description": "Render and export job monitor for HorneroOS Studio: shows queued, running, finished and interrupted jobs from the typed horneroctl studio jobs contract. Read-only; jobs are submitted and cancelled from the CLI or Control Center.",
+  "version": "2.2.0",
+  "description": "Render and export job monitor and controller for HorneroOS Studio: lists queued, running, finished and interrupted jobs with inline log inspection, cancellation, and two-step confirmed execution.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -53,6 +53,10 @@
     },
     "changelog": [
       {
+        "version": "2.2.0",
+        "notes": "Add per-job Log viewer, Cancel action for queued jobs, two-step armed Run -> Confirm run execution, and compact Refresh button."
+      },
+      {
         "version": "2.1.5",
         "notes": "Signed with official HorneroOS Minisign catalog key."
       },
@@ -95,6 +99,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtfdd+pDr6w5uwBG13+FTkN8HHe40B9HzO8ynrREqPt5F9PIZ4pzMHJKmAl16IlSEPe3+TlLfMRUOS7o3mXqocAY="
+    "signature": "RWQnjLS/B6bXtZGGDbBCKIFXVhAoOZRabbc5Flbz0f8/rdu41pSx97GkkvdpGbPjJJ0Fu3jdzX9jZvd8Lrnc6QpifZkfWqQgrwE="
   }
 }

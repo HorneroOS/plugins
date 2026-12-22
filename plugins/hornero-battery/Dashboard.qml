@@ -86,6 +86,19 @@ Item {
     }
 
     readonly property string remainingText: Power.charging ? fmtDuration(Power.timeToFull) : fmtDuration(Power.timeToEmpty)
+    readonly property var profileOptions: [
+        { "id": "power-saver", "label": i18n.tr("Power Saver") },
+        { "id": "balanced", "label": i18n.tr("Balanced") },
+        { "id": "performance", "label": i18n.tr("Performance") }
+    ]
+
+    function profileIndex(profile: string): int {
+        if (profile === "power-saver")
+            return 0;
+        if (profile === "performance")
+            return 2;
+        return 1;
+    }
 
     implicitWidth: hostAvailableWidth > 0 ? Math.min(360, hostAvailableWidth) : 320
     implicitHeight: card.implicitHeight
@@ -178,14 +191,29 @@ Item {
                         available: Power.healthAvailable
                         size: "value"
                     }
+                }
+            }
 
-                    UiMetric {
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
-                        label: i18n.tr("Profile")
-                        value: Power.profile
-                        available: Power.profile !== ""
-                        size: "value"
+            Column {
+                visible: Power.profile !== ""
+                width: parent.width
+                spacing: Theme.spacing.smaller
+
+                UiText {
+                    role: "eyebrow"
+                    text: i18n.tr("POWER PROFILE")
+                }
+
+                UiSegmentedControl {
+                    width: parent.width
+                    model: root.profileOptions
+                    currentIndex: root.profileIndex(Power.profile)
+                    enabled: Power.profile !== ""
+                    accessibleName: i18n.tr("Power profile")
+                    onActivated: index => {
+                        const item = root.profileOptions[index];
+                        if (item)
+                            Power.setProfile(item.id);
                     }
                 }
             }

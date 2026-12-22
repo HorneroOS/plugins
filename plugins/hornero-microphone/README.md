@@ -1,32 +1,31 @@
 # Hornero Microphone
 
-Audio Extensions 3.0 (manifest v3, PluginKit 3 on Hornero Signal, HorneroOS/plugins#25): one
+Microphone 3.1 (manifest v3, PluginKit 7 on Hornero Signal): one
 package, two surfaces over the shared PluginKit `Audio` facade
 (source state, event-pushed; the surfaces hold a
 `Subscription { domain: "audio" }` lease and never poll, and no
-PipeWire object is manipulated from this QML).
+PipeWire object is manipulated directly from this QML).
 
 - **Bar** (`"placement": "bar"`, primary): a compact indicator —
   state glyph plus, on roomy horizontal bars, the percentage.
   Activating it opens a host-owned `UiPopover` with the input
-  state, a read-only level bar and the mute control.
+  state, input volume `UiSlider`, mute control, and 1-click input
+  device selector.
 - **Dashboard** (`surfaces.dashboard`, `size: "standard"`,
-  `category: "Audio"`): the same state and mute control as a card.
+  `category: "Audio"`): the same controls as a card.
 
-The only mutating call is `Audio.toggleSourceMute()`, from a user
-click. Privacy: this widget displays only muted/volume state; it
-never records, captures or transmits audio.
+Mutating calls (`Audio.setSourceVolume()`, `Audio.toggleSourceMute()`,
+`Audio.setInputDevice()`) run only from user interactions. Privacy:
+this widget displays only muted/volume/device state; it never records,
+captures or transmits audio.
 
-## Honest limits (PluginKit Audio surface)
+## Direct controls (PluginKit 7 Audio facade)
 
-The facade exposes `sourceVolume` and `sourceMuted` read-only
-plus `toggleSourceMute()`; there is **no source-volume setter**
-and no source/device or profile selection (shell
-`docs/PLUGINS.md`). So the level is shown with a read-only
-progress bar — not a slider that would fake control — and the
-popover/card state that level adjustment and device switching
-stay in the shell audio settings. Adding them needs a shell-side
-PluginKit Audio expansion first.
+The facade exposes `sourceVolume`, `sourceMuted`, `sources`,
+`defaultSourceId`, `setSourceVolume()`, `toggleSourceMute()`, and
+`setInputDevice()`, allowing direct gain adjustment, muting, and
+1-click input device switching directly inside the popover and
+dashboard card.
 
 ## States
 
@@ -46,8 +45,8 @@ PluginKit Audio expansion first.
 - 1.x kept the mute button inline in the bar; 2.0 moves it into
   the popover and dashboard card to keep the bar compact (issue
   acceptance).
-- Installing this package needs a shell with PluginKit 3 (Hornero Signal): it declares
-  `schemaVersion: 3` and `capabilities.providers`, and earlier shells refuse or cannot render it.
+- Installing this package needs a shell with PluginKit 7 (Hornero Signal): it declares
+  `schemaVersion: 3`, `pluginKit: 7`, and `capabilities.providers`, and earlier shells refuse or cannot render it.
 
 Both surfaces use PluginKit `Ui*` primitives, host context,
 host-owned tooltips, accessible names, Theme tokens and an

@@ -305,7 +305,7 @@ class ContractTest(unittest.TestCase):
             self.assertTrue(any(f"hornero-bad{index}" in e or "settings" in e for e in errors), (settings, errors))
 
     def test_pluginkit_field_is_bounded_and_instances_need_level_4(self):
-        for value in (2, 7, True, "4"):
+        for value in (2, 8, True, "4"):
             errors = self.errors_for(pid="hornero-level", pluginKit=value)
             self.assertTrue(any("pluginKit must be an integer" in e for e in errors), (value, errors))
             for stale in self.root.glob("plugins/hornero-level"):
@@ -679,8 +679,8 @@ class SecurityBypassVectorTest(unittest.TestCase):
                 errors, _, _ = vp.validate_plugin_dir(pdir)
                 self.assertTrue(any("forbidden" in e.lower() for e in errors), f"expected forbidden rejection for {cmd}, got: {errors}")
 
-    def test_instances_true_allowed_on_pluginkit_5_and_6(self):
-        for pk in (4, 5, 6):
+    def test_instances_true_allowed_on_pluginkit_5_6_and_7(self):
+        for pk in (4, 5, 6, 7):
             with self.subTest(pluginKit=pk), tempfile.TemporaryDirectory() as tmp:
                 manifest = self._base_manifest(
                     plugin_kit=pk,
