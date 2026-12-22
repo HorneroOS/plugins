@@ -32,6 +32,8 @@ Item {
     property string actionBuffer: ""
     property bool _modePending: false
     property bool _actionPending: false
+    property bool _queuedForceRefresh: false
+    property bool _discardFetch: false
     property var _storeCb: null
     readonly property int _ownerId: Store.nextOwnerId()
 
@@ -63,11 +65,13 @@ Item {
     }
 
     function modeIndex(value: string): int {
+        if (value === "balanced")
+            return 0;
         if (value === "low-latency")
             return 1;
         if (value === "advanced")
             return 2;
-        return 0;
+        return -1;
     }
 
     function _applySnap(snap: var, followUp: bool, act: var): void {
@@ -91,18 +95,27 @@ Item {
     property bool binaryMissing: false
 
     function refresh(force: bool): void {
-        if (modeProc.running)
+        if (modeProc.running) {
+            if (force) {
+                root._queuedForceRefresh = true;
+                root._discardFetch = true;
+            }
             return;
+        }
         if (force)
             binaryMissing = false;
         if (binaryMissing)
             return;
         const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force);
         if (gate !== "start") {
+            if (gate === "queued" && force)
+                root._queuedForceRefresh = true;
             if (Store.snapshot)
                 root._applySnap(Store.snapshot, false, Store.currentActionState());
             return;
         }
+        root._queuedForceRefresh = false;
+        root._discardFetch = false;
         root.buffer = "";
         root._modePending = true;
         modeProc.running = true;
@@ -139,13 +152,27 @@ Item {
         if (!root._modePending)
             return;
         root._modePending = false;
-        lostExit.stop();
+        if (!root._actionPending)
+            lostExit.stop();
+        if (root._discardFetch) {
+            root._discardFetch = false;
+            Store.finishFetch(root._ownerId, null);
+            if (root._queuedForceRefresh && !root.binaryMissing) {
+                root._queuedForceRefresh = false;
+                root.refresh(true);
+            }
+            return;
+        }
         root.loaded = true;
         if (code !== 0) {
             root.available = false;
             root.mode = "";
             root.performance = false;
             Store.finishFetch(root._ownerId, { loaded: true, available: false, mode: "", performance: false });
+            if (root._queuedForceRefresh && !root.binaryMissing) {
+                root._queuedForceRefresh = false;
+                root.refresh(true);
+            }
             return;
         }
         try {
@@ -160,13 +187,18 @@ Item {
             root.performance = false;
         }
         Store.finishFetch(root._ownerId, { loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
+        if (root._queuedForceRefresh && !root.binaryMissing) {
+            root._queuedForceRefresh = false;
+            root.refresh(true);
+        }
     }
 
     function finishAction(code: int): void {
         if (!root._actionPending)
             return;
         root._actionPending = false;
-        lostExit.stop();
+        if (!root._modePending)
+            lostExit.stop();
         let nextSnap = null;
         let errMsg = "";
         try {
@@ -181,6 +213,8 @@ Item {
                     mode: nextMode,
                     performance: nextPerf
                 };
+                if (modeProc.running)
+                    root._discardFetch = true;
             } else {
                 errMsg = (env && env.message) ? String(env.message) : i18n.tr("Could not change Studio mode.");
             }

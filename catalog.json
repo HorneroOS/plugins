@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "f3015f3b77b8834deae0bd3621d67ecd93df16da",
+  "generatedFrom": "acddee31a4c55ab30516071db2fd713dcd00b7e3",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "f3015f3b77b8834deae0bd3621d67ecd93df16da"
+    "rev": "acddee31a4c55ab30516071db2fd713dcd00b7e3"
   },
   "plugins": [
     {
@@ -412,7 +412,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-battery",
-      "sha256": "73605f1a3005bc2318521c760d978e08a37a1c73f5921544f458a4ccbf589e08",
+      "sha256": "06b1943da995a601e7764bea67f27d8c9079e1b18c853160e2d07dc84d27ecf3",
       "pluginKit": 7,
       "marketplace": {
         "compatibility": {
@@ -1872,7 +1872,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "a5b74ce24d76a4397d922dd39c953de7a50788b777531655355e7f388d3e5efd",
+      "sha256": "f68923e7e5e2caea1910d5e7dfd2dbb8be2bd7a4326bcd798df39e9e68368cbd",
       "pluginKit": 7,
       "marketplace": {
         "compatibility": {
@@ -2335,7 +2335,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-microphone",
-      "sha256": "ecf39d5cf58e7d997e1f6054fe30b39a429a3b1dac18880e82fc3399a3587304",
+      "sha256": "b08aa1e2637fd90baff6904393aa1312f9d0586976132b91c77531d482d8d20e",
       "pluginKit": 7,
       "marketplace": {
         "compatibility": {
@@ -2828,7 +2828,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "1a9b1926f3ce20fc814183368938ba04d78722f73a302ffb836f49a19223d161",
+      "sha256": "d02508ccf3d83706ffa2869f8abcdd9a51cf155907d24716e7c679716b25ff8c",
       "pluginKit": 4,
       "marketplace": {
         "changelog": [
@@ -3164,7 +3164,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "90012082c78b534bec16fc180e728e8a1f3b5bfc34d89ad6a8feb05de5eacd7a",
+      "sha256": "0a4c884ab4fa02de48a9b70f0783d81e9e1578fa46eb9875c26ff74ec8ae7b47",
       "pluginKit": 7,
       "marketplace": {
         "compatibility": {
@@ -3314,7 +3314,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-jobs",
-      "sha256": "12ebcbc554a573648cc09acf46d4faf72c4c27f09c0e259aa7e416597a6de43a",
+      "sha256": "040f89c22c7152e8148a860727ae58cae8b2e13019d6f9b55c1ae0d86e0f61ae",
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.72"
@@ -3886,7 +3886,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-volume",
-      "sha256": "ad79f54148aa7b33f645b01dbd31076ba9412762af1c7226608eae73bbd1ea00",
+      "sha256": "8f8f3395bb2fd9e70a53a99d4c7a821001b88f958c989c8581ed09a1107cbe55",
       "pluginKit": 7,
       "marketplace": {
         "compatibility": {
@@ -4029,7 +4029,7 @@
       },
       "trust": "official",
       "path": "plugins/hornero-weather",
-      "sha256": "f8f4f68ad010e5d75bbb1a7207bab3794e291bb2aa51ff06d0f39e270aaa5319",
+      "sha256": "41a342d499d536a2c9ea906ac38a4391254131b52e24cf80e00f1b71f867d861",
       "pluginKit": 7,
       "marketplace": {
         "compatibility": {

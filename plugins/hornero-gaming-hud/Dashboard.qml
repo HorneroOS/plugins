@@ -181,10 +181,10 @@ Item {
                 }
 
                 UiDetailRow {
-                    visible: (hud.perfProfile || Power.profile) !== ""
+                    visible: (Power.profile || hud.perfProfile) !== ""
                     width: parent.width
                     label: i18n.tr("Power profile")
-                    value: hud.perfProfile || Power.profile
+                    value: Power.profile || hud.perfProfile
                 }
 
                 UiSegmentedControl {

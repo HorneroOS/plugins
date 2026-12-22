@@ -128,6 +128,7 @@ Item {
     property bool hookHeld: false
     property string hookTarget: ""
     property string hookQueued: ""
+    property string _pendingHookTarget: ""
 
     function hookSet(mode) {
         if (!root.validMode(mode))
@@ -151,6 +152,12 @@ Item {
         if (!root.hookHeld)
             return;
         root.hookHeld = false;
+        if (root.hookQueued === "focus")
+            root.hookQueued = "";
+        // If our own "focus" switch is still in-flight, defer reconciliation
+        // until hookProc exits so Theme.experience cannot stay stuck in focus.
+        if (root._hookPending && root._pendingHookTarget === "focus")
+            return;
         // Only undo our own switch: never override a mode the person chose.
         if (Theme.experience === "focus")
             root.hookSet(root.hookPrevious);
@@ -165,6 +172,7 @@ Item {
         onTriggered: {
             if (root._hookPending && !hookProc.running) {
                 root._hookPending = false;
+                root._pendingHookTarget = "";
                 if (root.hookQueued.length > 0) {
                     const q = root.hookQueued;
                     root.hookQueued = "";
@@ -176,6 +184,7 @@ Item {
 
     function _startHook(mode: string): void {
         root.hookTarget = mode;
+        root._pendingHookTarget = mode;
         root._hookPending = true;
         hookProc.running = true;
     }
@@ -189,12 +198,20 @@ Item {
         onExited: (code, status) => {
             if (!root._hookPending)
                 return;
+            const completedTarget = root._pendingHookTarget;
             root._hookPending = false;
+            root._pendingHookTarget = "";
             hookLostExit.stop();
             if (root.hookQueued.length > 0) {
                 const q = root.hookQueued;
                 root.hookQueued = "";
                 root.hookSet(q);
+            } else if (completedTarget === "focus" && !root.hookHeld && (!root.hookOn || !root.running || root.phase !== "focus")) {
+                // Reconcile if the hook was toggled off or the focus phase ended
+                // while our Focus switch was in-flight, without overriding an
+                // independent mode chosen by the user.
+                if (code === 0 && (Theme.experience === "focus" || Theme.experience === root.hookPrevious))
+                    root.hookSet(root.hookPrevious);
             }
         }
     }
@@ -350,6 +367,16 @@ Item {
                 return;
             if (key === "deadlineEpochMs" || key === "remainingSeconds" || key === "phase" || key === "setCount") {
                 root.syncStateFromSettings();
+                return;
+            }
+            if (key === "experienceHook") {
+                root.hookOn = String(pluginSettings.value("experienceHook", "off")) === "focus";
+                if (root.running && root.phase === "focus") {
+                    if (root.hookOn)
+                        root.hookEngage();
+                    else
+                        root.hookRelease();
+                }
                 return;
             }
             if (root.running)

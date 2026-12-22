@@ -47,6 +47,8 @@ class DirectControlsContractTests(unittest.TestCase):
             self.assertIn("Store.tryStartAction", src, fname)
             self.assertIn("Store.finishAction", src, fname)
             self.assertIn("env.message", src, fname)
+            self.assertIn("return -1;", src, fname)
+            self.assertIn("_queuedForceRefresh", src, fname)
             self.assertNotIn("Read-only. Change modes in Control Center.", src, fname)
 
         tile = read_text("hornero-studio-audio", "Tile.qml")
@@ -95,6 +97,8 @@ class DirectControlsContractTests(unittest.TestCase):
             self.assertIn("UiSlider {", src, fname)
             self.assertIn("Audio.sourceVolume", src, fname)
             self.assertIn("Audio.setSourceVolume(", src, fname)
+            self.assertIn("enabled: Audio.hasSource && !Audio.sourceMuted", src, fname)
+            self.assertIn("Qt.binding(() => Audio.sourceVolume)", src, fname)
             self.assertIn("Audio.sources", src, fname)
             self.assertIn("Audio.defaultSourceId", src, fname)
             self.assertIn("Audio.setInputDevice(", src, fname)
@@ -115,6 +119,8 @@ class DirectControlsContractTests(unittest.TestCase):
         self.assertIn('i18n.tr("Run")', src)
         self.assertIn('i18n.tr("Cancel")', src)
         self.assertIn('i18n.tr("Log")', src)
+        self.assertIn("_queuedRefresh", src)
+        self.assertIn("!root._pendingLog", src)
         self.assertIn('glyph: "refresh"', src)
         self.assertNotIn("never submits, runs or cancels", src)
 
@@ -128,6 +134,7 @@ class DirectControlsContractTests(unittest.TestCase):
         self.assertIn("UiToggle {", src)
         self.assertIn('i18n.tr("Focus mode while running")', src)
         self.assertIn('pluginSettings.setValue("experienceHook"', src)
+        self.assertIn("_pendingHookTarget", src)
         self.assertNotIn("see Settings", src)
 
     def test_gaming_hud_power_profile_switcher(self):
@@ -142,6 +149,7 @@ class DirectControlsContractTests(unittest.TestCase):
             self.assertIn('i18n.tr("Saver")', src, fname)
             self.assertIn('i18n.tr("Balanced")', src, fname)
             self.assertIn('i18n.tr("Perf")', src, fname)
+            self.assertIn("value: Power.profile || hud.perfProfile", src, fname)
 
     def test_weather_inline_location_units_and_refresh(self):
         manifest = read_manifest("hornero-weather")

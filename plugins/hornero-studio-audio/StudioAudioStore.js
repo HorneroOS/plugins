@@ -11,6 +11,8 @@ var pendingForce = false;
 var actionOwner = 0;
 var actionKind = "";
 var actionMessage = "";
+var actionSeq = 0;
+var fetchStartActionSeq = 0;
 var _nextId = 1;
 var listeners = [];
 
@@ -52,6 +54,7 @@ function tryStartFetch(ownerId, nowMs, minIntervalMs, force) {
     inFlightOwner = ownerId;
     lastAttemptMs = nowMs;
     pendingForce = false;
+    fetchStartActionSeq = actionSeq;
     return "start";
 }
 
@@ -68,9 +71,10 @@ function _notify(snap, followUpNeeded) {
 function finishFetch(ownerId, nextSnapshot) {
     if (inFlightOwner === ownerId)
         inFlightOwner = 0;
-    const followUp = pendingForce;
+    const stale = fetchStartActionSeq !== actionSeq;
+    const followUp = pendingForce || stale;
     pendingForce = false;
-    if (nextSnapshot)
+    if (nextSnapshot && !stale)
         snapshot = nextSnapshot;
     _notify(snapshot, followUp);
 }
@@ -92,8 +96,11 @@ function finishAction(ownerId, nextSnapshot, message) {
     }
     actionMessage = String(message || "");
     if (nextSnapshot) {
+        actionSeq += 1;
         snapshot = nextSnapshot;
         lastAttemptMs = Date.now();
+        if (inFlightOwner !== 0)
+            pendingForce = true;
     }
     _notify(snapshot, false);
 }

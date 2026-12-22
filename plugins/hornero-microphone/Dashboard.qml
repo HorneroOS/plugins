@@ -90,14 +90,20 @@ Item {
                 }
 
                 UiSlider {
+                    id: sourceSlider
+
                     width: parent.width
                     from: 0
                     to: 1
                     value: Audio.sourceVolume
-                    enabled: Audio.hasSource
-                    tooltipText: i18n.tr("Input volume")
+                    enabled: Audio.hasSource && !Audio.sourceMuted
+                    tooltipText: Audio.sourceMuted ? i18n.tr("Unmute microphone to adjust input volume") : i18n.tr("Input volume")
                     accessibleName: i18n.tr("Input volume")
-                    onMoved: Audio.setSourceVolume(value)
+                    onMoved: {
+                        const next = value;
+                        Audio.setSourceVolume(next);
+                        sourceSlider.value = Qt.binding(() => Audio.sourceVolume);
+                    }
                 }
 
                 UiButton {

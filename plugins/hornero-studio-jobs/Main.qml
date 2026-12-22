@@ -22,6 +22,7 @@ Item {
     property string actionError: ""
     property string armedRunId: ""
     property string activeLogJobId: ""
+    property string _logRequestJobId: ""
     property string jobLogText: ""
     property bool logLoading: false
     property string buffer: ""
@@ -30,6 +31,7 @@ Item {
     property bool _pendingRun: false
     property bool _pendingAction: false
     property bool _pendingLog: false
+    property bool _queuedRefresh: false
 
     readonly property int contentWidth: hostAvailableWidth > 0 ? hostAvailableWidth : 320
 
@@ -40,11 +42,14 @@ Item {
         root.armedRunId = "";
         if (binaryMissing)
             return;
-        if (!listProc.running) {
-            root.buffer = "";
-            root._pendingRun = true;
-            listProc.running = true;
+        if (listProc.running) {
+            root._queuedRefresh = true;
+            return;
         }
+        root._queuedRefresh = false;
+        root.buffer = "";
+        root._pendingRun = true;
+        listProc.running = true;
     }
 
     function runJob(id: string): void {
@@ -84,9 +89,10 @@ Item {
             root.logLoading = false;
             return;
         }
-        if (logProc.running)
+        if (logProc.running || root._pendingLog)
             return;
         root.activeLogJobId = id;
+        root._logRequestJobId = id;
         root.jobLogText = "";
         root.logLoading = true;
         root._pendingLog = true;
@@ -172,12 +178,17 @@ Item {
         if (!root._pendingRun)
             return;
         root._pendingRun = false;
-        lostExit.stop();
+        if (!root._pendingAction && !root._pendingLog)
+            lostExit.stop();
         root.loaded = true;
         if (code !== 0) {
             root.jobs = [];
             root.available = false;
             root.armedRunId = "";
+            if (root._queuedRefresh && !root.binaryMissing) {
+                root._queuedRefresh = false;
+                root.refresh();
+            }
             return;
         }
         try {
@@ -217,13 +228,18 @@ Item {
             root.available = false;
             root.armedRunId = "";
         }
+        if (root._queuedRefresh && !root.binaryMissing) {
+            root._queuedRefresh = false;
+            root.refresh();
+        }
     }
 
     function finishAction(code: int): void {
         if (!root._pendingAction)
             return;
         root._pendingAction = false;
-        lostExit.stop();
+        if (!root._pendingRun && !root._pendingLog)
+            lostExit.stop();
         root.busy = false;
         try {
             const env = JSON.parse(root.actionBuffer.trim());
@@ -240,7 +256,12 @@ Item {
         if (!root._pendingLog)
             return;
         root._pendingLog = false;
-        lostExit.stop();
+        if (!root._pendingRun && !root._pendingAction)
+            lostExit.stop();
+        if (root.activeLogJobId !== root._logRequestJobId) {
+            root.logLoading = false;
+            return;
+        }
         root.logLoading = false;
         if (code !== 0) {
             try {
@@ -489,7 +510,7 @@ Item {
                         UiButton {
                             variant: jobCol.logOpen ? "secondary" : "quiet"
                             glyph: "file-text"
-                            enabled: !root.binaryMissing
+                            enabled: !root.binaryMissing && (jobCol.logOpen || (!root.logLoading && !root._pendingLog))
                             text: i18n.tr("Log")
                             tooltipText: jobCol.logOpen ? i18n.tr("Hide job log") : i18n.tr("View job log")
                             accessibleName: jobCol.logOpen ? i18n.tr("Hide log for %1").arg(root.basename(modelData.output)) : i18n.tr("View log for %1").arg(root.basename(modelData.output))
