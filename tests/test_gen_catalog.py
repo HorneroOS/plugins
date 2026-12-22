@@ -31,7 +31,7 @@ class PluginKitLevelTest(unittest.TestCase):
             if "pluginKit" in e:
                 self.assertGreater(e["pluginKit"], 3, e["id"])
         self.assertEqual(by_id["hornero-clipboard"]["pluginKit"], 4)
-        self.assertNotIn("pluginKit", by_id["hornero-battery"])
+        self.assertEqual(by_id["hornero-battery"]["pluginKit"], 7)
         source = SCRIPT.read_text()
         self.assertIn('manifest.get("pluginKit", 3) != 3', source)
 

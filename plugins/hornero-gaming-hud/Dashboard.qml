@@ -38,6 +38,20 @@ Item {
         active: root.visible && !hud.gamingExperience
     }
 
+    readonly property var powerProfileOptions: [
+        { "id": "power-saver", "label": i18n.tr("Saver") },
+        { "id": "balanced", "label": i18n.tr("Balanced") },
+        { "id": "performance", "label": i18n.tr("Perf") }
+    ]
+
+    function powerProfileIndex(profile: string): int {
+        if (profile === "power-saver")
+            return 0;
+        if (profile === "performance")
+            return 2;
+        return 1;
+    }
+
     function scxText(): string {
         if (hud.scxState === "enabled")
             return hud.scxScheduler.length > 0 ? hud.scxScheduler : i18n.tr("Active");
@@ -171,6 +185,20 @@ Item {
                     width: parent.width
                     label: i18n.tr("Power profile")
                     value: hud.perfProfile || Power.profile
+                }
+
+                UiSegmentedControl {
+                    visible: Power.profile !== ""
+                    width: parent.width
+                    model: root.powerProfileOptions
+                    currentIndex: root.powerProfileIndex(Power.profile)
+                    enabled: Power.profile !== ""
+                    accessibleName: i18n.tr("Power profile")
+                    onActivated: index => {
+                        const item = root.powerProfileOptions[index];
+                        if (item)
+                            Power.setProfile(item.id);
+                    }
                 }
 
                 UiDetailRow {

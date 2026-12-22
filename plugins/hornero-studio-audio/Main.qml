@@ -1,16 +1,14 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell.Io
 import Hornero.PluginKit
 import "StudioAudioStore.js" as Store
 
-// Studio Audio 2.0 bar surface (primary): a compact indicator for
-// the Studio audio mode and Temporary Performance state, read from
-// the existing typed contract `horneroctl --json studio mode`
-// (HorneroOS/hornero#286/#287) on the typed refreshSeconds cadence,
-// plus current output state from the shared PluginKit Audio facade
-// in the popover. Read-only: switching modes is an explicit opt-in
-// that belongs to the CLI and Control Center, never to this
-// indicator, and no PipeWire object is manipulated here.
+// Studio Audio 3.2 bar surface (primary): compact indicator and direct
+// interactive popover for Studio audio mode, Temporary Performance,
+// and output volume/mute over `horneroctl --json studio mode` and the
+// shared PluginKit Audio facade, synchronized with Dashboard and Tile
+// via StudioAudioStore.
 Item {
     id: root
 
@@ -28,8 +26,12 @@ Item {
     property bool performance: false
     property bool loaded: false
     property bool available: false
+    property bool busy: false
+    property string actionError: ""
     property string buffer: ""
+    property string actionBuffer: ""
     property bool _modePending: false
+    property bool _actionPending: false
     property var _storeCb: null
     readonly property int _ownerId: Store.nextOwnerId()
 
@@ -41,6 +43,11 @@ Item {
     }
     readonly property string shortMode: mode === "low-latency" ? "LL" : mode === "advanced" ? "ADV" : mode === "balanced" ? "BAL" : "?"
     readonly property string statusText: available ? modeName(mode) + (performance ? " · " + i18n.tr("Temporary Performance on") : "") : i18n.tr("Studio mode unavailable")
+    readonly property var modeOptions: [
+        { "id": "balanced", "label": i18n.tr("Balanced"), "glyph": "wave-sine" },
+        { "id": "low-latency", "label": i18n.tr("Low Latency"), "glyph": "gauge" },
+        { "id": "advanced", "label": i18n.tr("Advanced"), "glyph": "adjustments" }
+    ]
 
     implicitWidth: shown ? stack.implicitWidth : 0
     implicitHeight: shown ? stack.implicitHeight : 0
@@ -55,14 +62,29 @@ Item {
         return i18n.tr("Unknown mode");
     }
 
-    function _applySnap(snap: var, followUp: bool): void {
+    function modeIndex(value: string): int {
+        if (value === "low-latency")
+            return 1;
+        if (value === "advanced")
+            return 2;
+        return 0;
+    }
+
+    function _applySnap(snap: var, followUp: bool, act: var): void {
         if (snap) {
             root.loaded = snap.loaded;
             root.available = snap.available;
             root.mode = snap.mode;
             root.performance = snap.performance;
         }
-        if (followUp && root.visible && Theme.experience !== "gaming")
+        if (act) {
+            root.busy = !!act.inFlight;
+            if (!act.inFlight)
+                root.actionError = String(act.message || "");
+            else
+                root.actionError = "";
+        }
+        if (followUp && (root.visible || popover.hostOpen || popover.opened) && Theme.experience !== "gaming")
             root.refresh(true);
     }
 
@@ -78,12 +100,39 @@ Item {
         const gate = Store.tryStartFetch(root._ownerId, Date.now(), Math.max(15000, root.refreshSeconds * 1000), !!force);
         if (gate !== "start") {
             if (Store.snapshot)
-                root._applySnap(Store.snapshot, false);
+                root._applySnap(Store.snapshot, false, Store.currentActionState());
             return;
         }
         root.buffer = "";
         root._modePending = true;
         modeProc.running = true;
+    }
+
+    function _startAction(kind: string, argv: var): void {
+        if (!root.available || root.busy || root.binaryMissing || actionProc.running)
+            return;
+        if (!Store.tryStartAction(root._ownerId, kind))
+            return;
+        root.actionBuffer = "";
+        root._actionPending = true;
+        actionProc.command = argv;
+        actionProc.running = true;
+    }
+
+    function setAudioMode(modeId: string): void {
+        if (!modeId || modeId === root.mode)
+            return;
+        const argv = ["horneroctl", "--json", "studio", "mode", "audio", modeId];
+        if (modeId === "low-latency" || modeId === "advanced")
+            argv.push("--yes");
+        root._startAction("audio:" + modeId, argv);
+    }
+
+    function setPerformance(enabled: bool): void {
+        if (enabled === root.performance)
+            return;
+        const argv = enabled ? ["horneroctl", "--json", "studio", "mode", "performance", "--yes"] : ["horneroctl", "--json", "studio", "mode", "restore"];
+        root._startAction("perf:" + (enabled ? "on" : "off"), argv);
     }
 
     function finishMode(code: int): void {
@@ -113,11 +162,43 @@ Item {
         Store.finishFetch(root._ownerId, { loaded: root.loaded, available: root.available, mode: root.mode, performance: root.performance });
     }
 
+    function finishAction(code: int): void {
+        if (!root._actionPending)
+            return;
+        root._actionPending = false;
+        lostExit.stop();
+        let nextSnap = null;
+        let errMsg = "";
+        try {
+            const env = JSON.parse(root.actionBuffer.trim());
+            const data = (env && env.data) || {};
+            if (code === 0 && env && env.ok === true) {
+                const nextMode = String(data.audio_mode || root.mode);
+                const nextPerf = data.performance_active === "true" || data.performance_active === true;
+                nextSnap = {
+                    loaded: true,
+                    available: nextMode.length > 0,
+                    mode: nextMode,
+                    performance: nextPerf
+                };
+            } else {
+                errMsg = (env && env.message) ? String(env.message) : i18n.tr("Could not change Studio mode.");
+            }
+        } catch (e) {
+            errMsg = i18n.tr("Could not change Studio mode.");
+        }
+        Store.finishAction(root._ownerId, nextSnap, errMsg);
+        if (!root.binaryMissing)
+            root.refresh(true);
+    }
+
     Component.onCompleted: {
-        root._storeCb = (snap, followUp) => root._applySnap(snap, followUp);
+        root._storeCb = (snap, followUp, act) => root._applySnap(snap, followUp, act);
         const existing = Store.subscribe(root._storeCb);
         if (existing)
-            root._applySnap(existing, false);
+            root._applySnap(existing, false, Store.currentActionState());
+        else
+            root._applySnap(null, false, Store.currentActionState());
         if (root.visible && Theme.experience !== "gaming")
             refresh(false);
     }
@@ -156,6 +237,10 @@ Item {
                 root.binaryMissing = true;
                 root.finishMode(-1);
             }
+            if (root._actionPending && !actionProc.running) {
+                root.binaryMissing = true;
+                root.finishAction(-1);
+            }
         }
     }
 
@@ -181,6 +266,22 @@ Item {
             }
         }
         onExited: (code, status) => root.finishMode(code)
+    }
+
+    Process {
+        id: actionProc
+
+        command: ["horneroctl", "--json", "studio", "mode"]
+
+        onRunningChanged: if (!running && root._actionPending)
+            lostExit.restart()
+
+        stdout: SplitParser {
+            onRead: data => {
+                root.actionBuffer += data;
+            }
+        }
+        onExited: (code, status) => root.finishAction(code)
     }
 
     function modeGlyph() {
@@ -224,22 +325,40 @@ Item {
         target: indicator
         accessibleName: i18n.tr("Studio audio details")
 
-        // Native popout pattern (shell modules/bar/popouts): a medium
-        // subtitle, a caption state line, then label/value rows — no card
-        // title, hero metrics, outlined chip or floating tooltip.
+        // Native popout pattern (shell modules/bar/popouts): medium subtitle,
+        // caption state line, direct interactive controls, and detail rows.
         Column {
             width: 320
             spacing: Theme.spacing.normal
 
-            UiText {
-                role: "subtitle"
-                text: i18n.tr("Studio Audio")
-            }
+            RowLayout {
+                width: parent.width
+                spacing: Theme.spacing.small
 
-            UiText {
-                visible: root.available
-                role: "caption"
-                text: root.performance ? i18n.tr("Temporary Performance on") : i18n.tr("Temporary Performance off")
+                Column {
+                    Layout.fillWidth: true
+                    spacing: 2
+
+                    UiText {
+                        role: "subtitle"
+                        text: i18n.tr("Studio Audio")
+                    }
+
+                    UiText {
+                        visible: root.available
+                        role: "caption"
+                        text: root.performance ? i18n.tr("Temporary Performance on") : i18n.tr("Temporary Performance off")
+                    }
+                }
+
+                UiButton {
+                    variant: "quiet"
+                    glyph: "refresh"
+                    enabled: !root.busy
+                    tooltipText: i18n.tr("Refresh studio mode")
+                    accessibleName: i18n.tr("Refresh studio mode")
+                    onClicked: root.refresh(true)
+                }
             }
 
             UiState {
@@ -256,15 +375,46 @@ Item {
                 message: i18n.tr("Studio mode is unavailable.")
             }
 
+            UiState {
+                visible: root.actionError.length > 0
+                width: parent.width
+                kind: "error"
+                message: root.actionError
+            }
+
             Column {
                 visible: root.available
                 width: parent.width
                 spacing: Theme.spacing.small
 
-                UiDetailRow {
+                UiSegmentedControl {
                     width: parent.width
-                    label: i18n.tr("Mode")
-                    value: root.modeName(root.mode)
+                    model: root.modeOptions
+                    currentIndex: root.modeIndex(root.mode)
+                    enabled: root.available && !root.busy && !root.binaryMissing
+                    busy: root.busy
+                    accessibleName: i18n.tr("Studio audio mode")
+                    onActivated: index => {
+                        const item = root.modeOptions[index];
+                        if (item)
+                            root.setAudioMode(item.id);
+                    }
+                }
+
+                UiToggle {
+                    id: perfToggle
+
+                    width: parent.width
+                    text: i18n.tr("Temporary Performance")
+                    value: root.performance
+                    enabled: root.available && !root.busy && !root.binaryMissing
+                    tooltipText: i18n.tr("Temporarily switch power profile to Performance")
+                    accessibleName: i18n.tr("Temporary Performance")
+                    onToggled: {
+                        const wanted = checked;
+                        perfToggle.value = Qt.binding(() => root.performance);
+                        root.setPerformance(wanted);
+                    }
                 }
 
                 UiDetailRow {
@@ -274,26 +424,38 @@ Item {
                     value: Audio.muted ? i18n.tr("Muted") : i18n.tr("%1%").arg(Math.round(Audio.volume * 100))
                 }
 
+                RowLayout {
+                    visible: Audio.hasSink
+                    width: parent.width
+                    spacing: Theme.spacing.small
+
+                    UiSlider {
+                        Layout.fillWidth: true
+                        from: 0
+                        to: 1
+                        value: Audio.volume
+                        enabled: Audio.hasSink
+                        tooltipText: i18n.tr("Output volume")
+                        accessibleName: i18n.tr("Output volume")
+                        onMoved: Audio.setVolume(value)
+                    }
+
+                    UiButton {
+                        variant: "quiet"
+                        glyph: Audio.muted ? "volume-off" : "volume"
+                        enabled: Audio.hasSink
+                        tooltipText: Audio.muted ? i18n.tr("Unmute output") : i18n.tr("Mute output")
+                        accessibleName: Audio.muted ? i18n.tr("Unmute output") : i18n.tr("Mute output")
+                        onClicked: Audio.toggleMute()
+                    }
+                }
+
                 UiText {
                     visible: !Audio.hasSink
                     width: parent.width
                     role: "caption"
                     text: i18n.tr("No output device is available.")
                 }
-            }
-
-            UiText {
-                width: parent.width
-                role: "caption"
-                text: i18n.tr("Read-only. Change modes in Control Center.")
-            }
-
-            UiActionRow {
-                width: parent.width
-                glyph: "refresh"
-                text: i18n.tr("Refresh")
-                accessibleName: i18n.tr("Refresh studio mode")
-                onClicked: root.refresh(true)
             }
         }
     }

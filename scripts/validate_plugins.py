@@ -76,8 +76,9 @@ DESKTOP_ANCHORS = (
 DESKTOP_SIZE_KEYS = ("width", "height", "minWidth", "minHeight")
 DESKTOP_KEYS = DESKTOP_SIZE_KEYS + ("resizable", "anchor", "instances")
 # PluginKit capability level this validator mirrors (shell scripts/validate_plugin.py
-# PLUGINKIT_API_LEVEL, RFC 0003). Level 4 adds settings schema v2 and instances.
-PLUGINKIT_API_LEVEL = 6
+# PLUGINKIT_API_LEVEL, RFC 0003). Level 4 adds settings schema v2 and instances;
+# level 7 adds UiSegmentedControl and Power/Audio/Weather interactive facades.
+PLUGINKIT_API_LEVEL = 7
 # Shared provider domains (RFC 0001 section 5b); mirrors the shell validator.
 PROVIDER_DOMAINS = (
     "system", "network", "spectrum", "media", "audio", "power", "weather",
@@ -190,7 +191,7 @@ PROBED_DIMENSIONS = ["tooltips", "accessibility", "translation", "settings", "th
 DIMENSION_STATUSES = {"pass", "fail", "na", "unverified"}
 ISSUE_RE = re.compile(r"^(https://github\.com/HorneroOS/plugins/issues/\d+|HorneroOS/plugins#\d+)$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-INTERACTIVE_RE = re.compile(r"\b(Button|TextField|TextInput|TextArea|Slider|MouseArea|TapHandler|Switch|CheckBox|ComboBox|SpinBox|UiButton|UiToggle|UiSlider|UiTextField|UiTextArea|UiComboBox|UiSpinBox|UiActionRow)\b")
+INTERACTIVE_RE = re.compile(r"\b(Button|TextField|TextInput|TextArea|Slider|MouseArea|TapHandler|Switch|CheckBox|ComboBox|SpinBox|UiButton|UiToggle|UiSlider|UiTextField|UiTextArea|UiComboBox|UiSpinBox|UiActionRow|UiSegmentedControl)\b")
 HARD_COLOR_RE = re.compile(r'color:\s*"(#[0-9A-Fa-f]{3,8}|red|white|black|gray|grey|blue|green|yellow|orange|purple|pink)"')
 
 INVENTORY_FILE = "inventory.yaml"

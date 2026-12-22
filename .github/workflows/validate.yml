@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
         with:
           repository: HorneroOS/shell
-          ref: 605ace17db6ce8d3e02756dc11327a9402395950
+          ref: 3eb311217b7dc911a118e37396fdeb4c376fba1d
           path: .shell
           sparse-checkout: |
             scripts

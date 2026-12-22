@@ -1,9 +1,10 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 7,
   "id": "hornero-battery",
   "name": "Hornero Battery",
-  "version": "3.0.3",
-  "description": "Contextual bar indicator with a Hornero Glyph and a popover/dashboard module showing charge, time left, rate, health and power profile from the shared power provider. Read-only.",
+  "version": "3.1.0",
+  "description": "Contextual bar indicator with a Hornero Glyph and a popover/dashboard module showing charge, time left, rate, health and an interactive power profile switcher from the shared power provider.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -25,9 +26,13 @@
   },
   "marketplace": {
     "compatibility": {
-      "minShellVersion": "1.0.0"
+      "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Upgrade to PluginKit 7: add interactive Power Saver / Balanced / Performance UiSegmentedControl via Power.setProfile() in both popover and dashboard card, available whenever Power.profile is present."
+      },
       {
         "version": "3.0.3",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -94,6 +99,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtU6RXUwPTTa9wplEAVUfoydwdklk3KB+zR00fxZGkUbgfgpJ/DgVouqa08RMuR81i5m39zeABFAN0eBT/HAQywU="
+    "signature": "RWQnjLS/B6bXtSUkH9OUXLMX6uGITZToj4tXXUx5BrcVo24+IRNdklf4ZJPmMio7SuAGGfVJoqnwEa2nJ5nPCnbOFs2PwRrVxgM="
   }
 }

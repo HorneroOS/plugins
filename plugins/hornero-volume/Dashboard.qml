@@ -133,10 +133,31 @@ Item {
                     }
                 }
 
-                UiText {
+                Column {
+                    visible: Audio.sinks && Audio.sinks.length > 0
                     width: parent.width
-                    role: "caption"
-                    text: i18n.tr("Switch output devices in the shell audio settings.")
+                    spacing: 2
+
+                    UiText {
+                        role: "eyebrow"
+                        text: i18n.tr("OUTPUT DEVICE")
+                    }
+
+                    Repeater {
+                        model: Audio.sinks || []
+
+                        delegate: UiActionRow {
+                            required property var modelData
+
+                            width: parent.width
+                            glyph: "device-speaker"
+                            text: modelData.name || i18n.tr("Output device")
+                            selected: modelData.id === Audio.defaultSinkId
+                            tooltipText: i18n.tr("Switch output to %1").arg(modelData.name || i18n.tr("Output device"))
+                            accessibleName: i18n.tr("Select output device %1").arg(modelData.name || i18n.tr("Output device"))
+                            onClicked: Audio.setOutputDevice(modelData.id)
+                        }
+                    }
                 }
             }
         }

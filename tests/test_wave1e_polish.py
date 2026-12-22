@@ -72,7 +72,7 @@ class Wave1EQualityTests(unittest.TestCase):
             ("hornero-studio-audio", "performance"),
         ):
             manifest = read_manifest(pid)
-            self.assertEqual(manifest["pluginKit"], 4, pid)
+            self.assertGreaterEqual(manifest["pluginKit"], 4, pid)
             self.assertEqual(manifest["surfaces"]["quickSetting"]["entrypoint"], "Tile.qml", pid)
             self.assertIn("Tile.qml", manifest["files"], pid)
             tiles = manifest["contributes"]["quickSettings"]

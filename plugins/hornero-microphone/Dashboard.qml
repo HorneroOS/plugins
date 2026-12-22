@@ -1,10 +1,10 @@
 import QtQuick
 import Hornero.PluginKit
 
-// Microphone 2.0 dashboard surface: the card form of the bar
-// popover — input state, read-only level and mute over the shared
-// PluginKit Audio facade, with an explicit no-input-device state.
-// Mute runs only on click. Never records audio.
+// Microphone 3.1 dashboard surface: the card form of the bar
+// popover — input state, input volume slider, mute, and 1-click
+// input device switching over the shared PluginKit Audio facade,
+// with an explicit no-input-device state. Never records audio.
 Item {
     id: root
 
@@ -89,6 +89,17 @@ Item {
                     threshold: 1.01
                 }
 
+                UiSlider {
+                    width: parent.width
+                    from: 0
+                    to: 1
+                    value: Audio.sourceVolume
+                    enabled: Audio.hasSource
+                    tooltipText: i18n.tr("Input volume")
+                    accessibleName: i18n.tr("Input volume")
+                    onMoved: Audio.setSourceVolume(value)
+                }
+
                 UiButton {
                     variant: "quiet"
                     glyph: Audio.sourceMuted ? "microphone-off" : "microphone"
@@ -99,10 +110,31 @@ Item {
                     onClicked: Audio.toggleSourceMute()
                 }
 
-                UiText {
+                Column {
+                    visible: Audio.sources && Audio.sources.length > 0
                     width: parent.width
-                    role: "caption"
-                    text: i18n.tr("Switch input devices in the shell audio settings.")
+                    spacing: 2
+
+                    UiText {
+                        role: "eyebrow"
+                        text: i18n.tr("INPUT DEVICE")
+                    }
+
+                    Repeater {
+                        model: Audio.sources || []
+
+                        delegate: UiActionRow {
+                            required property var modelData
+
+                            width: parent.width
+                            glyph: "microphone"
+                            text: modelData.name || i18n.tr("Input device")
+                            selected: modelData.id === Audio.defaultSourceId
+                            tooltipText: i18n.tr("Switch input to %1").arg(modelData.name || i18n.tr("Input device"))
+                            accessibleName: i18n.tr("Select input device %1").arg(modelData.name || i18n.tr("Input device"))
+                            onClicked: Audio.setInputDevice(modelData.id)
+                        }
+                    }
                 }
 
                 UiText {

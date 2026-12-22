@@ -2,17 +2,16 @@ import QtQuick
 import QtQuick.Layouts
 import Hornero.PluginKit
 
-// Weather 2.0: dashboard card complementing the native Weather
-// view, over the read-only PluginKit Weather facade only.
-// The facade exposes temp (shell-formatted string), description,
-// humidity, windSpeed (km/h as the native view labels it), sunrise,
-// sunset (formatted strings), lastError and forecast entries with
-// date/minTempC/maxTempC/minTempF/maxTempF/weatherCode/icon.
-// It exposes no city/location name, no unit preference, no
-// feels-like, no hourly forecast, no official alerts and no
-// multi-location data: those are labelled unavailable, never
-// fabricated. The high-wind chip is a local threshold on the
-// reported windSpeed, not an official alert.
+// Weather 3.2: dashboard card complementing the native Weather
+// view over the PluginKit 7 Weather facade.
+// Exposes location, useFahrenheit, temp (shell-formatted string),
+// description, humidity, windSpeed (km/h as the native view labels it),
+// sunrise, sunset (formatted strings), lastError, forecast entries
+// (date/minTempC/maxTempC/minTempF/maxTempF/weatherCode/icon), and
+// interactive setters (setLocation, setUseFahrenheit, refresh).
+// Feels-like, hourly forecast, official alerts, and multi-location data
+// are not exposed by the facade and are never fabricated. The high-wind
+// chip is a local threshold on the reported windSpeed, not an official alert.
 Item {
     id: root
 
@@ -24,8 +23,23 @@ Item {
     property bool hostCompact: false
     property string hostScreenName: ""
 
+    property bool editingLocation: false
+
     implicitWidth: hostAvailableWidth > 0 ? Math.min(360, hostAvailableWidth) : 320
     implicitHeight: card.implicitHeight
+
+    readonly property var unitOptions: [
+        { "id": "c", "label": "°C" },
+        { "id": "f", "label": "°F" }
+    ]
+
+    function applyLocation(): void {
+        const next = locationField.text.trim();
+        if (next.length === 0)
+            return;
+        Weather.setLocation(next);
+        root.editingLocation = false;
+    }
 
     Subscription {
         domain: "weather"
@@ -110,7 +124,7 @@ Item {
         return i18n.tr("Unavailable today");
     }
 
-    readonly property bool useFahrenheit: String(Weather.temp || "").indexOf("°F") >= 0
+    readonly property bool useFahrenheit: Weather.useFahrenheit !== undefined ? !!Weather.useFahrenheit : String(Weather.temp || "").indexOf("°F") >= 0
 
     function entryTemps(entry) {
         if (!entry)
@@ -167,6 +181,73 @@ Item {
             width: parent.width
             spacing: Theme.spacing.small
 
+            RowLayout {
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiText {
+                    Layout.fillWidth: true
+                    role: "caption"
+                    text: Weather.locationConfigured ? Weather.location : i18n.tr("No location set")
+                    elide: Text.ElideRight
+                    wrapMode: Text.NoWrap
+                }
+
+                UiButton {
+                    visible: Weather.locationConfigured && !root.editingLocation
+                    variant: "quiet"
+                    glyph: "pencil"
+                    tooltipText: i18n.tr("Change location")
+                    accessibleName: i18n.tr("Change location")
+                    onClicked: {
+                        locationField.text = Weather.location;
+                        root.editingLocation = true;
+                    }
+                }
+
+                UiSegmentedControl {
+                    model: root.unitOptions
+                    currentIndex: Weather.useFahrenheit ? 1 : 0
+                    accessibleName: i18n.tr("Temperature unit")
+                    onActivated: index => Weather.setUseFahrenheit(index === 1)
+                }
+
+                UiButton {
+                    variant: "quiet"
+                    glyph: "refresh"
+                    enabled: Weather.locationConfigured
+                    tooltipText: i18n.tr("Refresh weather")
+                    accessibleName: i18n.tr("Refresh weather")
+                    onClicked: Weather.refresh()
+                }
+            }
+
+            RowLayout {
+                visible: !Weather.locationConfigured || root.editingLocation
+                width: parent.width
+                spacing: Theme.spacing.smaller
+
+                UiTextField {
+                    id: locationField
+
+                    Layout.fillWidth: true
+                    placeholderText: i18n.tr("City or location")
+                    text: Weather.location
+                    tooltipText: i18n.tr("City or location for weather forecast")
+                    accessibleName: i18n.tr("Weather location")
+                    onAccepted: root.applyLocation()
+                }
+
+                UiButton {
+                    variant: "primary"
+                    text: i18n.tr("Apply")
+                    enabled: locationField.text.trim().length > 0
+                    tooltipText: i18n.tr("Save weather location")
+                    accessibleName: i18n.tr("Apply weather location")
+                    onClicked: root.applyLocation()
+                }
+            }
+
             UiStack {
                 visible: root.windHigh
                 orientation: root.hostOrientation
@@ -183,7 +264,7 @@ Item {
                 visible: !Weather.locationConfigured
                 width: parent.width
                 kind: "empty"
-                message: i18n.tr("No weather location configured. Set a location in Settings.")
+                message: i18n.tr("Enter a city or location above to enable forecasts.")
             }
 
             UiState {

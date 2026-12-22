@@ -691,9 +691,9 @@
     "pluginKit": {
       "type": "integer",
       "minimum": 3,
-      "maximum": 6,
+      "maximum": 7,
       "default": 3,
-      "description": "Minimum PluginKit apiLevel the package needs (shell RFC 0003). Level 4 features (colour/list/text/path settings, title/group/unit/step/visibleWhen, surfaces.desktop.instances) must declare 4; dashboard pages (contributes.dashboardTabs + surfaces.dashboardTab, shell#709) must declare 5; data-only companion packages (dataOnly + contributes.companions) must declare 6. The validators enforce that a package cannot under-declare."
+      "description": "Minimum PluginKit apiLevel the package needs (shell RFC 0003). Level 4 features (colour/list/text/path settings, title/group/unit/step/visibleWhen, surfaces.desktop.instances) must declare 4; dashboard pages (contributes.dashboardTabs + surfaces.dashboardTab, shell#709) must declare 5; data-only companion packages (dataOnly + contributes.companions) must declare 6; direct interactive controls (UiSegmentedControl, Power.setProfile, Audio device switching/source volume, Weather location/unit setters) must declare 7. The validators enforce that a package cannot under-declare."
     },
     "contributes": {
       "type": "object",

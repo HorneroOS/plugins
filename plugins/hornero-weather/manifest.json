@@ -1,9 +1,10 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 7,
   "id": "hornero-weather",
   "name": "Hornero Weather",
-  "version": "3.1.4",
-  "description": "Dashboard card and contextual bar indicator complementing native Weather with configurable density, a local wind-threshold alert and forecast detail from the PluginKit Weather facade only",
+  "version": "3.2.0",
+  "description": "Dashboard card and contextual bar indicator complementing native Weather with inline location entry, °C/°F unit toggle, refresh, configurable density, wind-threshold alert and forecast detail.",
   "author": "HorneroOS contributors",
   "license": "MIT",
   "homepage": "https://github.com/HorneroOS/plugins",
@@ -28,9 +29,13 @@
   },
   "marketplace": {
     "compatibility": {
-      "minShellVersion": "1.0.0"
+      "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "Upgrade to PluginKit 7: add inline location UiTextField + Apply, °C / °F UiSegmentedControl, and Refresh button in both Bar popover and Dashboard card."
+      },
       {
         "version": "3.1.4",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -145,6 +150,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtR4bblq06uPAnvFHhjyXGta+FU1du1RXKVI0R/haiAOwlES5w1RaTWOGl7BrG1N6joI3qQUmGrEXtHOxJUBb6Ak="
+    "signature": "RWQnjLS/B6bXtSGu2UoYL6NGYkUc9lQ4Syr6616bWDz2m7cgNAV0WEu6ONH0wdtHpISKdpdydQd6FAjZveM8sxSP3utxZDlePQw="
   }
 }

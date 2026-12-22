@@ -1,12 +1,11 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell.Io
 import Hornero.PluginKit
 
-// Hornero Studio Jobs — a read-only render/export monitor card.
-// Data comes only from the typed contract `horneroctl --json studio
-// jobs list` (HorneroOS/hornero#289), refreshed every 30 seconds.
-// This plugin never submits, runs or cancels a job: those actions
-// belong to the CLI and Control Center, where they are explicit.
+// Hornero Studio Jobs — render/export monitor and direct job control card
+// over the typed `horneroctl --json studio jobs` contract (list, log,
+// cancel, and two-step armed run --yes).
 Item {
     id: root
 
@@ -19,8 +18,18 @@ Item {
     property var jobs: []
     property bool loaded: false
     property bool available: true
+    property bool busy: false
+    property string actionError: ""
+    property string armedRunId: ""
+    property string activeLogJobId: ""
+    property string jobLogText: ""
+    property bool logLoading: false
     property string buffer: ""
+    property string actionBuffer: ""
+    property string logBuffer: ""
     property bool _pendingRun: false
+    property bool _pendingAction: false
+    property bool _pendingLog: false
 
     readonly property int contentWidth: hostAvailableWidth > 0 ? hostAvailableWidth : 320
 
@@ -28,6 +37,7 @@ Item {
     implicitHeight: content.implicitHeight
 
     function refresh(): void {
+        root.armedRunId = "";
         if (binaryMissing)
             return;
         if (!listProc.running) {
@@ -35,6 +45,54 @@ Item {
             root._pendingRun = true;
             listProc.running = true;
         }
+    }
+
+    function runJob(id: string): void {
+        if (!id || root.busy || root.binaryMissing || actionProc.running)
+            return;
+        if (root.armedRunId !== id) {
+            root.armedRunId = id;
+            return;
+        }
+        root.armedRunId = "";
+        root.actionError = "";
+        root.busy = true;
+        root._pendingAction = true;
+        root.actionBuffer = "";
+        actionProc.command = ["horneroctl", "--json", "studio", "jobs", "run", id, "--yes"];
+        actionProc.running = true;
+    }
+
+    function cancelJob(id: string): void {
+        if (!id || root.busy || root.binaryMissing || actionProc.running)
+            return;
+        root.armedRunId = "";
+        root.actionError = "";
+        root.busy = true;
+        root._pendingAction = true;
+        root.actionBuffer = "";
+        actionProc.command = ["horneroctl", "--json", "studio", "jobs", "cancel", id];
+        actionProc.running = true;
+    }
+
+    function toggleJobLog(id: string): void {
+        if (!id || root.binaryMissing)
+            return;
+        if (root.activeLogJobId === id) {
+            root.activeLogJobId = "";
+            root.jobLogText = "";
+            root.logLoading = false;
+            return;
+        }
+        if (logProc.running)
+            return;
+        root.activeLogJobId = id;
+        root.jobLogText = "";
+        root.logLoading = true;
+        root._pendingLog = true;
+        root.logBuffer = "";
+        logProc.command = ["horneroctl", "--json", "studio", "jobs", "log", id];
+        logProc.running = true;
     }
 
     function basename(path) {
@@ -77,6 +135,20 @@ Item {
         refresh()
 
     Timer {
+        id: armTimeout
+
+        interval: 8000
+        onTriggered: root.armedRunId = ""
+    }
+
+    onArmedRunIdChanged: {
+        if (armedRunId !== "")
+            armTimeout.restart();
+        else
+            armTimeout.stop();
+    }
+
+    Timer {
         id: lostExit
 
         interval: 400
@@ -84,6 +156,14 @@ Item {
             if (root._pendingRun && !listProc.running) {
                 root.binaryMissing = true;
                 root.finishRun(-1);
+            }
+            if (root._pendingAction && !actionProc.running) {
+                root.binaryMissing = true;
+                root.finishAction(-1);
+            }
+            if (root._pendingLog && !logProc.running) {
+                root.binaryMissing = true;
+                root.finishLog(-1);
             }
         }
     }
@@ -97,6 +177,7 @@ Item {
         if (code !== 0) {
             root.jobs = [];
             root.available = false;
+            root.armedRunId = "";
             return;
         }
         try {
@@ -118,9 +199,63 @@ Item {
             }
             root.jobs = rows;
             root.available = env.ok === true;
+            if (!root.available) {
+                root.armedRunId = "";
+            } else if (root.armedRunId !== "") {
+                let stillQueued = false;
+                for (let i = 0; i < rows.length; i++) {
+                    if (rows[i].id === root.armedRunId && rows[i].state === "queued") {
+                        stillQueued = true;
+                        break;
+                    }
+                }
+                if (!stillQueued)
+                    root.armedRunId = "";
+            }
         } catch (e) {
             root.jobs = [];
             root.available = false;
+            root.armedRunId = "";
+        }
+    }
+
+    function finishAction(code: int): void {
+        if (!root._pendingAction)
+            return;
+        root._pendingAction = false;
+        lostExit.stop();
+        root.busy = false;
+        try {
+            const env = JSON.parse(root.actionBuffer.trim());
+            if (code !== 0 || !env || env.ok !== true)
+                root.actionError = (env && env.message) ? String(env.message) : i18n.tr("Could not update Studio job.");
+        } catch (e) {
+            root.actionError = i18n.tr("Could not update Studio job.");
+        }
+        if (!root.binaryMissing)
+            root.refresh();
+    }
+
+    function finishLog(code: int): void {
+        if (!root._pendingLog)
+            return;
+        root._pendingLog = false;
+        lostExit.stop();
+        root.logLoading = false;
+        if (code !== 0) {
+            try {
+                const env = JSON.parse(root.logBuffer.trim());
+                root.jobLogText = (env && env.message) ? String(env.message) : i18n.tr("Job log is unavailable.");
+            } catch (e) {
+                root.jobLogText = i18n.tr("Job log is unavailable.");
+            }
+            return;
+        }
+        try {
+            const env = JSON.parse(root.logBuffer.trim());
+            root.jobLogText = (env && env.message) ? String(env.message) : i18n.tr("No log output.");
+        } catch (e) {
+            root.jobLogText = i18n.tr("Job log is unavailable.");
         }
     }
 
@@ -140,6 +275,38 @@ Item {
             }
         }
         onExited: (code, status) => root.finishRun(code)
+    }
+
+    Process {
+        id: actionProc
+
+        command: ["horneroctl", "--json", "studio", "jobs", "list"]
+
+        onRunningChanged: if (!running && root._pendingAction)
+            lostExit.restart()
+
+        stdout: SplitParser {
+            onRead: data => {
+                root.actionBuffer += data;
+            }
+        }
+        onExited: (code, status) => root.finishAction(code)
+    }
+
+    Process {
+        id: logProc
+
+        command: ["horneroctl", "--json", "studio", "jobs", "list"]
+
+        onRunningChanged: if (!running && root._pendingLog)
+            lostExit.restart()
+
+        stdout: SplitParser {
+            onRead: data => {
+                root.logBuffer += data;
+            }
+        }
+        onExited: (code, status) => root.finishLog(code)
     }
 
     function stateName(state: string): string {
@@ -189,6 +356,26 @@ Item {
             width: parent.width
             spacing: Theme.spacing.small
 
+            RowLayout {
+                width: parent.width
+                spacing: Theme.spacing.small
+
+                UiText {
+                    Layout.fillWidth: true
+                    role: "caption"
+                    text: root.loaded && root.available ? i18n.tr("%1 listed").arg(root.jobs.length) : ""
+                }
+
+                UiButton {
+                    variant: "quiet"
+                    glyph: "refresh"
+                    enabled: !root.busy
+                    tooltipText: i18n.tr("Refresh Studio jobs")
+                    accessibleName: i18n.tr("Refresh Studio jobs")
+                    onClicked: root.refresh()
+                }
+            }
+
             UiState {
                 visible: !root.loaded
                 width: parent.width
@@ -204,6 +391,13 @@ Item {
             }
 
             UiState {
+                visible: root.actionError.length > 0
+                width: parent.width
+                kind: "error"
+                message: root.actionError
+            }
+
+            UiState {
                 visible: root.loaded && root.available && root.jobs.length === 0
                 width: parent.width
                 kind: "empty"
@@ -213,47 +407,107 @@ Item {
             Repeater {
                 model: root.jobs
 
-                delegate: Row {
+                delegate: Column {
+                    id: jobCol
+
                     required property var modelData
+                    readonly property bool isQueued: modelData.state === "queued"
+                    readonly property bool isArmed: root.armedRunId === modelData.id
+                    readonly property bool logOpen: root.activeLogJobId === modelData.id
 
                     width: parent.width
-                    spacing: Theme.spacing.small
-                    Accessible.name: i18n.tr("%1, %2").arg(root.basename(modelData.output)).arg(root.stateName(modelData.state))
+                    spacing: Theme.spacing.smaller
 
-                    UiIcon {
-                        anchors.verticalCenter: parent.verticalCenter
-                        name: root.stateIcon(modelData.state)
-                        color: root.stateColor(modelData.state)
+                    Row {
+                        width: parent.width
+                        spacing: Theme.spacing.small
+                        Accessible.name: i18n.tr("%1, %2").arg(root.basename(modelData.output)).arg(root.stateName(modelData.state))
+
+                        UiIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            name: root.stateIcon(modelData.state)
+                            color: root.stateColor(modelData.state)
+                        }
+
+                        Column {
+                            width: parent.width - Theme.font.size.larger * 2 - Theme.spacing.small - (modelData.state === "running" ? liveChip.width + Theme.spacing.small : 0)
+                            spacing: 0
+
+                            UiText {
+                                width: parent.width
+                                text: root.basename(modelData.output)
+                                elide: Text.ElideMiddle
+                                wrapMode: Text.NoWrap
+                            }
+
+                            UiText {
+                                width: parent.width
+                                role: "caption"
+                                text: (root.showAdapter ? modelData.adapter + " · " : "") + root.stateName(modelData.state)
+                                elide: Text.ElideRight
+                                wrapMode: Text.NoWrap
+                            }
+                        }
+
+                        // On-air chip only while a job is really running.
+                        UiChip {
+                            id: liveChip
+
+                            visible: modelData.state === "running"
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: i18n.tr("running")
+                            tone: "live"
+                        }
                     }
 
-                    Column {
-                        width: parent.width - Theme.font.size.larger * 2 - Theme.spacing.small - (modelData.state === "running" ? liveChip.width + Theme.spacing.small : 0)
-                        spacing: 0
+                    Row {
+                        width: parent.width
+                        spacing: Theme.spacing.smaller
 
-                        UiText {
-                            width: parent.width
-                            text: root.basename(modelData.output)
-                            elide: Text.ElideMiddle
-                            wrapMode: Text.NoWrap
+                        UiButton {
+                            variant: jobCol.isArmed ? "primary" : "secondary"
+                            glyph: "player-play"
+                            visible: jobCol.isQueued
+                            enabled: !root.busy && !root.binaryMissing
+                            text: jobCol.isArmed ? i18n.tr("Confirm run") : i18n.tr("Run")
+                            tooltipText: jobCol.isArmed ? i18n.tr("Confirm running this queued job") : i18n.tr("Arm job to run")
+                            accessibleName: jobCol.isArmed ? i18n.tr("Confirm run for %1").arg(root.basename(modelData.output)) : i18n.tr("Run %1").arg(root.basename(modelData.output))
+                            onClicked: root.runJob(modelData.id)
                         }
+
+                        UiButton {
+                            variant: "quiet"
+                            glyph: "x"
+                            visible: jobCol.isQueued
+                            enabled: !root.busy && !root.binaryMissing
+                            text: i18n.tr("Cancel")
+                            tooltipText: i18n.tr("Cancel queued job")
+                            accessibleName: i18n.tr("Cancel %1").arg(root.basename(modelData.output))
+                            onClicked: root.cancelJob(modelData.id)
+                        }
+
+                        UiButton {
+                            variant: jobCol.logOpen ? "secondary" : "quiet"
+                            glyph: "file-text"
+                            enabled: !root.binaryMissing
+                            text: i18n.tr("Log")
+                            tooltipText: jobCol.logOpen ? i18n.tr("Hide job log") : i18n.tr("View job log")
+                            accessibleName: jobCol.logOpen ? i18n.tr("Hide log for %1").arg(root.basename(modelData.output)) : i18n.tr("View log for %1").arg(root.basename(modelData.output))
+                            onClicked: root.toggleJobLog(modelData.id)
+                        }
+                    }
+
+                    UiWell {
+                        visible: jobCol.logOpen
+                        width: parent.width
 
                         UiText {
                             width: parent.width
                             role: "caption"
-                            text: (root.showAdapter ? modelData.adapter + " · " : "") + root.stateName(modelData.state)
-                            elide: Text.ElideRight
-                            wrapMode: Text.NoWrap
+                            font.family: Theme.font.family.mono
+                            wrapMode: Text.Wrap
+                            text: root.logLoading ? i18n.tr("Loading log…") : root.jobLogText
                         }
-                    }
-
-                    // On-air chip only while a job is really running.
-                    UiChip {
-                        id: liveChip
-
-                        visible: modelData.state === "running"
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: i18n.tr("running")
-                        tone: "live"
                     }
                 }
             }

@@ -66,8 +66,8 @@
     },
     "hornero-pomodoro": {
       "program:horneroctl": {
-        "en": "Optionally runs horneroctl experience set to switch the experience mode when a focus session starts or ends. Off unless you turn the hook on.",
-        "es": "Opcionalmente ejecuta horneroctl experience set para cambiar el modo de experiencia al empezar o terminar una sesión. Apagado salvo que actives el enganche."
+        "en": "Optionally runs horneroctl mode set to switch the experience mode when a focus session starts or ends. Off unless you toggle Focus mode while running.",
+        "es": "Opcionalmente ejecuta horneroctl mode set para cambiar el modo de experiencia al empezar o terminar una sesión. Apagado salvo que actives el modo Focus al iniciar."
       }
     },
     "hornero-port-watch": {
@@ -78,14 +78,14 @@
     },
     "hornero-studio-audio": {
       "program:horneroctl": {
-        "en": "Reads the Studio audio mode with horneroctl studio mode, and toggles Temporary Performance (performance --yes / restore) when triggered from the quick-setting tile.",
-        "es": "Lee el modo de audio de Studio con horneroctl studio mode y alterna Rendimiento temporal (performance --yes / restore) cuando se activa desde el mosaico rápido."
+        "en": "Reads and switches Studio audio mode (Balanced, Low Latency, Advanced) and Temporary Performance via horneroctl studio mode across the bar popover, dashboard card, and quick-setting tile.",
+        "es": "Lee y cambia el modo de audio de Studio (Equilibrado, Baja latencia, Avanzado) y el Rendimiento temporal mediante horneroctl studio mode desde el panel de la barra, el tablero y el mosaico rápido."
       }
     },
     "hornero-studio-jobs": {
       "program:horneroctl": {
-        "en": "Lists Studio jobs with horneroctl studio jobs list (read-only).",
-        "es": "Lista los trabajos de Studio con horneroctl studio jobs list (solo lectura)."
+        "en": "Lists Studio jobs, opens redacted job logs, cancels queued jobs, and executes armed queued jobs with horneroctl studio jobs.",
+        "es": "Lista los trabajos de Studio, abre registros redactados, cancela trabajos en cola y ejecuta trabajos preparados con horneroctl studio jobs."
       }
     },
     "hornero-github-stats": {
