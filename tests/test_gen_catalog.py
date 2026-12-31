@@ -195,6 +195,53 @@ class StoreFieldsTest(unittest.TestCase):
         self.assertEqual(self.by_id["hornero-tailscale"]["category"], "system")
         self.assertEqual(self.by_id["hornero-elsewhen"]["category"], "productivity")
 
+    def test_desktop_widgets_summary_for_pluginkit8_and_backwards_compat(self):
+        manifest_pk8 = {
+            "contributes": {
+                "desktopWidgets": [
+                    {
+                        "id": "clock",
+                        "title": "World Clock",
+                        "entrypoint": "Clock.qml",
+                        "glyph": "clock",
+                        "width": 360,
+                        "height": 200,
+                        "instances": True,
+                        "variants": [{"id": "compact", "label": "Compact"}],
+                    },
+                    {
+                        "id": "mini",
+                        "title": "Mini",
+                        "entrypoint": "Mini.qml",
+                    },
+                ]
+            }
+        }
+        self.assertEqual(
+            gen_catalog.desktop_widgets_summary(manifest_pk8),
+            [
+                {
+                    "id": "clock",
+                    "title": "World Clock",
+                    "glyph": "clock",
+                    "width": 360,
+                    "height": 200,
+                    "instances": True,
+                },
+                {
+                    "id": "mini",
+                    "title": "Mini",
+                    "glyph": "",
+                    "width": 320,
+                    "height": 240,
+                    "instances": False,
+                },
+            ],
+        )
+        self.assertEqual(gen_catalog.desktop_widgets_summary({}), [])
+        for entry in self.built["plugins"]:
+            self.assertNotIn("desktopWidgets", entry)
+
 
 if __name__ == "__main__":
     unittest.main()

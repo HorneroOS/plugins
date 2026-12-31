@@ -305,7 +305,7 @@ class ContractTest(unittest.TestCase):
             self.assertTrue(any(f"hornero-bad{index}" in e or "settings" in e for e in errors), (settings, errors))
 
     def test_pluginkit_field_is_bounded_and_instances_need_level_4(self):
-        for value in (2, 8, True, "4"):
+        for value in (2, 9, True, "4"):
             errors = self.errors_for(pid="hornero-level", pluginKit=value)
             self.assertTrue(any("pluginKit must be an integer" in e for e in errors), (value, errors))
             for stale in self.root.glob("plugins/hornero-level"):
@@ -680,7 +680,7 @@ class SecurityBypassVectorTest(unittest.TestCase):
                 self.assertTrue(any("forbidden" in e.lower() for e in errors), f"expected forbidden rejection for {cmd}, got: {errors}")
 
     def test_instances_true_allowed_on_pluginkit_5_6_and_7(self):
-        for pk in (4, 5, 6, 7):
+        for pk in (4, 5, 6, 7, 8):
             with self.subTest(pluginKit=pk), tempfile.TemporaryDirectory() as tmp:
                 manifest = self._base_manifest(
                     plugin_kit=pk,
@@ -690,6 +690,179 @@ class SecurityBypassVectorTest(unittest.TestCase):
                 pdir = self._write_plugin(Path(tmp), "hornero-sec-test", manifest, {"Main.qml": "import QtQuick\nItem {}\n"})
                 errors, _, _ = vp.validate_plugin_dir(pdir)
                 self.assertFalse(any("instances" in e for e in errors), f"unexpected instances error for pluginKit {pk}: {errors}")
+
+
+class PluginKit8MultiWidgetTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _make_pack(self, pid="hornero-pack", plugin_kit=8, widgets=None, qmls=None, extra_manifest=None):
+        pdir = self.root / "plugins" / pid
+        pdir.mkdir(parents=True, exist_ok=True)
+        if widgets is None:
+            widgets = [
+                {
+                    "id": "clock",
+                    "title": "World Clock",
+                    "entrypoint": "Clock.qml",
+                    "description": "Compact timezone clock",
+                    "glyph": "clock",
+                    "width": 320,
+                    "height": 180,
+                    "minWidth": 160,
+                    "minHeight": 96,
+                    "resizable": True,
+                    "anchor": "top-right",
+                    "instances": True,
+                    "defaultEnabled": True,
+                    "variants": [
+                        {"id": "compact", "label": "Compact", "width": 220, "height": 120},
+                        {"id": "wide", "label": "Wide", "width": 440, "height": 160},
+                    ],
+                },
+                {
+                    "id": "agenda-mini",
+                    "title": "Agenda Mini",
+                    "entrypoint": "Agenda.qml",
+                },
+            ]
+        if qmls is None:
+            qmls = {
+                "Main.qml": "import QtQuick\nItem {}\n",
+                "Clock.qml": (
+                    "import QtQuick\nimport Hornero.PluginKit\n"
+                    'Item { id: root; property string hostInstanceId: ""; '
+                    'Settings { pluginId: "hornero-pack"; instanceId: root.hostInstanceId } }\n'
+                ),
+                "Agenda.qml": "import QtQuick\nItem {}\n",
+            }
+        files = sorted(["README.md", "LICENSE", *qmls.keys()])
+        manifest = {
+            "schemaVersion": 3,
+            "id": pid,
+            "name": "Hornero Pack",
+            "version": "1.0.0",
+            "description": "Multi-widget desktop pack.",
+            "author": "HorneroOS contributors",
+            "license": "MIT",
+            "entrypoint": "Main.qml",
+            "placement": "background",
+            "files": files,
+            "capabilities": {"processCommands": [], "networkHosts": [], "settings": {}},
+            "contributes": {"desktopWidgets": widgets},
+        }
+        if plugin_kit is not None:
+            manifest["pluginKit"] = plugin_kit
+        if extra_manifest:
+            manifest.update(extra_manifest)
+        (pdir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        (pdir / "README.md").write_text("# Pack\n", encoding="utf-8")
+        (pdir / "LICENSE").write_text("MIT\n", encoding="utf-8")
+        for rel, content in qmls.items():
+            target = pdir / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+        return pdir, manifest
+
+    def test_valid_pluginkit8_multi_widget_manifest(self):
+        pdir, manifest = self._make_pack()
+        errors, _, _ = vp.validate_plugin_dir(pdir)
+        self.assertEqual(errors, [], errors)
+        schema_path = Path(__file__).resolve().parent.parent / "schema" / "plugin-manifest.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        import jsonschema
+        jsonschema.validate(manifest, schema)
+
+    def test_desktop_widgets_require_pluginkit_8(self):
+        for pk in (None, 3, 7):
+            with self.subTest(pluginKit=pk):
+                pdir, manifest = self._make_pack(pid=f"hornero-pk-{pk}", plugin_kit=pk)
+                errors, _, _ = vp.validate_plugin_dir(pdir)
+                self.assertTrue(any('contributes.desktopWidgets needs PluginKit 8' in e for e in errors), errors)
+                schema_path = Path(__file__).resolve().parent.parent / "schema" / "plugin-manifest.schema.json"
+                schema = json.loads(schema_path.read_text(encoding="utf-8"))
+                import jsonschema
+                with self.assertRaises(jsonschema.ValidationError):
+                    jsonschema.validate(manifest, schema)
+
+    def test_duplicate_widget_ids_are_rejected(self):
+        widgets = [
+            {"id": "clock", "title": "Clock A", "entrypoint": "Clock.qml"},
+            {"id": "clock", "title": "Clock B", "entrypoint": "Agenda.qml"},
+        ]
+        pdir, _ = self._make_pack(widgets=widgets, qmls={
+            "Main.qml": "import QtQuick\nItem {}\n",
+            "Clock.qml": "import QtQuick\nItem {}\n",
+            "Agenda.qml": "import QtQuick\nItem {}\n",
+        })
+        errors, _, _ = vp.validate_plugin_dir(pdir)
+        self.assertTrue(any("contributes.desktopWidgets[1].id must be unique" in e for e in errors), errors)
+
+    def test_instances_true_requires_host_instance_id_and_settings_binding(self):
+        widgets = [{"id": "clock", "title": "Clock", "entrypoint": "Clock.qml", "instances": True}]
+        for label, qml in (
+            ("missing both", "import QtQuick\nItem {}\n"),
+            ("missing instanceId binding", 'import QtQuick\nItem { property string hostInstanceId: "" }\n'),
+        ):
+            with self.subTest(case=label):
+                pdir, _ = self._make_pack(
+                    pid="hornero-inst-bad",
+                    widgets=widgets,
+                    qmls={"Main.qml": "import QtQuick\nItem {}\n", "Clock.qml": qml},
+                )
+                errors, _, _ = vp.validate_plugin_dir(pdir)
+                self.assertTrue(any("contributes.desktopWidgets[0].instances is true" in e for e in errors), errors)
+
+    def test_widget_entrypoint_geometry_variants_and_glyph_validation(self):
+        widgets = [
+            {
+                "id": "bad_widget",
+                "title": "Bad Widget",
+                "entrypoint": "Missing.qml",
+                "glyph": "not-a-glyph",
+                "width": 200,
+                "minWidth": 300,
+                "anchor": "nowhere",
+                "variants": [
+                    {"id": "v1", "label": "V1", "width": 50},
+                    {"id": "v1", "label": "V2"},
+                ],
+            }
+        ]
+        pdir, _ = self._make_pack(
+            widgets=widgets,
+            qmls={"Main.qml": "import QtQuick\nItem {}\n"},
+        )
+        errors, _, _ = vp.validate_plugin_dir(pdir)
+        self.assertTrue(any("entrypoint must be listed in files" in e for e in errors), errors)
+        self.assertTrue(any("Hornero Glyph" in e for e in errors), errors)
+        self.assertTrue(any("minWidth must not exceed" in e for e in errors), errors)
+        self.assertTrue(any("anchor must be one of" in e for e in errors), errors)
+        self.assertTrue(any("variants[0].width must be an integer between 80 and 1600" in e for e in errors), errors)
+        self.assertTrue(any("variants[1].id must be unique" in e for e in errors), errors)
+
+    def test_backwards_compatibility_with_surfaces_desktop(self):
+        pdir = make_plugin(
+            self.root,
+            placement="desktop",
+            surfaces={
+                "desktop": {
+                    "entrypoint": "Main.qml",
+                    "width": 400,
+                    "height": 260,
+                    "minWidth": 200,
+                    "minHeight": 150,
+                    "resizable": True,
+                    "anchor": "bottom-right",
+                }
+            },
+        )
+        errors, _, _ = vp.validate_plugin_dir(pdir)
+        self.assertEqual(errors, [], errors)
 
 
 if __name__ == "__main__":

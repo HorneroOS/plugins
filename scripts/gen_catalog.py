@@ -171,6 +171,28 @@ def catalogue_screenshots(plugin_id: str, name: str) -> list:
     return shots
 
 
+def desktop_widgets_summary(manifest: dict) -> list[dict]:
+    """Compact PluginKit 8 desktopWidgets metadata summary for catalog discovery."""
+    contributes = manifest.get("contributes")
+    if not isinstance(contributes, dict):
+        return []
+    widgets = contributes.get("desktopWidgets")
+    if not isinstance(widgets, list):
+        return []
+    return [
+        {
+            "id": widget["id"],
+            "title": widget["title"],
+            "glyph": widget.get("glyph", ""),
+            "width": widget.get("width", 320),
+            "height": widget.get("height", 240),
+            "instances": bool(widget.get("instances", False)),
+        }
+        for widget in widgets
+        if isinstance(widget, dict) and "id" in widget and "title" in widget
+    ]
+
+
 def build() -> dict:
     notes = load_permission_notes()
     known = {p.name for p in PLUGINS.iterdir() if p.is_dir()}
@@ -202,6 +224,9 @@ def build() -> dict:
         # a registry can hide what a given Shell cannot run.
         if manifest.get("pluginKit", 3) != 3:
             entry["pluginKit"] = manifest["pluginKit"]
+        widgets = desktop_widgets_summary(manifest)
+        if widgets:
+            entry["desktopWidgets"] = widgets
         if isinstance(manifest.get("marketplace"), dict):
             entry["marketplace"] = manifest["marketplace"]
         shots = catalogue_screenshots(manifest["id"], manifest["name"])
