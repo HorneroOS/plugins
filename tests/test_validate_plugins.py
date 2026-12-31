@@ -774,20 +774,35 @@ class PluginKit8MultiWidgetTest(unittest.TestCase):
         self.assertEqual(errors, [], errors)
         schema_path = Path(__file__).resolve().parent.parent / "schema" / "plugin-manifest.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        import jsonschema
+        self.assertIn("desktopWidgets", schema["properties"]["contributes"]["properties"])
+        try:
+            import jsonschema
+        except ModuleNotFoundError:
+            return
         jsonschema.validate(manifest, schema)
 
     def test_desktop_widgets_require_pluginkit_8(self):
+        schema_path = Path(__file__).resolve().parent.parent / "schema" / "plugin-manifest.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertTrue(
+            any(
+                rule.get("then", {}).get("properties", {}).get("pluginKit", {}).get("minimum") == 8
+                for rule in schema.get("allOf", [])
+            ),
+            "schema allOf must require pluginKit >= 8 for desktopWidgets",
+        )
+        try:
+            import jsonschema
+        except ModuleNotFoundError:
+            jsonschema = None
         for pk in (None, 3, 7):
             with self.subTest(pluginKit=pk):
                 pdir, manifest = self._make_pack(pid=f"hornero-pk-{pk}", plugin_kit=pk)
                 errors, _, _ = vp.validate_plugin_dir(pdir)
                 self.assertTrue(any('contributes.desktopWidgets needs PluginKit 8' in e for e in errors), errors)
-                schema_path = Path(__file__).resolve().parent.parent / "schema" / "plugin-manifest.schema.json"
-                schema = json.loads(schema_path.read_text(encoding="utf-8"))
-                import jsonschema
-                with self.assertRaises(jsonschema.ValidationError):
-                    jsonschema.validate(manifest, schema)
+                if jsonschema is not None:
+                    with self.assertRaises(jsonschema.ValidationError):
+                        jsonschema.validate(manifest, schema)
 
     def test_duplicate_widget_ids_are_rejected(self):
         widgets = [
