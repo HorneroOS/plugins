@@ -1,5 +1,7 @@
 {
   "Tailscale": "Tailscale",
+  "Tailnet Peers": "Pares de Tailnet",
+  "Tailnet Status": "Estado de Tailnet",
   "Connected": "Conectado",
   "Disconnected": "Desconectado",
   "Stopped": "Detenido",
@@ -16,6 +18,7 @@
   "This device": "Este dispositivo",
   "Exit node": "Nodo de salida",
   "None": "Ninguno",
+  "No online peers.": "Sin pares en línea.",
   "Peers online": "Pares en línea",
   "%1 of %2": "%1 de %2",
   "Exit": "Salida",

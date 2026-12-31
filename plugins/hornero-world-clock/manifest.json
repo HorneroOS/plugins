@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-world-clock",
   "name": "Hornero World Clock",
-  "version": "3.2.4",
+  "version": "3.3.0",
   "description": "Dashboard card with local, UTC and three selectable cities. Pure-JS rule-based offsets (fixed, EU, US and southern DST rules) labelled per row; no processes or network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -32,6 +32,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.3.0",
+        "notes": "Upgrade to PluginKit 8: add multi-instance cityClock and worldBoard desktop widgets."
+      },
       {
         "version": "3.2.4",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -75,7 +79,9 @@
     "Bar.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/CityClock.qml",
+    "widgets/WorldBoard.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -181,14 +187,69 @@
         "type": "boolean",
         "default": false,
         "description": "Bar indicator: show seconds in the local and second-zone times."
+      },
+      "widgetCity": {
+        "type": "enum",
+        "default": "buenos-aires",
+        "options": [
+          "utc",
+          "buenos-aires",
+          "new-york",
+          "chicago",
+          "los-angeles",
+          "london",
+          "madrid",
+          "berlin",
+          "new-delhi",
+          "tokyo",
+          "sydney",
+          "auckland"
+        ],
+        "hidden": true,
+        "description": "Selected city for a pinned City Clock widget instance."
       }
     },
     "providers": [
       "time"
     ]
   },
+  "pluginKit": 8,
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "cityClock",
+        "title": "City Clock",
+        "entrypoint": "widgets/CityClock.qml",
+        "description": "Pin an individual city clock with DST awareness and relative day offset.",
+        "glyph": "clock",
+        "width": 240,
+        "height": 150,
+        "minWidth": 160,
+        "minHeight": 110,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false
+      },
+      {
+        "id": "worldBoard",
+        "title": "World Clock Board",
+        "entrypoint": "widgets/WorldBoard.qml",
+        "description": "Scrollable multi-city board showing local, UTC, and configured world cities.",
+        "glyph": "world",
+        "width": 320,
+        "height": 260,
+        "minWidth": 200,
+        "minHeight": 150,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": false,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtfUtisfsnP8AOD3I0i+lPAd6KHnuo16vRFe8cgiHmQjVINakDETwhnnp3SUQ1z7Z5zyiy015okPEUFcrc4r70w0="
+    "signature": "RWQnjLS/B6bXtQ1sQVbOw7Xi1aeV49ZG1fS+srK/aIuC4lFIFof1mdPZnIb/Yptx8lZPHY2eB7OympFqED8wNS2RRRyBFbCKJAU="
   }
 }

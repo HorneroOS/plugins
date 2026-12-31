@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 5,
+  "pluginKit": 8,
   "id": "hornero-ai-usage",
   "name": "Hornero AI Usage",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -25,6 +25,64 @@
         "title": "Agents",
         "glyph": "robot"
       }
+    ],
+    "desktopWidgets": [
+      {
+        "id": "quotaMeter",
+        "title": "Quota Meter",
+        "entrypoint": "widgets/QuotaMeter.qml",
+        "description": "Tightest verified AI quota meter, reset countdown, and live Veasel daemon status.",
+        "glyph": "gauge",
+        "width": 300,
+        "height": 170,
+        "minWidth": 200,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 220,
+            "height": 130
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 170
+          }
+        ]
+      },
+      {
+        "id": "agentActivity",
+        "title": "Agent Activity",
+        "entrypoint": "widgets/AgentActivity.qml",
+        "description": "Scrollable breakdown of discovered coding agents, quotas, and local token activity.",
+        "glyph": "robot",
+        "width": 360,
+        "height": 280,
+        "minWidth": 240,
+        "minHeight": 160,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 260,
+            "height": 220
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 440,
+            "height": 320
+          }
+        ]
+      }
     ]
   },
   "translations": {
@@ -40,6 +98,8 @@
     "Agents.qml",
     "UsageData.qml",
     "UsageStore.js",
+    "widgets/QuotaMeter.qml",
+    "widgets/AgentActivity.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -86,6 +146,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "4.4.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Quota Meter and Agent Activity widgets."
+      },
       {
         "version": "4.3.0",
         "notes": "Native live Veasel integration on 127.0.0.1:4097: live Online/Offline status, reported token usage, and pending-approval indicator in Bar and Agents surfaces."
@@ -154,6 +218,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtTR2VrvTrpcjQOlUnzoT+GRIcB4HbBNuI7PzJA6Ty8OGy/kfSiH3/hRuhPNUU559De/ahFblhQ6avgSkm9iJSgE="
+    "signature": "RWQnjLS/B6bXtZB/T0+MysnDOBp3CrYtFuU+rpkDdOclhWYVBR7SdqXZOETJwcs7wQq4KJTdA1nhnqX1i91J+EOg0LfiAF9tHQk="
   }
 }

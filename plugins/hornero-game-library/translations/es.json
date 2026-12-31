@@ -1,4 +1,5 @@
 {
+  "%1 games": "%1 juegos",
   "%1 installed locally (manifest scan cap reached) · on-demand scan only, no network.": "%1 instalados localmente (se alcanzó el límite de escaneo de manifiestos) · escaneo solo a pedido, sin red.",
   "%1 installed locally · on-demand scan only, no network.": "%1 instalados localmente · escaneo solo a pedido, sin red.",
   "All": "Todos",
@@ -14,6 +15,7 @@
   "Launch %1 via %2": "Iniciar %1 con %2",
   "No installed games match your filter.": "Ningún juego instalado coincide con tu filtro.",
   "No local games found. Install games via Steam, Heroic, Lutris, or Epic Games Launcher, then refresh.": "No se encontraron juegos locales. Instalá juegos con Steam, Heroic, Lutris o Epic Games Launcher y actualizá.",
+  "Quick Launch": "Lanzamiento rápido",
   "Read-only": "Solo lectura",
   "Reads local Steam, Heroic, Lutris, and Epic files on demand only.": "Lee archivos locales de Steam, Heroic, Lutris y Epic solo a pedido.",
   "Rescan game library": "Volver a escanear biblioteca",

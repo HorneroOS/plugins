@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-quick-notes",
   "name": "Hornero Quick Notes",
-  "version": "3.0.4",
+  "version": "3.1.0",
   "description": "Dashboard card with one persistent note saved through PluginKit Settings. Debounced autosave, Ctrl+S, flush on unload, clear confirmation, no processes or network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -21,6 +21,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Upgrade to PluginKit 8: add resizable, multi-instance stickyNote desktop widget."
+      },
       {
         "version": "3.0.4",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -55,7 +59,8 @@
     "Main.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/StickyNote.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -78,11 +83,50 @@
         "type": "boolean",
         "default": true,
         "description": "Show the character/word count line (shown in 1.x)."
+      },
+      "noteTitle": {
+        "type": "string",
+        "default": "",
+        "maxLength": 80,
+        "hidden": true,
+        "description": "Per-instance sticky note title."
+      },
+      "noteTone": {
+        "type": "enum",
+        "default": "signal",
+        "options": [
+          "signal",
+          "cue",
+          "phosphor",
+          "neutral"
+        ],
+        "hidden": true,
+        "description": "Per-instance sticky note accent tone."
       }
     }
   },
+  "pluginKit": 8,
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "stickyNote",
+        "title": "Sticky Note",
+        "entrypoint": "widgets/StickyNote.qml",
+        "description": "Resizable sticky note with per-instance title, note text, and accent tone.",
+        "glyph": "pencil",
+        "width": 260,
+        "height": 240,
+        "minWidth": 160,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtdvM/yneljAwPwCoXsP16MR6sOzP1fyUowXrSDpXvs7weJhnJJKEe/IxWUQimpCg5HeNnITUMXpR1/XcnajGdQE="
+    "signature": "RWQnjLS/B6bXtdMcpGvUQJzpF8WufAMIHRDsGGTzxa3pKCHuH7XVAt0I9L9HvzvLnmrNoaeGAjLbfyNO2xuk1DGd4LZLRO1JjwE="
   }
 }

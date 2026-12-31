@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 7,
+  "pluginKit": 8,
   "id": "hornero-weather",
   "name": "Hornero Weather",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Dashboard card and contextual bar indicator complementing native Weather with inline location entry, °C/°F unit toggle, refresh, configurable density, wind-threshold alert and forecast detail.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -32,6 +32,10 @@
       "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.3.0",
+        "notes": "Upgrade to PluginKit 8: add currentConditions, forecastStrip, and daylightArc desktop widgets."
+      },
       {
         "version": "3.2.0",
         "notes": "Upgrade to PluginKit 7: add inline location UiTextField + Apply, °C / °F UiSegmentedControl, and Refresh button in both Bar popover and Dashboard card."
@@ -83,7 +87,10 @@
     "Bar.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/CurrentConditions.qml",
+    "widgets/ForecastStrip.qml",
+    "widgets/DaylightArc.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -148,8 +155,57 @@
       "weather"
     ]
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "currentConditions",
+        "title": "Current Weather",
+        "entrypoint": "widgets/CurrentConditions.qml",
+        "description": "Current temperature, conditions, humidity, wind, and quick unit/refresh controls.",
+        "glyph": "cloud",
+        "width": 260,
+        "height": 200,
+        "minWidth": 160,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "top-left",
+        "instances": false,
+        "defaultEnabled": false
+      },
+      {
+        "id": "forecastStrip",
+        "title": "Forecast Strip",
+        "entrypoint": "widgets/ForecastStrip.qml",
+        "description": "Multi-day weather forecast strip adapting horizontally or vertically to widget size.",
+        "glyph": "calendar",
+        "width": 340,
+        "height": 140,
+        "minWidth": 160,
+        "minHeight": 110,
+        "resizable": true,
+        "anchor": "top-left",
+        "instances": false,
+        "defaultEnabled": false
+      },
+      {
+        "id": "daylightArc",
+        "title": "Daylight Arc",
+        "entrypoint": "widgets/DaylightArc.qml",
+        "description": "Sunrise, sunset, day length, and visual daylight progress arc.",
+        "glyph": "sunset",
+        "width": 260,
+        "height": 180,
+        "minWidth": 160,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "top-left",
+        "instances": false,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtYVxTkabO4Hq86BAvbEUk2VuMa29EwJfcBrdQsZZWlAf5B4Dk/V5/DfgEicCglnFpz6v29lxi75KNoijkzSXsg8="
+    "signature": "RWQnjLS/B6bXtQRhqsr7KtZ41tzEc/KOkP2fljS2eOmnG2fQTXWBxwVITcWrhKuUVF0YlbmU+CkLG0BmLlOJzA2XmaPIWhu0lwg="
   }
 }

@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-studio-jobs",
   "name": "Hornero Studio Jobs",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Render and export job monitor and controller for HorneroOS Studio: lists queued, running, finished and interrupted jobs with inline log inspection, cancellation, and two-step confirmed execution.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -10,6 +11,7 @@
   "entrypoint": "Main.qml",
   "files": [
     "Main.qml",
+    "widgets/JobsQueue.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -47,11 +49,33 @@
     }
   },
   "placement": "dashboard",
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "jobsQueue",
+        "title": "Studio Jobs",
+        "entrypoint": "widgets/JobsQueue.qml",
+        "description": "Scrollable queue of active and recent Studio render and export jobs.",
+        "glyph": "movie",
+        "width": 340,
+        "height": 240,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "defaultEnabled": false
+      }
+    ]
+  },
   "marketplace": {
     "compatibility": {
       "minShellVersion": "1.2.72"
     },
     "changelog": [
+      {
+        "version": "2.3.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with scrollable Jobs Queue widget."
+      },
       {
         "version": "2.2.0",
         "notes": "Add per-job Log viewer, Cancel action for queued jobs, two-step armed Run -> Confirm run execution, and compact Refresh button."
@@ -99,6 +123,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtZGGDbBCKIFXVhAoOZRabbc5Flbz0f8/rdu41pSx97GkkvdpGbPjJJ0Fu3jdzX9jZvd8Lrnc6QpifZkfWqQgrwE="
+    "signature": "RWQnjLS/B6bXtVucP2Fhtj3cViChKtzAXFoBPPTTewo+IdYonGvAVrXZCrPb00KqrB+jiB+cEmUCa1xb8s8DWu8a1kQkDn6hSwU="
   }
 }

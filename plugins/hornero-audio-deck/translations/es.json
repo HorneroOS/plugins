@@ -1,14 +1,21 @@
 {
+  "%1 BANDS": "%1 BANDAS",
   "Audio Deck": "Audio Deck",
-  "PLAYING": "REPRODUCIENDO",
-  "PAUSED": "EN PAUSA",
+  "MUTED": "SILENCIADO",
+  "Muted": "Silenciado",
   "NO PLAYER": "SIN REPRODUCTOR",
+  "No output device is available.": "No hay un dispositivo de salida disponible.",
+  "Nothing playing": "Nada en reproducción",
+  "Now Playing": "Reproduciendo ahora",
+  "OUT": "SALIDA",
+  "Output": "Salida",
+  "Output Level": "Nivel de salida",
+  "PAUSED": "EN PAUSA",
+  "PLAYING": "REPRODUCIENDO",
+  "Player": "Reproductor",
   "SPECTRUM": "ESPECTRO",
   "SPECTRUM · %1 BANDS": "ESPECTRO · %1 BANDAS",
-  "No output device is available.": "No hay un dispositivo de salida disponible.",
+  "Spectrum Analyzer": "Analizador de espectro",
   "Spectrum band": "Banda del espectro",
-  "Nothing playing": "Nada en reproducción",
-  "OUT": "SALIDA",
-  "Muted": "Silenciado",
-  "Output": "Salida"
+  "Spectrum visualizer is disabled in Settings.": "El visualizador de espectro está desactivado en Ajustes."
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 4,
+  "pluginKit": 8,
   "id": "hornero-tailscale",
   "name": "Hornero Tailscale",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -32,6 +32,36 @@
         "glyph": "shield-lock",
         "kind": "toggle"
       }
+    ],
+    "desktopWidgets": [
+      {
+        "id": "tailnetStatus",
+        "title": "Tailnet Status",
+        "entrypoint": "widgets/TailnetStatus.qml",
+        "description": "Tailscale VPN connection state, tailnet IP, exit node, and connect/disconnect toggle.",
+        "glyph": "shield-lock",
+        "width": 300,
+        "height": 170,
+        "minWidth": 200,
+        "minHeight": 116,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false
+      },
+      {
+        "id": "peerRoster",
+        "title": "Tailnet Peers",
+        "entrypoint": "widgets/PeerRoster.qml",
+        "description": "Scrollable list of online Tailscale peers with IPs and exit-node badges.",
+        "glyph": "devices",
+        "width": 320,
+        "height": 240,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false
+      }
     ]
   },
   "translations": {
@@ -46,6 +76,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.2.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Tailnet Status and Tailnet Peers widgets."
+      },
       {
         "version": "1.1.4",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -81,6 +115,8 @@
     "Bar.qml",
     "Tile.qml",
     "TailscaleStore.js",
+    "widgets/TailnetStatus.qml",
+    "widgets/PeerRoster.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -114,6 +150,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtRHFe/zA7xcIlPAK7kWJjI6hL16mdQm6IBDztC1J5nvd7kaR0iUewAWCHb+t1aJRg+P38T3vZMO9dpPi2StnYAw="
+    "signature": "RWQnjLS/B6bXtcAR0u6Oyxw+CPo0QBl3uCuLwmk0AAZ12NHjajm+5o2zZhdkd7XF1KE8oapfz4fkcJAiCMK8Bm05sJSkfJl8AQg="
   }
 }

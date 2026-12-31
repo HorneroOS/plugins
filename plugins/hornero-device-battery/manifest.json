@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-device-battery",
   "name": "Hornero Device Battery",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -24,6 +25,78 @@
       "anchor": "bottom-left"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "deviceList",
+        "title": "Device Batteries",
+        "entrypoint": "widgets/DeviceList.qml",
+        "description": "Scrollable peripheral battery list with charge meters, state chips, and models.",
+        "glyph": "devices",
+        "width": 360,
+        "height": 280,
+        "minWidth": 220,
+        "minHeight": 130,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 240,
+            "height": 190
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 360,
+            "height": 280
+          },
+          {
+            "id": "tall",
+            "label": "Tall",
+            "width": 360,
+            "height": 400
+          }
+        ]
+      },
+      {
+        "id": "compactStrip",
+        "title": "Battery Strip",
+        "entrypoint": "widgets/CompactStrip.qml",
+        "description": "Compact horizontal strip of wireless peripheral charge badges.",
+        "glyph": "battery-3",
+        "width": 340,
+        "height": 120,
+        "minWidth": 180,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 200,
+            "height": 100
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 340,
+            "height": 120
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 480,
+            "height": 120
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -36,6 +109,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: deviceList and compactStrip."
+      },
       {
         "version": "1.0.6",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -68,6 +145,10 @@
   },
   "files": [
     "Main.qml",
+    "DeviceBatteryStore.js",
+    "BatteryPoller.qml",
+    "widgets/DeviceList.qml",
+    "widgets/CompactStrip.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -115,6 +196,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtS+cTSmR7dBE3SFeMEczZdohnEC8+TtAFrKdIv8chQy8yCYTao4Ws5npJ0kxN0PZawYXoGbXOQ3JqoCsDE/DGgs="
+    "signature": "RWQnjLS/B6bXtcbG9YZHNgaf0M7Jx5TsKFPmYXsYu3AV2D8qgSSU/GFzQ/fNnldCUBnEEBkrc6is2r17Avz6NkYB2I++uDbY5w4="
   }
 }

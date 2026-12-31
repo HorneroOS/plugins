@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-agenda",
   "name": "Hornero Agenda",
-  "version": "3.0.5",
+  "version": "3.1.0",
   "description": "Desktop widget of date facts (day, ISO week, quarter, day of year, days remaining, year progress) and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (dates-only fallback when none are configured).",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -19,6 +20,72 @@
       "anchor": "top-left"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "yearProgress",
+        "title": "Year Progress",
+        "entrypoint": "widgets/YearProgress.qml",
+        "description": "ISO week, quarter, day of year, days remaining, and year partition bar.",
+        "glyph": "hourglass-high",
+        "width": 320,
+        "height": 220,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-left",
+        "defaultEnabled": true,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 230,
+            "height": 160
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 320,
+            "height": 220
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 400,
+            "height": 240
+          }
+        ]
+      },
+      {
+        "id": "dayFocus",
+        "title": "Day Focus",
+        "entrypoint": "widgets/DayFocus.qml",
+        "description": "Large day-of-month readout, weekday, month/year, and next shared event.",
+        "glyph": "sun",
+        "width": 280,
+        "height": 160,
+        "minWidth": 180,
+        "minHeight": 104,
+        "resizable": true,
+        "anchor": "top-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 190,
+            "height": 110
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 280,
+            "height": 160
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -31,6 +98,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: yearProgress and dayFocus."
+      },
       {
         "version": "3.0.5",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -75,6 +146,9 @@
   },
   "files": [
     "Main.qml",
+    "AgendaUtils.js",
+    "widgets/YearProgress.qml",
+    "widgets/DayFocus.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -105,6 +179,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtTXRSmjNfD92flT/AOuWc9zGzv17Apu6qiBpOQjP9OdaCKmVduUMIN49mxERMBnsdyqx2OxdPY00WO7/1GM6iQc="
+    "signature": "RWQnjLS/B6bXtT7Pilwg0klwp+FaxYMoGPTviDjU9KBU4UG6RbqHwXN+BjQ6z47UTX7mGwT3XzTqavHmMFYVrXS1WjOkDwG00Ag="
   }
 }

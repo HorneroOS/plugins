@@ -1,10 +1,13 @@
 {
   "A nearly full disk can block updates and caches; free space on the flagged disk.": "Un disco casi lleno puede bloquear actualizaciones y cachés; liberá espacio en el disco marcado.",
+  "Disk Mounts": "Puntos de montaje",
   "Disk Usage": "Uso de disco",
   "Disks": "Discos",
   "Free": "Libre",
   "Most full": "El más lleno",
+  "Mount %1 not reported.": "Montaje %1 no reportado.",
   "Nearly full": "Casi lleno",
   "No disks reported by the System service.": "El servicio del sistema no informó ningún disco.",
+  "Single Mount": "Montaje individual",
   "Unavailable": "No disponible"
 }

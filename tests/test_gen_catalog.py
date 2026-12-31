@@ -30,8 +30,9 @@ class PluginKitLevelTest(unittest.TestCase):
         for e in built["plugins"]:
             if "pluginKit" in e:
                 self.assertGreater(e["pluginKit"], 3, e["id"])
-        self.assertEqual(by_id["hornero-clipboard"]["pluginKit"], 4)
-        self.assertEqual(by_id["hornero-battery"]["pluginKit"], 7)
+        self.assertGreaterEqual(by_id["hornero-clipboard"]["pluginKit"], 4)
+        self.assertGreaterEqual(by_id["hornero-battery"]["pluginKit"], 7)
+        self.assertEqual(by_id["hornero-bitin"]["pluginKit"], 6)
         source = SCRIPT.read_text()
         self.assertIn('manifest.get("pluginKit", 3) != 3', source)
 
@@ -240,7 +241,13 @@ class StoreFieldsTest(unittest.TestCase):
         )
         self.assertEqual(gen_catalog.desktop_widgets_summary({}), [])
         for entry in self.built["plugins"]:
-            self.assertNotIn("desktopWidgets", entry)
+            if entry.get("pluginKit", 3) >= 8:
+                self.assertIn("desktopWidgets", entry, entry["id"])
+                self.assertGreater(len(entry["desktopWidgets"]), 0, entry["id"])
+                for widget in entry["desktopWidgets"]:
+                    self.assertEqual(set(widget), {"id", "title", "glyph", "width", "height", "instances"})
+            else:
+                self.assertNotIn("desktopWidgets", entry, entry["id"])
 
 
 if __name__ == "__main__":

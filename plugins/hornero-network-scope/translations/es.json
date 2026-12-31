@@ -1,12 +1,18 @@
 {
-  "Network Scope": "Osciloscopio de red",
-  "WI-FI": "WI-FI",
-  "WIRED": "CABLEADA",
-  "OFFLINE": "SIN CONEXIÓN",
+  "Collecting samples from the shared network provider.": "Recolectando muestras del proveedor compartido de red.",
   "DOWN": "BAJADA",
-  "UP": "SUBIDA",
+  "Down & Up Scope": "Osciloscopio de bajada y subida",
+  "Download sparkline": "Gráfico de bajada",
+  "Link": "Enlace",
+  "Link & Totals": "Enlace y totales",
   "Network": "Red",
+  "Network Scope": "Osciloscopio de red",
+  "OFFLINE": "SIN CONEXIÓN",
   "SESSION DOWN": "BAJADA (SESIÓN)",
   "SESSION UP": "SUBIDA (SESIÓN)",
-  "Collecting samples from the shared network provider.": "Recolectando muestras del proveedor compartido de red."
+  "Throughput": "Rendimiento",
+  "UP": "SUBIDA",
+  "Upload sparkline": "Gráfico de subida",
+  "WI-FI": "WI-FI",
+  "WIRED": "CABLEADA"
 }

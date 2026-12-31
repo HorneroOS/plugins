@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 7,
+  "pluginKit": 8,
   "id": "hornero-microphone",
   "name": "Hornero Microphone",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Compact bar indicator, details popover and dashboard card for microphone mute, input volume slider, and 1-click input device switching over the shared PluginKit Audio facade. Never records audio.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -17,6 +17,38 @@
       "category": "Audio"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "micControl",
+        "title": "Microphone",
+        "entrypoint": "widgets/MicControl.qml",
+        "description": "Microphone mute rocker, input level slider, and active input device label.",
+        "glyph": "microphone",
+        "width": 300,
+        "height": 140,
+        "minWidth": 200,
+        "minHeight": 104,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 220,
+            "height": 112
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 140
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -29,6 +61,10 @@
       "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Mic Control widget."
+      },
       {
         "version": "3.1.0",
         "notes": "Upgrade to PluginKit 7: add input volume UiSlider via Audio.setSourceVolume() and 1-click input device selector over Audio.sources and Audio.setInputDevice(), removing the shell settings redirect."
@@ -70,6 +106,7 @@
   "files": [
     "Main.qml",
     "Dashboard.qml",
+    "widgets/MicControl.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -95,6 +132,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtSEYbL4C3yUJ7udQDyy8cSyC2TFjPqyeOfluz9DDBnn2ylg4sTF88ytIW8CG0yBBJgjARYpcESYYLfDWnZB0FAA="
+    "signature": "RWQnjLS/B6bXtcbnilDaSPCpbaepmyti7lxN12Yl+RrqQNH8x45N6oCRruUONR5zz+oKCfIEQEVETUmPoMK+lpmSDilhLX59ZAk="
   }
 }

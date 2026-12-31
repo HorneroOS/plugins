@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-forge-board",
   "name": "Hornero Forge Board",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "CI and pull-request status for the GitHub repositories you name, through the gh CLI session you already signed in. Read-only; stores and sees no token.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -24,6 +25,80 @@
       "anchor": "top-right"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "ciRuns",
+        "title": "CI Runs",
+        "entrypoint": "widgets/CiRuns.qml",
+        "description": "Scrollable latest GitHub Actions workflow run status per configured repository.",
+        "glyph": "rocket",
+        "width": 360,
+        "height": 260,
+        "minWidth": 220,
+        "minHeight": 130,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 240,
+            "height": 180
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 360,
+            "height": 260
+          },
+          {
+            "id": "tall",
+            "label": "Tall",
+            "width": 360,
+            "height": 380
+          }
+        ]
+      },
+      {
+        "id": "pullRequests",
+        "title": "Pull Requests",
+        "entrypoint": "widgets/PullRequests.qml",
+        "description": "Scrollable open pull requests authored by you with review and check state.",
+        "glyph": "hierarchy-2",
+        "width": 380,
+        "height": 280,
+        "minWidth": 230,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 250,
+            "height": 190
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 380,
+            "height": 280
+          },
+          {
+            "id": "tall",
+            "label": "Tall",
+            "width": 380,
+            "height": 400
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -36,6 +111,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: ciRuns and pullRequests (multi-instance)."
+      },
       {
         "version": "1.0.7",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -72,6 +151,10 @@
   },
   "files": [
     "Main.qml",
+    "ForgeBoardStore.js",
+    "ForgePoller.qml",
+    "widgets/CiRuns.qml",
+    "widgets/PullRequests.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -120,6 +203,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtba+m217JuBttR1fmRG+ofkHianNmtUjc+2bGLnY8oXYKcBZ8RUaIxE9EQbGS+C7mxEUvxqnkthlQzwv8HnXzwc="
+    "signature": "RWQnjLS/B6bXtYuBFXVLqDgkmEIHqqFBE/d03YjpHd69Ky6wEj9JzhebyXaRgp4xuM5hnrtSMUZj9pbr05nb9WBeatGoZhoeEwg="
   }
 }

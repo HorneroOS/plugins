@@ -4,6 +4,7 @@
   "Agenda: %1": "Agenda: %1",
   "Dates-only view — no shared events configured.": "Vista solo de fechas — sin eventos compartidos configurados.",
   "Day": "Día",
+  "Day Focus": "Enfoque del día",
   "Days remaining in month": "Días restantes en el mes",
   "Days remaining in year": "Días restantes en el año",
   "Event": "Evento",
@@ -13,6 +14,7 @@
   "Quarter": "Trimestre",
   "UPCOMING EVENTS": "PRÓXIMOS EVENTOS",
   "Week": "Semana",
+  "Year Progress": "Progreso del año",
   "Year day": "Día del año",
   "Year progress": "Progreso del año"
 }

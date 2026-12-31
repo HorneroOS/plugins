@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-uptime",
   "name": "Hornero Uptime",
-  "version": "3.0.6",
+  "version": "3.1.0",
   "description": "Bar indicator plus popover and dashboard session detail (live uptime and derived boot time) over the shared PluginKit system provider. Zero subprocesses; unavailable state instead of a fabricated zero.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -16,6 +17,38 @@
       "category": "System"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "uptimeBadge",
+        "title": "Uptime Badge",
+        "entrypoint": "widgets/UptimeBadge.qml",
+        "description": "Compact uptime and derived boot-time readout over the shared system provider.",
+        "glyph": "clock",
+        "width": 240,
+        "height": 116,
+        "minWidth": 160,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "top-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 180,
+            "height": 96
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 300,
+            "height": 116
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -28,6 +61,10 @@
       "minShellVersion": "1.3.10"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Uptime Badge widget."
+      },
       {
         "version": "3.0.6",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -73,6 +110,7 @@
   "files": [
     "Main.qml",
     "Dashboard.qml",
+    "widgets/UptimeBadge.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -98,6 +136,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtX//xcamWfCLnvVPuDH3Np5qUs7VDTRBIRVBcC/OzDH8CWhdZNHqhxZqUmmWXYADn5RweA6KaODN8ystJMylswo="
+    "signature": "RWQnjLS/B6bXtQpWG78nnw0HFrNaSzB/ER1o4ND9paAjiil26ZKpGsXLQz/HSomZ6fr80HVgBih1U1EgtWT1Oe/f2MT4owxX5wI="
   }
 }

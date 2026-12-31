@@ -1,16 +1,18 @@
 {
-  "Emoji": "Emoji",
+  "Activities": "Actividades",
+  "Animals & nature": "Animales y naturaleza",
   "Copied %1": "Copiado %1",
   "Could not copy (install wl-clipboard)": "No se pudo copiar (instalá wl-clipboard)",
-  "Search emoji": "Buscar emoji",
-  "No emoji match that search": "Ningún emoji coincide con la búsqueda",
-  "Smileys & emotion": "Caritas y emociones",
-  "People & body": "Personas y cuerpo",
-  "Animals & nature": "Animales y naturaleza",
+  "Emoji": "Emoji",
+  "Emoji grid": "Grilla de emojis",
+  "Filter emoji by name or group": "Filtrar emojis por nombre o grupo",
+  "Flags": "Banderas",
   "Food & drink": "Comida y bebida",
-  "Travel & places": "Viajes y lugares",
-  "Activities": "Actividades",
+  "No emoji match that search": "Ningún emoji coincide con la búsqueda",
   "Objects": "Objetos",
+  "People & body": "Personas y cuerpo",
+  "Search emoji": "Buscar emoji",
+  "Smileys & emotion": "Caritas y emociones",
   "Symbols": "Símbolos",
-  "Flags": "Banderas"
+  "Travel & places": "Viajes y lugares"
 }

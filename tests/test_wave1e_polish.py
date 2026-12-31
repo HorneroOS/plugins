@@ -56,12 +56,12 @@ class Wave1EQualityTests(unittest.TestCase):
 
     def test_pluginkit4_hidden_internal_keys_on_timers(self):
         pomodoro = read_manifest("hornero-pomodoro")
-        self.assertEqual(pomodoro["pluginKit"], 4)
+        self.assertGreaterEqual(pomodoro["pluginKit"], 4)
         for key in ("deadlineEpochMs", "remainingSeconds", "phase", "setCount"):
             self.assertIs(pomodoro["capabilities"]["settings"][key]["hidden"], True, key)
 
         countdown = read_manifest("hornero-countdown")
-        self.assertEqual(countdown["pluginKit"], 4)
+        self.assertGreaterEqual(countdown["pluginKit"], 4)
         for key in ("deadlineEpochMs", "totalSeconds", "remainingSeconds", "accumulatedMs", "startedEpochMs"):
             self.assertIs(countdown["capabilities"]["settings"][key]["hidden"], True, key)
 

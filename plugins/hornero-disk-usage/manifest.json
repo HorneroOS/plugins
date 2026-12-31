@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-disk-usage",
   "name": "Hornero Disk Usage",
-  "version": "3.0.4",
+  "version": "3.1.0",
   "description": "Every physical disk as a partition bar with a dimension line, free space and a near-full flag from the shared system provider. Read-only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -16,6 +17,53 @@
       "category": "System"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "mountsList",
+        "title": "Disk Mounts",
+        "entrypoint": "widgets/MountsList.qml",
+        "description": "Scrollable list of mounted partitions with used and free space.",
+        "glyph": "server",
+        "width": 340,
+        "height": 240,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": false
+      },
+      {
+        "id": "singleMount",
+        "title": "Single Mount",
+        "entrypoint": "widgets/SingleMount.qml",
+        "description": "Pinned mount point monitor with partition bar and free space.",
+        "glyph": "folder",
+        "width": 260,
+        "height": 140,
+        "minWidth": 180,
+        "minHeight": 100,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "instances": true,
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 200,
+            "height": 110
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 260,
+            "height": 140
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -28,6 +76,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Disk Mounts and multi-instance Single Mount widgets."
+      },
       {
         "version": "3.0.4",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -60,6 +112,8 @@
   },
   "files": [
     "Main.qml",
+    "widgets/MountsList.qml",
+    "widgets/SingleMount.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -79,6 +133,12 @@
         "type": "boolean",
         "default": true,
         "description": "Show free space under each disk (additive in 2.0) and the nearly-full hint."
+      },
+      "pinnedMount": {
+        "type": "string",
+        "default": "/",
+        "maxLength": 128,
+        "description": "Mount path pinned by the Single Mount desktop widget (e.g. / or /home)."
       }
     },
     "providers": [
@@ -87,6 +147,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtZqOQ8CEM6IZ7MAH9/UbqTRlEhkDJqG4c7rLRUXIaPSmMBM4aTsAq1Il6LMUlRA9V5igPf2iQ2+RmUnZOhsRpgQ="
+    "signature": "RWQnjLS/B6bXtTnJ4W5z3FnkNNR1FQU8wRWMftEMnc6nh887cfj+Kv5Rtynvmatrzh9J6F2eWlcxMOhlVBfAoCNu0bEIOFmK7Qo="
   }
 }

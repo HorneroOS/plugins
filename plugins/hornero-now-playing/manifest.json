@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-now-playing",
   "name": "Hornero Now Playing",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Compact bar indicator, details popover and dashboard card over the shared PluginKit Media (MPRIS) facade with album artwork, playback progress, capability-gated transport, and graceful no-player and idle-player states.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "Upgrade to PluginKit 8: add mediaCard and miniTransport desktop widgets."
+      },
       {
         "version": "3.1.1",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -67,7 +71,9 @@
     "Dashboard.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/MediaCard.qml",
+    "widgets/MiniTransport.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -100,8 +106,43 @@
       "media"
     ]
   },
+  "pluginKit": 8,
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "mediaCard",
+        "title": "Now Playing Card",
+        "entrypoint": "widgets/MediaCard.qml",
+        "description": "Album artwork, track, artist, playback progress bar, and transport controls.",
+        "glyph": "music",
+        "width": 320,
+        "height": 210,
+        "minWidth": 200,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "instances": false,
+        "defaultEnabled": false
+      },
+      {
+        "id": "miniTransport",
+        "title": "Mini Transport",
+        "entrypoint": "widgets/MiniTransport.qml",
+        "description": "Compact horizontal media strip with track readout and transport controls.",
+        "glyph": "player-play",
+        "width": 300,
+        "height": 96,
+        "minWidth": 180,
+        "minHeight": 80,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "instances": false,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtZMAgjeJbK56y7ODBDvnmhpFCva9wCaCdYU3tehQEKxHWxhN7dfsTCcN/dfuonNEYT4XN3729IlY3PoYqg3aggc="
+    "signature": "RWQnjLS/B6bXtdX9TUnW5nolky99cBWn/7b8CQ5DnS/0nudPu6MiFrBnc5JbfNLejCafF7kNAMAt4d3giiDSCXDhe/7NMVAYWg4="
   }
 }
