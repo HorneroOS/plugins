@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 7,
+  "pluginKit": 8,
   "id": "hornero-studio-audio",
   "name": "Hornero Studio Audio",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Bar indicator, popover, dashboard card, and quick-setting tile for Studio audio mode, Temporary Performance, and output volume/mute with direct 1-click controls synchronized across surfaces.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -32,6 +32,22 @@
         "glyph": "gauge",
         "kind": "toggle"
       }
+    ],
+    "desktopWidgets": [
+      {
+        "id": "studioMonitor",
+        "title": "Studio Monitor",
+        "entrypoint": "widgets/StudioMonitor.qml",
+        "description": "Balanced, Low Latency, and Advanced switcher with Temporary Performance and output volume.",
+        "glyph": "wave-sine",
+        "width": 340,
+        "height": 230,
+        "minWidth": 220,
+        "minHeight": 148,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "defaultEnabled": false
+      }
     ]
   },
   "translations": {
@@ -46,6 +62,10 @@
       "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.3.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Studio Monitor widget."
+      },
       {
         "version": "3.2.0",
         "notes": "Upgrade to PluginKit 7: replace read-only copy with direct UiSegmentedControl for Studio audio mode, Temporary Performance UiToggle, output UiSlider/mute, and cross-surface action-locked synchronization."
@@ -121,6 +141,7 @@
     "Dashboard.qml",
     "Tile.qml",
     "StudioAudioStore.js",
+    "widgets/StudioMonitor.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -150,6 +171,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtedZBLMxfuovKhR41CtLos43Y9nQUXlqz+2hDbezpR0glQW7CW2Swah7YNiRwdnuR/kfx6qqckjPVqIjD7JmDQg="
+    "signature": "RWQnjLS/B6bXtS+xgMllKDPIC9nN8ieGzmzdhT3pqTChtBzJ6aNMR6pFbPwW5VJc77kxwBA0KMBK4D6X6L3KnEuF3348PDQuPAc="
   }
 }

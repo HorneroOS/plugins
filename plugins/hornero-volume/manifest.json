@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 7,
+  "pluginKit": 8,
   "id": "hornero-volume",
   "name": "Hornero Volume",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Compact bar indicator, details popover and dashboard card for output volume and 1-click output device switching over the shared PluginKit Audio facade, with honest muted and no-output-device states.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -17,6 +17,38 @@
       "category": "Audio"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "volumeFader",
+        "title": "Volume Fader",
+        "entrypoint": "widgets/VolumeFader.qml",
+        "description": "Output volume slider, mute toggle, and active output device label.",
+        "glyph": "volume",
+        "width": 300,
+        "height": 140,
+        "minWidth": 200,
+        "minHeight": 104,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 220,
+            "height": 112
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 140
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -29,6 +61,10 @@
       "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Volume Fader widget."
+      },
       {
         "version": "3.1.0",
         "notes": "Upgrade to PluginKit 7: replace shell audio settings redirect with direct 1-click output device selector over Audio.sinks and Audio.setOutputDevice()."
@@ -70,6 +106,7 @@
   "files": [
     "Main.qml",
     "Dashboard.qml",
+    "widgets/VolumeFader.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -95,6 +132,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtRnWi7td114hGZPoF8NhkkiRzMnprSNV+9QHLUtZ43hgyfREEdOn81LczeZ7rSV6fzYffOf3wCvgbdDUCE4gNgs="
+    "signature": "RWQnjLS/B6bXtXysOM3+Lk+pFOSMZI2gNkN0xJGsdX6whgudeKyqgvpqhwctYBWyEGY+IR5ZF7sMDeWAN1I87cU2NzOWfQmEZQM="
   }
 }

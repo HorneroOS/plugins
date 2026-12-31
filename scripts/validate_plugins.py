@@ -77,8 +77,9 @@ DESKTOP_SIZE_KEYS = ("width", "height", "minWidth", "minHeight")
 DESKTOP_KEYS = DESKTOP_SIZE_KEYS + ("resizable", "anchor", "instances")
 # PluginKit capability level this validator mirrors (shell scripts/validate_plugin.py
 # PLUGINKIT_API_LEVEL, RFC 0003). Level 4 adds settings schema v2 and instances;
-# level 7 adds UiSegmentedControl and Power/Audio/Weather interactive facades.
-PLUGINKIT_API_LEVEL = 7
+# level 7 adds UiSegmentedControl and Power/Audio/Weather interactive facades;
+# level 8 adds multi-widget desktop packs (contributes.desktopWidgets).
+PLUGINKIT_API_LEVEL = 8
 # Shared provider domains (RFC 0001 section 5b); mirrors the shell validator.
 PROVIDER_DOMAINS = (
     "system", "network", "spectrum", "media", "audio", "power", "weather",
@@ -104,7 +105,10 @@ SURFACES_V4 = ("commands", "quickSetting", "panel")
 SURFACES_V5 = ("dashboardTab",)
 CONTRIBUTION_SURFACES = {"commands": "commands", "quickSettings": "quickSetting", "panels": "panel",
                          "dashboardTabs": "dashboardTab"}
-CONTRIBUTION_LIMITS = {"commands": 16, "quickSettings": 4, "panels": 4, "dashboardTabs": 2, "companions": 4, "companionAddons": 4}
+CONTRIBUTION_LIMITS = {
+    "commands": 16, "quickSettings": 4, "panels": 4, "dashboardTabs": 2,
+    "companions": 4, "companionAddons": 4, "desktopWidgets": 8,
+}
 CONTRIBUTION_FIELDS = {
     "commands": {"id", "title", "description", "glyph", "keywords"},
     "quickSettings": {"id", "title", "glyph", "kind"},
@@ -112,12 +116,20 @@ CONTRIBUTION_FIELDS = {
     "dashboardTabs": {"id", "title", "glyph"},
     "companions": {"id", "title", "glyph", "definition", "preview"},
     "companionAddons": {"id", "title", "glyph", "forCharacter", "definition"},
+    "desktopWidgets": {
+        "id", "title", "entrypoint", "description", "glyph",
+        "width", "height", "minWidth", "minHeight", "resizable",
+        "anchor", "instances", "defaultEnabled", "variants",
+    },
 }
 # Companions are surface-less: validated data rendered natively.
 # Deep definition/asset budgets are enforced by the shell validator
 # in the shell-parity gate; this mirror enforces the manifest shape.
-CONTRIBUTION_KINDS_KNOWN = set(CONTRIBUTION_SURFACES) | {"companions", "companionAddons"}
+# desktopWidgets (PluginKit 8) ships 1-8 independently loadable desktop
+# widgets in a single package without requiring a surfaces.desktop entry.
+CONTRIBUTION_KINDS_KNOWN = set(CONTRIBUTION_SURFACES) | {"companions", "companionAddons", "desktopWidgets"}
 CONTRIBUTION_ID_RE = re.compile(r"^[a-z][a-zA-Z0-9]{0,31}$")
+DESKTOP_WIDGET_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,31}$")
 LOCALE_TAG_RE = re.compile(r"^[a-z]{2,3}(_[A-Z]{2})?$")
 TR_LITERAL_RE = re.compile(r'\btr\(\s*"((?:[^"\\]|\\.)*)"')
 QSTR_RE = re.compile(r"\bqsTr(?:Id)?\s*\(")
@@ -366,7 +378,7 @@ def validate_manifest_fields(tag: str, manifest: dict) -> list:
             errors.append(f"{tag}: entrypoint must be listed in files")
     safe_files = {f for f in (files or []) if isinstance(f, str)}
     errors += validate_surfaces(tag, manifest, safe_files)
-    errors += validate_contributes(tag, manifest)
+    errors += validate_contributes(tag, manifest, safe_files)
     errors += validate_translations_declaration(tag, manifest, safe_files)
     errors += validate_marketplace(tag, manifest, safe_files)
     errors += validate_theme(tag, manifest, safe_files)
@@ -558,7 +570,7 @@ def validate_marketplace(tag: str, manifest: dict, safe_files: set) -> list:
     return errors
 
 
-def validate_contributes(tag: str, manifest: dict) -> list:
+def validate_contributes(tag: str, manifest: dict, safe_files: set | None = None) -> list:
     """`contributes` (RFC 0003 section 4.1), mirroring the shell validator."""
     errors = []
     surfaces = manifest.get("surfaces") if isinstance(manifest.get("surfaces"), dict) else {}
@@ -568,6 +580,8 @@ def validate_contributes(tag: str, manifest: dict) -> list:
                 errors.append(f"{tag}: surfaces.{surface} needs contributes.{kind}")
         return errors
     contributes = manifest["contributes"]
+    if isinstance(contributes, dict) and "desktopWidgets" in contributes and manifest.get("pluginKit", 3) < 8:
+        errors.append(f'{tag}: contributes.desktopWidgets needs PluginKit 8; declare "pluginKit": 8')
     if manifest.get("pluginKit", 3) < 4:
         errors.append(f'{tag}: contributes needs PluginKit 4; declare "pluginKit": 4')
     if isinstance(contributes, dict) and "dashboardTabs" in contributes and manifest.get("pluginKit", 3) < 5:
@@ -589,6 +603,7 @@ def validate_contributes(tag: str, manifest: dict) -> list:
         return errors + [f"{tag}: contributes must be a non-empty object"]
     for kind in sorted(set(contributes) - CONTRIBUTION_KINDS_KNOWN):
         errors.append(f"{tag}: contributes contains unknown kind {kind}")
+    glyphs = glyph_names()
     for kind, items in contributes.items():
         if kind not in CONTRIBUTION_KINDS_KNOWN:
             continue
@@ -599,12 +614,18 @@ def validate_contributes(tag: str, manifest: dict) -> list:
         seen = set()
         for index, entry in enumerate(items):
             where = f"{tag}: contributes.{kind}[{index}]"
-            required = {"id", "title", "definition"} if kind == "companions" else {"id", "title", "forCharacter", "definition"} if kind == "companionAddons" else {"id", "title"}
+            required = (
+                {"id", "title", "definition"} if kind == "companions"
+                else {"id", "title", "forCharacter", "definition"} if kind == "companionAddons"
+                else {"id", "title", "entrypoint"} if kind == "desktopWidgets"
+                else {"id", "title"}
+            )
             if not isinstance(entry, dict) or set(entry) - CONTRIBUTION_FIELDS[kind] or not required <= set(entry):
                 errors.append(f"{where} must be an object with {', '.join(sorted(required))} and only {', '.join(sorted(CONTRIBUTION_FIELDS[kind]))}")
                 continue
-            if not isinstance(entry["id"], str) or not CONTRIBUTION_ID_RE.match(entry["id"]) or entry["id"] in seen:
-                errors.append(f"{where}.id must be unique and match {CONTRIBUTION_ID_RE.pattern}")
+            id_pattern = DESKTOP_WIDGET_ID_RE if kind == "desktopWidgets" else CONTRIBUTION_ID_RE
+            if not isinstance(entry["id"], str) or not id_pattern.match(entry["id"]) or entry["id"] in seen:
+                errors.append(f"{where}.id must be unique and match {id_pattern.pattern}")
             seen.add(entry["id"])
             if not isinstance(entry["title"], str) or not entry["title"].strip() or len(entry["title"]) > 48:
                 errors.append(f"{where}.title must be a non-blank string of at most 48 chars")
@@ -614,6 +635,51 @@ def validate_contributes(tag: str, manifest: dict) -> list:
                 if isinstance(entry.get("title"), str) and entry["title"].strip().lower() in (
                         "dashboard", "media", "performance", "weather", "workspaces", "extensions"):
                     errors.append(f"{where}.title must not reuse a native Dashboard tab title")
+            if "description" in entry:
+                max_desc = 140 if kind == "desktopWidgets" else 120
+                desc = entry["description"]
+                if not isinstance(desc, str) or not desc.strip() or len(desc) > max_desc:
+                    errors.append(f"{where}.description must be a non-blank string of at most {max_desc} chars")
+            if "glyph" in entry and (not isinstance(entry["glyph"], str) or (glyphs and entry["glyph"] not in glyphs)):
+                errors.append(f"{where}.glyph must be a Hornero Glyph name (schema/hornero-glyphs.names)")
+            if kind == "desktopWidgets":
+                widget_entry = entry["entrypoint"]
+                if not is_safe_relpath(widget_entry) or not str(widget_entry).endswith(".qml"):
+                    errors.append(f"{where}.entrypoint must be a safe relative .qml path")
+                elif safe_files is None or widget_entry not in safe_files:
+                    errors.append(f"{where}.entrypoint must be listed in files: {widget_entry}")
+                for key in DESKTOP_SIZE_KEYS:
+                    if key in entry and (type(entry[key]) is not int or not 80 <= entry[key] <= 1600):
+                        errors.append(f"{where}.{key} must be an integer between 80 and 1600 (logical pixels)")
+                for low, high in (("minWidth", "width"), ("minHeight", "height")):
+                    if all(type(entry.get(k)) is int for k in (low, high)) and entry[low] > entry[high]:
+                        errors.append(f"{where}.{low} must not exceed {where}.{high}")
+                for flag in ("resizable", "instances", "defaultEnabled"):
+                    if flag in entry and not isinstance(entry[flag], bool):
+                        errors.append(f"{where}.{flag} must be a boolean")
+                if "anchor" in entry and entry["anchor"] not in DESKTOP_ANCHORS:
+                    errors.append(f"{where}.anchor must be one of {', '.join(DESKTOP_ANCHORS)}")
+                if "variants" in entry:
+                    variants = entry["variants"]
+                    if not isinstance(variants, list) or not variants or len(variants) > 6:
+                        errors.append(f"{where}.variants must be a list of 1 to 6 entries")
+                    else:
+                        seen_variants = set()
+                        for v_index, variant in enumerate(variants):
+                            v_where = f"{where}.variants[{v_index}]"
+                            if not isinstance(variant, dict) or set(variant) - {"id", "label", "width", "height"} or not {"id", "label"} <= set(variant):
+                                errors.append(f"{v_where} must be an object with id, label and only height, id, label, width")
+                                continue
+                            v_id = variant["id"]
+                            if not isinstance(v_id, str) or not DESKTOP_WIDGET_ID_RE.match(v_id) or v_id in seen_variants:
+                                errors.append(f"{v_where}.id must be unique and match {DESKTOP_WIDGET_ID_RE.pattern}")
+                            seen_variants.add(v_id)
+                            v_label = variant["label"]
+                            if not isinstance(v_label, str) or not v_label.strip() or len(v_label) > 48:
+                                errors.append(f"{v_where}.label must be a non-blank string of at most 48 chars")
+                            for axis in ("width", "height"):
+                                if axis in variant and (type(variant[axis]) is not int or not 80 <= variant[axis] <= 1600):
+                                    errors.append(f"{v_where}.{axis} must be an integer between 80 and 1600 (logical pixels)")
             if "kind" in entry and entry["kind"] not in ("toggle", "button"):
                 errors.append(f"{where}.kind must be toggle or button")
         if kind == "companionAddons":
@@ -621,7 +687,7 @@ def validate_contributes(tag: str, manifest: dict) -> list:
                 errors.append(f'{tag}: contributes.companionAddons needs PluginKit 6 dataOnly')
             if "companions" not in contributes:
                 errors.append(f"{tag}: contributes.companionAddons needs contributes.companions in the same package")
-        elif kind != "companions" and CONTRIBUTION_SURFACES[kind] not in surfaces:
+        elif kind not in ("companions", "desktopWidgets") and CONTRIBUTION_SURFACES[kind] not in surfaces:
             errors.append(f"{tag}: contributes.{kind} needs surfaces.{CONTRIBUTION_SURFACES[kind]}")
     for kind, surface in CONTRIBUTION_SURFACES.items():
         if surface in surfaces and not (isinstance(contributes, dict) and kind in contributes):
@@ -1239,6 +1305,17 @@ def validate_plugin_dir(plugin_dir: Path):
     entry = plugin_dir / str(manifest.get("entrypoint", ""))
     if not entry.is_file():
         errors.append(f"{tag}: entrypoint missing: {manifest.get('entrypoint')}")
+    for index, widget in enumerate(((manifest.get("contributes") or {}).get("desktopWidgets") or [])):
+        if isinstance(widget, dict) and widget.get("instances") is True:
+            w_entry = widget.get("entrypoint")
+            if isinstance(w_entry, str) and is_safe_relpath(w_entry) and (plugin_dir / w_entry).is_file():
+                entry_source = (plugin_dir / w_entry).read_text(encoding="utf-8", errors="replace")
+                if "hostInstanceId" not in entry_source or not re.search(r"\binstanceId\s*:", entry_source):
+                    errors.append(
+                        f"{tag}: contributes.desktopWidgets[{index}].instances is true but its entrypoint does not "
+                        'read its instance: declare `property string hostInstanceId: ""` on the '
+                        "root and bind `Settings { pluginId: ...; instanceId: root.hostInstanceId }`"
+                    )
     code = ""
     js_code = ""
     for name in files:

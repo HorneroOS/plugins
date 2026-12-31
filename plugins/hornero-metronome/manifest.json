@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-metronome",
   "name": "Hornero Metronome",
-  "version": "3.0.5",
+  "version": "3.1.0",
   "description": "Compact bar metronome with a popover (BPM slider plus minus/plus), deadline-scheduled beats that skip missed beats after sleep, and optional first-beat accent. No processes, no network.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -20,7 +20,8 @@
     "Main.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/MetronomePad.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -52,6 +53,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.1.0",
+        "notes": "Upgrade to PluginKit 8: add metronomePad desktop widget with Tap Tempo."
+      },
       {
         "version": "3.0.5",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -86,8 +91,28 @@
       }
     ]
   },
+  "pluginKit": 8,
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "metronomePad",
+        "title": "Metronome Pad",
+        "entrypoint": "widgets/MetronomePad.qml",
+        "description": "Desktop metronome with BPM readout, beat pulse, Start/Stop, -/+ BPM, and Tap Tempo.",
+        "glyph": "activity",
+        "width": 260,
+        "height": 210,
+        "minWidth": 170,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "instances": false,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtZhMsQFZZf5ibY5nBsMUMzS0h6qqN017zX+REWSM1PCwOuUlIjmI3OXNvZ2qGCCTGN8GpVaWZpT5kkF+h3gUhgE="
+    "signature": "RWQnjLS/B6bXtXZrU6A9BfFL7s+LcSheniGBlryp6PoTSiD8yU7XQK+L9HSY39BkdeuAf4JU+vPrdYembr6XZvzeD8E6Pe/ehQQ="
   }
 }

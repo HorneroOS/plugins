@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 7,
+  "pluginKit": 8,
   "id": "hornero-gaming-hud",
   "name": "Hornero Gaming Readiness",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Genuine gaming readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers, SCX/power profile, kernel/EAC summary, and Gaming mode toggle. Zero injection, zero fake metrics, zero polling in Gaming mode.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -21,6 +21,24 @@
       "category": "Gaming"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "readinessPanel",
+        "title": "Gaming Readiness",
+        "entrypoint": "widgets/ReadinessPanel.qml",
+        "description": "GameMode, Gamescope, and MangoHud readiness chips with power profile and controllers.",
+        "glyph": "device-gamepad",
+        "width": 340,
+        "height": 230,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -33,6 +51,10 @@
       "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "1.2.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Readiness Panel widget."
+      },
       {
         "version": "1.1.0",
         "notes": "Upgrade to PluginKit 7: add direct Saver / Balanced / Perf UiSegmentedControl power profile switcher via Power.setProfile() in popover and dashboard card."
@@ -60,6 +82,7 @@
     "Dashboard.qml",
     "GamingHudData.qml",
     "GamingHudStore.js",
+    "widgets/ReadinessPanel.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -103,6 +126,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtaN28mmH2Sg4HlfQMpZ5EhbMxbhkAGxbydOlsu0KVy5lfgpR8L6wTow0x7fLI5X2nmoce7OqZLnaSBDf0+CTOgQ="
+    "signature": "RWQnjLS/B6bXtc7Zf67+/HDk63cX/wvkqnqctRp0vN9K+NndZhWQF3wL3HXex26XK1KofMjrniORvapVhbm8yGHADTC1G90Guww="
   }
 }

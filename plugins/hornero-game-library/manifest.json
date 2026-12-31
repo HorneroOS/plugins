@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 4,
+  "pluginKit": 8,
   "id": "hornero-game-library",
   "name": "Hornero Game Library",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Local-only, read-only game library across Steam, Heroic, Lutris, and Epic Games Launcher local manifests with runtime hints, search, and safe launching. Zero polling, zero network, never reads credentials.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -21,6 +21,38 @@
       "section": "actions"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "quickLaunch",
+        "title": "Quick Launch",
+        "entrypoint": "widgets/QuickLaunch.qml",
+        "description": "Scrollable grid of local games adapting columns to width with 1-click launch.",
+        "glyph": "device-gamepad-2",
+        "width": 440,
+        "height": 260,
+        "minWidth": 240,
+        "minHeight": 150,
+        "resizable": true,
+        "anchor": "middle-center",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 260,
+            "height": 220
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 560,
+            "height": 300
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -33,6 +65,10 @@
       "minShellVersion": "1.3.0"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with responsive Quick Launch game grid widget."
+      },
       {
         "version": "1.0.3",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -56,6 +92,7 @@
     "Bar.qml",
     "LibraryData.qml",
     "LibraryLogic.js",
+    "widgets/QuickLaunch.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -100,6 +137,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtQHf23CDb7Mk3J+aucpxo9mAM217AxbzJy96pDbtWWkgUYd5Ai7v89Ejbr2wpsQ04tMFTQZ4MVXwynjo9ANOZw4="
+    "signature": "RWQnjLS/B6bXtY2jdY12b0ZPFGcOZzrl6YafAhgVjgVFXb/rJUiQOl+uBb3eyXDHBOOlwHo1xtH5nNiJ9Hs8uc66Us2C1U3/lAE="
   }
 }

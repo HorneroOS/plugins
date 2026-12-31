@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-calendar",
   "name": "Hornero Calendar",
-  "version": "3.1.6",
+  "version": "3.2.0",
   "description": "Desktop widget with a display clock, full date, square-celled month grid and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (graceful dates-only fallback when none are configured).",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -19,6 +20,106 @@
       "anchor": "top-right"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "monthGrid",
+        "title": "Month Grid",
+        "entrypoint": "widgets/MonthGrid.qml",
+        "description": "Square-celled current month grid with today and shared-event markers.",
+        "glyph": "calendar-month",
+        "width": 300,
+        "height": 270,
+        "minWidth": 220,
+        "minHeight": 200,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": true,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 230,
+            "height": 210
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 270
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 360,
+            "height": 310
+          }
+        ]
+      },
+      {
+        "id": "todayHero",
+        "title": "Today",
+        "entrypoint": "widgets/TodayHero.qml",
+        "description": "Large display clock, weekday, and formatted date readout.",
+        "glyph": "clock",
+        "width": 280,
+        "height": 130,
+        "minWidth": 180,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 190,
+            "height": 100
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 280,
+            "height": 130
+          }
+        ]
+      },
+      {
+        "id": "upcomingEvents",
+        "title": "Upcoming Events",
+        "entrypoint": "widgets/UpcomingEvents.qml",
+        "description": "Scrollable upcoming calendar events from the shared Calendar bridge.",
+        "glyph": "calendar",
+        "width": 320,
+        "height": 240,
+        "minWidth": 220,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 230,
+            "height": 150
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 320,
+            "height": 240
+          },
+          {
+            "id": "tall",
+            "label": "Tall",
+            "width": 320,
+            "height": 340
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -31,6 +132,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: monthGrid, todayHero, and upcomingEvents."
+      },
       {
         "version": "3.1.6",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -91,6 +196,10 @@
   },
   "files": [
     "Main.qml",
+    "CalendarUtils.js",
+    "widgets/MonthGrid.qml",
+    "widgets/TodayHero.qml",
+    "widgets/UpcomingEvents.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -140,6 +249,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXteb68sliD7gcrcMlXQLhYEotCc4WXkYUTG6IwFCelxJID/5Q3Bj71jebf5y7zVFxtv3F7X3xrf0Yqjo6fDa6Hgw="
+    "signature": "RWQnjLS/B6bXtSfudB35IaJkjolZFqjzbJl0XDc1fxZxRBnmTSWNStknDX+TEWAPUTsAzqvbTLVmbytVP3VTLjeUSc6PkUEiVAw="
   }
 }

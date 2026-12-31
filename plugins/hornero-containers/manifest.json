@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-containers",
   "name": "Hornero Containers",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -24,6 +25,73 @@
       "anchor": "top-right"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "containerRoster",
+        "title": "Container Roster",
+        "entrypoint": "widgets/ContainerRoster.qml",
+        "description": "Scrollable list of Podman and Docker containers with state, image, and ports.",
+        "glyph": "server",
+        "width": 380,
+        "height": 300,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 250,
+            "height": 200
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 380,
+            "height": 300
+          },
+          {
+            "id": "tall",
+            "label": "Tall",
+            "width": 380,
+            "height": 440
+          }
+        ]
+      },
+      {
+        "id": "containerSummary",
+        "title": "Container Summary",
+        "entrypoint": "widgets/ContainerSummary.qml",
+        "description": "Compact running, paused, and stopped container counts.",
+        "glyph": "server-2",
+        "width": 280,
+        "height": 140,
+        "minWidth": 180,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 200,
+            "height": 100
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 280,
+            "height": 140
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -36,6 +104,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: containerRoster (multi-instance) and containerSummary."
+      },
       {
         "version": "1.0.7",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -72,6 +144,10 @@
   },
   "files": [
     "Main.qml",
+    "ContainersStore.js",
+    "ContainerPoller.qml",
+    "widgets/ContainerRoster.qml",
+    "widgets/ContainerSummary.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -122,6 +198,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtWp/eOmaF5Z5sCvlegHe/M/6PeSSEkC2oAPqbkT8PN2PhGQrjmSoLt2X03jUzYrz5qDhjm8byRg/ZWi9vNcgaQI="
+    "signature": "RWQnjLS/B6bXtaLojv9Ls3oydMrIm6x4/Klg0HLZa3ZEmPto5+sLJ3e1jd8LmgAxWy0jW0I87ysZcMMFqHFHDUUwu6zKeE9D3Qk="
   }
 }

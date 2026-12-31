@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-moon-phase",
   "name": "Hornero Moon Phase",
-  "version": "3.1.4",
+  "version": "3.2.0",
   "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -22,6 +23,66 @@
       "entrypoint": "Bar.qml"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "moonDial",
+        "title": "Moon Dial",
+        "entrypoint": "widgets/MoonDial.qml",
+        "description": "Rendered lunar disc with approximate phase name and illumination percentage.",
+        "glyph": "moon",
+        "width": 280,
+        "height": 170,
+        "minWidth": 180,
+        "minHeight": 110,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": true,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 190,
+            "height": 120
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 280,
+            "height": 170
+          }
+        ]
+      },
+      {
+        "id": "lunarAlmanac",
+        "title": "Lunar Almanac",
+        "entrypoint": "widgets/LunarAlmanac.qml",
+        "description": "Approximate lunar age and countdowns to the next full and new moon.",
+        "glyph": "moon-stars",
+        "width": 300,
+        "height": 180,
+        "minWidth": 200,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 210,
+            "height": 130
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 180
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -34,6 +95,10 @@
       "minShellVersion": "1.2.79"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: moonDial and lunarAlmanac."
+      },
       {
         "version": "3.1.4",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -87,6 +152,9 @@
   "files": [
     "Main.qml",
     "Bar.qml",
+    "MoonUtils.js",
+    "widgets/MoonDial.qml",
+    "widgets/LunarAlmanac.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -136,6 +204,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtdW/cxJqSRxhs4Em3GcaoZdiPaHVDgSYT4uoSMWuuqx6ZeP7kpQn4mVvPiJMSw7IkTVkB9PT05bCHVAF+LBECQM="
+    "signature": "RWQnjLS/B6bXtdELPz0EshnHp0g6rrpAsPZNoPeaD5+iOgPSjj5fQSwIKPTbzsj0nc2a/BP5hr+yTABV/Mdz5jzp1V4wEZszDAw="
   }
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 4,
+  "pluginKit": 8,
   "id": "hornero-countdown",
   "name": "Hornero Countdown",
-  "version": "3.2.3",
+  "version": "3.3.0",
   "description": "Bar timers: a countdown with 5/10/25 minute presets and a stopwatch behind one indicator, deadline and anchor based so sleep never loses time.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -21,7 +21,8 @@
     "Main.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/CountdownCard.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -84,6 +85,13 @@
           "stopwatch"
         ],
         "description": "What the popover shows first."
+      },
+      "timerLabel": {
+        "type": "string",
+        "default": "",
+        "maxLength": 48,
+        "hidden": true,
+        "description": "Optional per-instance label for a pinned countdown widget."
       }
     }
   },
@@ -92,6 +100,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "3.3.0",
+        "notes": "Upgrade to PluginKit 8: add multi-instance countdownCard desktop widget."
+      },
       {
         "version": "3.2.3",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -134,8 +146,27 @@
       }
     ]
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "countdownCard",
+        "title": "Countdown Timer",
+        "entrypoint": "widgets/CountdownCard.qml",
+        "description": "Pin multiple named countdowns or stopwatches to your desktop with deadline-accurate timing.",
+        "glyph": "hourglass",
+        "width": 260,
+        "height": 230,
+        "minWidth": 170,
+        "minHeight": 150,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtele3JNr7Z+84nELkOs9jC89Yg81MVPSYfThmCdhSMnohNdtlWu/5gg0Es0MRsaimQwkL5m8ZwFWFUFcW4SSXQg="
+    "signature": "RWQnjLS/B6bXtacvM7/J1XtWSahTKdf7fJZzKmOs4ZXs8LJhhY8VvSO4Je62sH7vTLMqOPUUWEkkr7ezTOERjz4yVkRFGK8aYQE="
   }
 }

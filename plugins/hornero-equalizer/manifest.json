@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-equalizer",
   "name": "Hornero Spectrum Visualizer",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Real-time PipeWire/Cava audio spectrum visualizer for the bar and its popover. Visual bars only (not a DSP equalizer); real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects). Holds the analyser only while playing.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -28,6 +28,10 @@
     },
     "changelog": [
       {
+        "version": "1.1.0",
+        "notes": "Upgrade to PluginKit 8: add resizable desktopSpectrum desktop widget."
+      },
+      {
         "version": "1.0.3",
         "notes": "Signed with official HorneroOS Minisign catalog key."
       },
@@ -49,7 +53,8 @@
     "Main.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/DesktopSpectrum.qml"
   ],
   "capabilities": {
     "processCommands": [],
@@ -99,8 +104,28 @@
       }
     }
   },
+  "pluginKit": 8,
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "desktopSpectrum",
+        "title": "Spectrum Visualizer",
+        "entrypoint": "widgets/DesktopSpectrum.qml",
+        "description": "Resizable real-time PipeWire spectrum bars with peak-hold ticks.",
+        "glyph": "chart-bar",
+        "width": 340,
+        "height": 160,
+        "minWidth": 160,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "instances": false,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtRwPJb2eNt96dpjDCqfVGUaahZ54uNc02Vy5LeTpIKOeHE8EXpLf3JjaNa3QtbJDZaXyyxk0lzuPT3JOj4/IGgg="
+    "signature": "RWQnjLS/B6bXtbzdBUOaSirOll3A/kFofcSVK5kNmkBKuRONmvk6tDg7qLtwgT2+p5b7YPSV6rJfVULrJu6wkyuo55LSWR7ayQs="
   }
 }

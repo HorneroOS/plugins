@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-audio-deck",
   "name": "Hornero Audio Deck",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Audio Deck: a desktop instrument over the shared media, audio and spectrum providers: the real PipeWire spectrum as VU strips, the current track and the output volume. Real data only.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -19,6 +20,100 @@
       "anchor": "bottom-left"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "spectrumAnalyzer",
+        "title": "Spectrum Analyzer",
+        "entrypoint": "widgets/SpectrumAnalyzer.qml",
+        "description": "Real PipeWire spectrum as phosphor vertical VU strips.",
+        "glyph": "wave-sine",
+        "width": 380,
+        "height": 170,
+        "minWidth": 200,
+        "minHeight": 110,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": true,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 220,
+            "height": 120
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 380,
+            "height": 170
+          },
+          {
+            "id": "wide",
+            "label": "Wide",
+            "width": 500,
+            "height": 200
+          }
+        ]
+      },
+      {
+        "id": "nowPlayingDeck",
+        "title": "Now Playing",
+        "entrypoint": "widgets/NowPlayingDeck.qml",
+        "description": "Current MPRIS track title, artist, album, and playback status.",
+        "glyph": "music",
+        "width": 340,
+        "height": 140,
+        "minWidth": 200,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 220,
+            "height": 100
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 340,
+            "height": 140
+          }
+        ]
+      },
+      {
+        "id": "mixerQuick",
+        "title": "Output Level",
+        "entrypoint": "widgets/MixerQuick.qml",
+        "description": "Default audio output volume meter, mute state, and sink name.",
+        "glyph": "volume-2",
+        "width": 300,
+        "height": 130,
+        "minWidth": 190,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "bottom-left",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 200,
+            "height": 100
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 130
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -31,6 +126,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.2.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: spectrumAnalyzer, nowPlayingDeck, and mixerQuick."
+      },
       {
         "version": "1.1.2",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -51,6 +150,10 @@
   },
   "files": [
     "Main.qml",
+    "AudioUtils.js",
+    "widgets/SpectrumAnalyzer.qml",
+    "widgets/NowPlayingDeck.qml",
+    "widgets/MixerQuick.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -85,6 +188,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtfcot99omzimR5tQ1zB+ApvzDYDVmsZt3uPWVcaPtLs72C8LSKqbwj++5cLLgEtzK1/N0i2T7ui5uMlsIldXqQ4="
+    "signature": "RWQnjLS/B6bXtb30wWpoYQ8WISPFhhGEQibi5w8gWwjPDmtk0r69QRmsSyBNye1Q/fuUC7Rkqc3k0DJeavows156xkP7z1w7BQM="
   }
 }

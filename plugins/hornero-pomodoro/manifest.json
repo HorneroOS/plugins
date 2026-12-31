@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 4,
+  "pluginKit": 8,
   "id": "hornero-pomodoro",
   "name": "Hornero Pomodoro",
-  "version": "4.1.4",
+  "version": "4.2.0",
   "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -23,6 +23,38 @@
         "glyph": "hourglass",
         "kind": "toggle"
       }
+    ],
+    "desktopWidgets": [
+      {
+        "id": "focusDial",
+        "title": "Focus Dial",
+        "entrypoint": "widgets/FocusDial.qml",
+        "description": "Pomodoro countdown with cycle segment meter and Start, Pause, Reset, and Skip controls.",
+        "glyph": "hourglass",
+        "width": 260,
+        "height": 240,
+        "minWidth": 180,
+        "minHeight": 160,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": false,
+        "defaultEnabled": false
+      },
+      {
+        "id": "compactPill",
+        "title": "Pomodoro Pill",
+        "entrypoint": "widgets/CompactPill.qml",
+        "description": "Ultra-compact Pomodoro timer readout with quick Start/Pause toggle.",
+        "glyph": "clock",
+        "width": 220,
+        "height": 100,
+        "minWidth": 150,
+        "minHeight": 80,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": false,
+        "defaultEnabled": false
+      }
     ]
   },
   "translations": {
@@ -37,7 +69,9 @@
     "Tile.qml",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/FocusDial.qml",
+    "widgets/CompactPill.qml"
   ],
   "capabilities": {
     "processCommands": [
@@ -126,6 +160,10 @@
   "marketplace": {
     "changelog": [
       {
+        "version": "4.2.0",
+        "notes": "Upgrade to PluginKit 8: add focusDial and compactPill desktop widgets."
+      },
+      {
         "version": "4.1.4",
         "notes": "Fix experience hook CLI command (horneroctl mode set) and replace Settings redirect with an inline Focus mode while running UiToggle."
       },
@@ -192,6 +230,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtRHNGBN3t+Wfh7aaMZQISSRjvyOQj/Hqf0oTiG4m4YCo0HpZFoMxwoSTfou45NLKck95127JZ1IHsozO0w0GsQ4="
+    "signature": "RWQnjLS/B6bXtSfV8b0c4tAcRuZo6kdaSokp+q6hjOX5CkV/MO/eY9A3LEdOoDtj9PrYA5F61AoYx24q+p/Yk+7XoBtE3jNeSQE="
   }
 }

@@ -1,9 +1,11 @@
 {
   "Boot time is derived from live uptime reported by the shell.": "La hora de arranque se calcula a partir del tiempo encendido que informa el shell.",
+  "Booted %1": "Arrancó %1",
   "Booted at": "Arrancó a las",
   "Unavailable": "No disponible",
   "Up %1": "Encendido hace %1",
   "Uptime": "Tiempo encendido",
+  "Uptime Badge": "Insignia de tiempo encendido",
   "Uptime details": "Detalle del tiempo encendido",
   "Uptime unavailable": "Tiempo encendido no disponible",
   "Waiting for uptime from the system provider. No value is fabricated.": "Esperando el tiempo encendido del proveedor de sistema. No se inventa ningún valor."

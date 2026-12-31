@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 5,
+  "pluginKit": 8,
   "id": "hornero-github-stats",
   "name": "Hornero Dev Pulse",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -25,6 +25,65 @@
         "title": "Dev Pulse",
         "glyph": "activity"
       }
+    ],
+    "desktopWidgets": [
+      {
+        "id": "commitPulse",
+        "title": "Commit Pulse",
+        "entrypoint": "widgets/CommitPulse.qml",
+        "description": "GitHub contributions, merged PRs, and failing checks summary.",
+        "glyph": "activity",
+        "width": 300,
+        "height": 170,
+        "minWidth": 200,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 220,
+            "height": 130
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 300,
+            "height": 170
+          }
+        ]
+      },
+      {
+        "id": "reviewQueue",
+        "title": "Review Queue",
+        "entrypoint": "widgets/ReviewQueue.qml",
+        "description": "Scrollable list of failing PR checks, review requests, and assigned items.",
+        "glyph": "checklist",
+        "width": 360,
+        "height": 260,
+        "minWidth": 240,
+        "minHeight": 150,
+        "resizable": true,
+        "anchor": "top-right",
+        "defaultEnabled": false
+      },
+      {
+        "id": "repoHighlights",
+        "title": "Repo Highlights",
+        "entrypoint": "widgets/RepoHighlights.qml",
+        "description": "Top repositories by commit contributions with per-instance filtering.",
+        "glyph": "folders",
+        "width": 320,
+        "height": 240,
+        "minWidth": 220,
+        "minHeight": 140,
+        "resizable": true,
+        "anchor": "top-right",
+        "instances": true,
+        "defaultEnabled": false
+      }
     ]
   },
   "translations": {
@@ -40,6 +99,9 @@
     "DevPulse.qml",
     "GithubData.qml",
     "GithubStore.js",
+    "widgets/CommitPulse.qml",
+    "widgets/ReviewQueue.qml",
+    "widgets/RepoHighlights.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -98,6 +160,10 @@
     },
     "changelog": [
       {
+        "version": "1.1.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Commit Pulse, Review Queue, and multi-instance Repo Highlights widgets."
+      },
+      {
         "version": "1.0.9",
         "notes": "Signed with official HorneroOS Minisign catalog key."
       },
@@ -141,6 +207,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtWdVNlfM2EAxj6UElJYzelAWXY4YoQNomEjAkuhsQGS2HV1icCWzaIv6ONGOVKXGYqzkZZzfwbZbRtUI3shJagw="
+    "signature": "RWQnjLS/B6bXtaugV3umRUpyqf0dKRvDTS/4LsRgY5c2W9RDM6FCdqyJlC8EMhSYmtCfUGfFHxNvbTOzosByl/4AMtzHilN1Ego="
   }
 }

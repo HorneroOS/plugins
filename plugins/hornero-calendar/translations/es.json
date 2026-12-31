@@ -1,8 +1,14 @@
 {
+  "%1 UPCOMING": "%1 PRÓXIMOS",
   "Calendar": "Calendario",
   "Calendar: %1": "Calendario: %1",
   "Dates-only view — no shared events configured.": "Vista solo de fechas — sin eventos compartidos configurados.",
   "Desktop widget": "Widget de escritorio",
   "Event": "Evento",
-  "UPCOMING EVENTS": "PRÓXIMOS EVENTOS"
+  "Month Grid": "Grilla mensual",
+  "Month grid is hidden in Settings.": "La grilla mensual está oculta en Ajustes.",
+  "No upcoming shared events.": "Sin eventos compartidos próximos.",
+  "Today": "Hoy",
+  "UPCOMING EVENTS": "PRÓXIMOS EVENTOS",
+  "Upcoming Events": "Próximos eventos"
 }

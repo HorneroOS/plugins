@@ -9,6 +9,7 @@
   "Nothing is playing. Start a player, or set the extension to analyse always.": "No se está reproduciendo nada. Iniciá un reproductor o configurá la extensión para analizar siempre.",
   "Real-time PipeWire/Cava spectrum analyser only (no equalizer sliders). Real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects).": "Analizador de espectro PipeWire/Cava en tiempo real únicamente (sin deslizadores de ecualizador). El ecualizador de audio real está en Ajustes de Audio de Hornero (PipeWire/EasyEffects).",
   "Silent": "Silencio",
+  "Spectrum": "Espectro",
   "Spectrum band": "Banda del espectro",
   "Spectrum of the output": "Espectro de la salida"
 }

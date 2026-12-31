@@ -23,11 +23,15 @@ def read_manifest(plugin_id: str) -> dict:
     return json.loads(read_text(plugin_id, "manifest.json"))
 
 
+def version_tuple(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
 class DirectControlsContractTests(unittest.TestCase):
     def test_studio_audio_direct_controls_and_sync(self):
         manifest = read_manifest("hornero-studio-audio")
-        self.assertEqual(manifest["version"], "3.2.0")
-        self.assertEqual(manifest["pluginKit"], 7)
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (3, 2, 0))
+        self.assertGreaterEqual(manifest["pluginKit"], 7)
         self.assertNotIn("Read-only", manifest["description"])
 
         for fname in ("Main.qml", "Dashboard.qml"):
@@ -57,8 +61,8 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_battery_power_profile_switcher_across_surfaces(self):
         manifest = read_manifest("hornero-battery")
-        self.assertEqual(manifest["version"], "3.1.0")
-        self.assertEqual(manifest["pluginKit"], 7)
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (3, 1, 0))
+        self.assertGreaterEqual(manifest["pluginKit"], 7)
         self.assertNotIn("Read-only", manifest["description"])
 
         for fname in ("Main.qml", "Dashboard.qml"):
@@ -76,8 +80,8 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_volume_inline_output_device_selector(self):
         manifest = read_manifest("hornero-volume")
-        self.assertEqual(manifest["version"], "3.1.0")
-        self.assertEqual(manifest["pluginKit"], 7)
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (3, 1, 0))
+        self.assertGreaterEqual(manifest["pluginKit"], 7)
 
         for fname in ("Main.qml", "Dashboard.qml"):
             src = read_text("hornero-volume", fname)
@@ -89,8 +93,8 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_microphone_input_slider_and_device_selector(self):
         manifest = read_manifest("hornero-microphone")
-        self.assertEqual(manifest["version"], "3.1.0")
-        self.assertEqual(manifest["pluginKit"], 7)
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (3, 1, 0))
+        self.assertGreaterEqual(manifest["pluginKit"], 7)
 
         for fname in ("Main.qml", "Dashboard.qml"):
             src = read_text("hornero-microphone", fname)
@@ -107,7 +111,7 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_studio_jobs_direct_controls(self):
         manifest = read_manifest("hornero-studio-jobs")
-        self.assertEqual(manifest["version"], "2.2.0")
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (2, 2, 0))
         self.assertNotIn("Read-only", manifest["description"])
 
         src = read_text("hornero-studio-jobs", "Main.qml")
@@ -126,7 +130,7 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_pomodoro_mode_set_fix_and_inline_toggle(self):
         manifest = read_manifest("hornero-pomodoro")
-        self.assertEqual(manifest["version"], "4.1.4")
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (4, 1, 4))
 
         src = read_text("hornero-pomodoro", "Main.qml")
         self.assertIn('command: ["horneroctl", "mode", "set", root.hookTarget]', src)
@@ -139,8 +143,8 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_gaming_hud_power_profile_switcher(self):
         manifest = read_manifest("hornero-gaming-hud")
-        self.assertEqual(manifest["version"], "1.1.0")
-        self.assertEqual(manifest["pluginKit"], 7)
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (1, 1, 0))
+        self.assertGreaterEqual(manifest["pluginKit"], 7)
 
         for fname in ("Main.qml", "Dashboard.qml"):
             src = read_text("hornero-gaming-hud", fname)
@@ -153,8 +157,8 @@ class DirectControlsContractTests(unittest.TestCase):
 
     def test_weather_inline_location_units_and_refresh(self):
         manifest = read_manifest("hornero-weather")
-        self.assertEqual(manifest["version"], "3.2.0")
-        self.assertEqual(manifest["pluginKit"], 7)
+        self.assertGreaterEqual(version_tuple(manifest["version"]), (3, 2, 0))
+        self.assertGreaterEqual(manifest["pluginKit"], 7)
 
         for fname in ("Bar.qml", "Main.qml"):
             src = read_text("hornero-weather", fname)

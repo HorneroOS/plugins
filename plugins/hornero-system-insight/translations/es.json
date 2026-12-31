@@ -1,14 +1,21 @@
 {
   "%1 SAMPLES": "%1 MUESTRAS",
-  "System Insight": "System Insight",
+  "%1 THREADS": "%1 HILOS",
   "CPU": "CPU",
-  "MEM": "MEM",
-  "GPU": "GPU",
-  "DISK": "DISCO",
+  "CPU Scope": "Osciloscopio de CPU",
   "CPU TEMP": "TEMP CPU",
-  "GPU TEMP": "TEMP GPU",
-  "MEMORY": "MEMORIA",
   "CORES": "NÚCLEOS",
+  "Collecting samples from the shared system provider.": "Recolectando muestras del proveedor compartido del sistema.",
+  "Core Matrix": "Matriz de núcleos",
   "Core load": "Carga del núcleo",
-  "Collecting samples from the shared system provider.": "Recolectando muestras del proveedor compartido del sistema."
+  "DISK": "DISCO",
+  "GPU": "GPU",
+  "GPU & Thermals": "GPU y temperaturas",
+  "GPU TEMP": "TEMP GPU",
+  "GPU and temperature readouts are hidden in Settings.": "Las lecturas de GPU y temperatura están ocultas en Ajustes.",
+  "MEM": "MEM",
+  "MEMORY": "MEMORIA",
+  "Memory & Disk": "Memoria y disco",
+  "Per-core load strips are disabled in Settings.": "Las barras de carga por núcleo están desactivadas en Ajustes.",
+  "System Insight": "System Insight"
 }

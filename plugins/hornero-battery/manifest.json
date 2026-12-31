@@ -1,9 +1,9 @@
 {
   "schemaVersion": 3,
-  "pluginKit": 7,
+  "pluginKit": 8,
   "id": "hornero-battery",
   "name": "Hornero Battery",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Contextual bar indicator with a Hornero Glyph and a popover/dashboard module showing charge, time left, rate, health and an interactive power profile switcher from the shared power provider.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -17,6 +17,52 @@
       "category": "System"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "batteryStatus",
+        "title": "Battery Status",
+        "entrypoint": "widgets/BatteryStatus.qml",
+        "description": "Charge percentage meter, wattage draw, and remaining time estimate.",
+        "glyph": "battery",
+        "width": 280,
+        "height": 150,
+        "minWidth": 190,
+        "minHeight": 104,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 200,
+            "height": 112
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 280,
+            "height": 150
+          }
+        ]
+      },
+      {
+        "id": "powerProfileTile",
+        "title": "Power Profile",
+        "entrypoint": "widgets/PowerProfileTile.qml",
+        "description": "1-click Power Saver, Balanced, and Performance profile switcher.",
+        "glyph": "bolt",
+        "width": 300,
+        "height": 116,
+        "minWidth": 200,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "defaultEnabled": false
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -29,6 +75,10 @@
       "minShellVersion": "2.6.0"
     },
     "changelog": [
+      {
+        "version": "3.2.0",
+        "notes": "Upgrade to PluginKit 8 desktop widget pack with Battery Status and Power Profile widgets."
+      },
       {
         "version": "3.1.0",
         "notes": "Upgrade to PluginKit 7: add interactive Power Saver / Balanced / Performance UiSegmentedControl via Power.setProfile() in both popover and dashboard card, available whenever Power.profile is present."
@@ -62,6 +112,8 @@
   "files": [
     "Main.qml",
     "Dashboard.qml",
+    "widgets/BatteryStatus.qml",
+    "widgets/PowerProfileTile.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -99,6 +151,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtX+s4/RrHzqybpd9X/cRHUNaiqNAvnugT9+TqsCDo6DmAKE3n3QRYB/wXeTwxc88V2VPBTPd7tWw9e+7pf6oUwU="
+    "signature": "RWQnjLS/B6bXtTquVeWeZq5GGP+2jUkZlYHljd/C4DTnfrwJcXkGwv5atPe7ieQRmEYiobaYptR4bJDNrGhrAeZkKMiA7grGbw8="
   }
 }

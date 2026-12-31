@@ -50,7 +50,7 @@ class PrivacyStructureTests(unittest.TestCase):
         self.assertLessEqual(settings["maxChars"]["default"], 5000)
 
     def test_pluginkit4_commands_match_the_handler(self):
-        self.assertEqual(self.manifest["pluginKit"], 4)
+        self.assertGreaterEqual(self.manifest["pluginKit"], 4)
         ids = [c["id"] for c in self.manifest["contributes"]["commands"]]
         self.assertEqual(ids, ["pause", "resume", "clear"])
         handler = self.sources["Commands.qml"]

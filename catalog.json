@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedFrom": "acddee31a4c55ab30516071db2fd713dcd00b7e3",
+  "generatedFrom": "fe3a7f15c93d4a3d23bd79a31ddf2c149ca323cd",
   "catalogSource": {
     "repo": "https://github.com/HorneroOS/plugins",
-    "rev": "acddee31a4c55ab30516071db2fd713dcd00b7e3"
+    "rev": "fe3a7f15c93d4a3d23bd79a31ddf2c149ca323cd"
   },
   "plugins": [
     {
       "id": "hornero-agenda",
       "name": "Hornero Agenda",
-      "version": "3.0.5",
+      "version": "3.1.0",
       "description": "Desktop widget of date facts (day, ISO week, quarter, day of year, days remaining, year progress) and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (dates-only fallback when none are configured).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -42,12 +42,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-agenda",
-      "sha256": "4c264cd2a4b8e7e788171e2d40ea35efd5bc23578c66fba61e9c5d03e181a52f",
+      "sha256": "3bba28bc629d7a0bc970fd491c67dab7508b80e60566043201665388bbf2f5b3",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "yearProgress",
+          "title": "Year Progress",
+          "glyph": "hourglass-high",
+          "width": 320,
+          "height": 220,
+          "instances": false
+        },
+        {
+          "id": "dayFocus",
+          "title": "Day Focus",
+          "glyph": "sun",
+          "width": 280,
+          "height": 160,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.1.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: yearProgress and dayFocus."
+          },
           {
             "version": "3.0.5",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -116,7 +139,7 @@
     {
       "id": "hornero-ai-usage",
       "name": "Hornero AI Usage",
-      "version": "4.3.0",
+      "version": "4.4.0",
       "description": "Agent Deck: every discovered coding-agent subscription in one place - provider-reported quota windows with resets, plans, and local activity. Unavailable quotas are labelled unknown, never guessed.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -162,13 +185,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-ai-usage",
-      "sha256": "11cf228cbecd42ccaf64ec9a23dd874821b9f7d8f861ab698a367ceed4502f14",
-      "pluginKit": 5,
+      "sha256": "4552b1a17d711a0e6541969a7b13cd9dc6cb7931dc0831a6fdab1c1a0521b3d3",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "quotaMeter",
+          "title": "Quota Meter",
+          "glyph": "gauge",
+          "width": 300,
+          "height": 170,
+          "instances": false
+        },
+        {
+          "id": "agentActivity",
+          "title": "Agent Activity",
+          "glyph": "robot",
+          "width": 360,
+          "height": 280,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "4.4.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Quota Meter and Agent Activity widgets."
+          },
           {
             "version": "4.3.0",
             "notes": "Native live Veasel integration on 127.0.0.1:4097: live Online/Offline status, reported token usage, and pending-approval indicator in Bar and Agents surfaces."
@@ -273,7 +318,7 @@
     {
       "id": "hornero-audio-deck",
       "name": "Hornero Audio Deck",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "description": "Audio Deck: a desktop instrument over the shared media, audio and spectrum providers: the real PipeWire spectrum as VU strips, the current track and the output volume. Real data only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -310,12 +355,43 @@
       },
       "trust": "official",
       "path": "plugins/hornero-audio-deck",
-      "sha256": "303378f67378961f6ac304240ec33c2bc4e0031262bbe046df06fff9f3c6417c",
+      "sha256": "d3e0fb8b14a160487da1d07c9d8cb15d607d1aeaddebc79d582f39564b95df02",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "spectrumAnalyzer",
+          "title": "Spectrum Analyzer",
+          "glyph": "wave-sine",
+          "width": 380,
+          "height": 170,
+          "instances": false
+        },
+        {
+          "id": "nowPlayingDeck",
+          "title": "Now Playing",
+          "glyph": "music",
+          "width": 340,
+          "height": 140,
+          "instances": false
+        },
+        {
+          "id": "mixerQuick",
+          "title": "Output Level",
+          "glyph": "volume-2",
+          "width": 300,
+          "height": 130,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.2.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: spectrumAnalyzer, nowPlayingDeck, and mixerQuick."
+          },
           {
             "version": "1.1.2",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -372,7 +448,7 @@
     {
       "id": "hornero-battery",
       "name": "Hornero Battery",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "description": "Contextual bar indicator with a Hornero Glyph and a popover/dashboard module showing charge, time left, rate, health and an interactive power profile switcher from the shared power provider.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -412,13 +488,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-battery",
-      "sha256": "06b1943da995a601e7764bea67f27d8c9079e1b18c853160e2d07dc84d27ecf3",
-      "pluginKit": 7,
+      "sha256": "ef7c4d4b8ebd38fc8cc76e4a0168a359480d70afb9999de48f8dfa2cea8d5caf",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "batteryStatus",
+          "title": "Battery Status",
+          "glyph": "battery",
+          "width": 280,
+          "height": 150,
+          "instances": false
+        },
+        {
+          "id": "powerProfileTile",
+          "title": "Power Profile",
+          "glyph": "bolt",
+          "width": 300,
+          "height": 116,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "2.6.0"
         },
         "changelog": [
+          {
+            "version": "3.2.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Battery Status and Power Profile widgets."
+          },
           {
             "version": "3.1.0",
             "notes": "Upgrade to PluginKit 7: add interactive Power Saver / Balanced / Performance UiSegmentedControl via Power.setProfile() in both popover and dashboard card, available whenever Power.profile is present."
@@ -523,7 +621,7 @@
     {
       "id": "hornero-calendar",
       "name": "Hornero Calendar",
-      "version": "3.1.6",
+      "version": "3.2.0",
       "description": "Desktop widget with a display clock, full date, square-celled month grid and optional shared calendar events over the Hornero.PluginKit time/calendar bridge (graceful dates-only fallback when none are configured).",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -575,12 +673,43 @@
       },
       "trust": "official",
       "path": "plugins/hornero-calendar",
-      "sha256": "fe8807a0c6da11c72e30ad7e0e4b615bc7d0d8234b6ed7d0dc002f18aca160cc",
+      "sha256": "7f5d9c325a0f105d85c089a6bd1b6921b404a043d8c0f00a9b24259013c7c891",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "monthGrid",
+          "title": "Month Grid",
+          "glyph": "calendar-month",
+          "width": 300,
+          "height": 270,
+          "instances": false
+        },
+        {
+          "id": "todayHero",
+          "title": "Today",
+          "glyph": "clock",
+          "width": 280,
+          "height": 130,
+          "instances": false
+        },
+        {
+          "id": "upcomingEvents",
+          "title": "Upcoming Events",
+          "glyph": "calendar",
+          "width": 320,
+          "height": 240,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.2.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: monthGrid, todayHero, and upcomingEvents."
+          },
           {
             "version": "3.1.6",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -713,7 +842,7 @@
     {
       "id": "hornero-clipboard",
       "name": "Hornero Clipboard",
-      "version": "1.0.4",
+      "version": "1.1.0",
       "description": "Opt-in local clipboard history (off by default): text only, kept in memory and never written to disk, skips password-manager secrets. When built-in clipboard history is active, search uses it while pause, resume, and clear stay available as commands.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -768,13 +897,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-clipboard",
-      "sha256": "5ba0cb6af04dff91dea70120cd8519e45a4065dc945a9c3af2e6a6fca419748c",
-      "pluginKit": 4,
+      "sha256": "5723c06075bfed37e4d9af5d67eef12abf1a819ee7bc62740609b9a1a5df8bed",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "clipboardPinboard",
+          "title": "Clipboard Pinboard",
+          "glyph": "clipboard",
+          "width": 320,
+          "height": 280,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "Upgrade to PluginKit 8: add clipboardPinboard desktop widget."
+          },
           {
             "version": "1.0.4",
             "notes": "patch"
@@ -821,7 +964,7 @@
     {
       "id": "hornero-containers",
       "name": "Hornero Containers",
-      "version": "1.0.7",
+      "version": "1.1.0",
       "description": "A read-only roster of your Podman and Docker containers: state, image, uptime and published ports. Never starts, stops or pulls anything. Says so plainly when no runtime answers.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -874,12 +1017,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-containers",
-      "sha256": "3920d5ba7c1996cee425140e81502d6a60a84751cdd815d16960019753385394",
+      "sha256": "74d840791bf4488b1df85a661ea78489df6352ecf6f07a2d8fd521933bde5818",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "containerRoster",
+          "title": "Container Roster",
+          "glyph": "server",
+          "width": 380,
+          "height": 300,
+          "instances": true
+        },
+        {
+          "id": "containerSummary",
+          "title": "Container Summary",
+          "glyph": "server-2",
+          "width": 280,
+          "height": 140,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: containerRoster (multi-instance) and containerSummary."
+          },
           {
             "version": "1.0.7",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -946,7 +1112,7 @@
     {
       "id": "hornero-countdown",
       "name": "Hornero Countdown",
-      "version": "3.2.3",
+      "version": "3.3.0",
       "description": "Bar timers: a countdown with 5/10/25 minute presets and a stopwatch behind one indicator, deadline and anchor based so sleep never loses time.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1014,18 +1180,39 @@
               "stopwatch"
             ],
             "description": "What the popover shows first."
+          },
+          "timerLabel": {
+            "type": "string",
+            "default": "",
+            "maxLength": 48,
+            "hidden": true,
+            "description": "Optional per-instance label for a pinned countdown widget."
           }
         }
       },
       "trust": "official",
       "path": "plugins/hornero-countdown",
-      "sha256": "cf954fbf36f9a244ccbc8bc4ae674263c59814e64653c6c1a29d328e7d3d6c46",
-      "pluginKit": 4,
+      "sha256": "92f590146445513eb73da7f64eafdf14cdc121b99f19d352f7f8059ad7351253",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "countdownCard",
+          "title": "Countdown Timer",
+          "glyph": "hourglass",
+          "width": 260,
+          "height": 230,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.3.0",
+            "notes": "Upgrade to PluginKit 8: add multi-instance countdownCard desktop widget."
+          },
           {
             "version": "3.2.3",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1079,16 +1266,16 @@
       "permissions": [
         {
           "kind": "settings",
-          "value": "accumulatedMs, deadlineEpochMs, defaultMinutes, defaultMode, remainingSeconds, showTenths, startedEpochMs, totalSeconds",
-          "en": "Stores only its own settings (accumulatedMs, deadlineEpochMs, defaultMinutes, defaultMode, remainingSeconds, showTenths, startedEpochMs, totalSeconds).",
-          "es": "Guarda solo su propia configuración (accumulatedMs, deadlineEpochMs, defaultMinutes, defaultMode, remainingSeconds, showTenths, startedEpochMs, totalSeconds)."
+          "value": "accumulatedMs, deadlineEpochMs, defaultMinutes, defaultMode, remainingSeconds, showTenths, startedEpochMs, timerLabel, totalSeconds",
+          "en": "Stores only its own settings (accumulatedMs, deadlineEpochMs, defaultMinutes, defaultMode, remainingSeconds, showTenths, startedEpochMs, timerLabel, totalSeconds).",
+          "es": "Guarda solo su propia configuración (accumulatedMs, deadlineEpochMs, defaultMinutes, defaultMode, remainingSeconds, showTenths, startedEpochMs, timerLabel, totalSeconds)."
         }
       ]
     },
     {
       "id": "hornero-device-battery",
       "name": "Hornero Device Battery",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "description": "Charge of the wireless things on your desk: game controllers, mice, keyboards, headsets, pens and phones, from UPower. Honest about devices that report no percentage.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1138,12 +1325,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-device-battery",
-      "sha256": "175f008d050b43942859ce48a28d420554c4f3b5052f1fa9a8ef33017fbd935e",
+      "sha256": "80365994ea6e547b19a0955f94b75a3372cfb23c2d155b545e71d2665b430391",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "deviceList",
+          "title": "Device Batteries",
+          "glyph": "devices",
+          "width": 360,
+          "height": 280,
+          "instances": false
+        },
+        {
+          "id": "compactStrip",
+          "title": "Battery Strip",
+          "glyph": "battery-3",
+          "width": 340,
+          "height": 120,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: deviceList and compactStrip."
+          },
           {
             "version": "1.0.6",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1200,7 +1410,7 @@
     {
       "id": "hornero-disk-usage",
       "name": "Hornero Disk Usage",
-      "version": "3.0.4",
+      "version": "3.1.0",
       "description": "Every physical disk as a partition bar with a dimension line, free space and a near-full flag from the shared system provider. Read-only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1222,6 +1432,12 @@
             "type": "boolean",
             "default": true,
             "description": "Show free space under each disk (additive in 2.0) and the nearly-full hint."
+          },
+          "pinnedMount": {
+            "type": "string",
+            "default": "/",
+            "maxLength": 128,
+            "description": "Mount path pinned by the Single Mount desktop widget (e.g. / or /home)."
           }
         },
         "providers": [
@@ -1230,12 +1446,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-disk-usage",
-      "sha256": "7d795d943cf623807cdcd59b79a5c1eba0380fea669e332a78e7c48a18eecca1",
+      "sha256": "77058ca337d5437cc555ababd01b62c3062475a640fd82a1ec98890ddf9a4340",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "mountsList",
+          "title": "Disk Mounts",
+          "glyph": "server",
+          "width": 340,
+          "height": 240,
+          "instances": false
+        },
+        {
+          "id": "singleMount",
+          "title": "Single Mount",
+          "glyph": "folder",
+          "width": 260,
+          "height": 140,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.1.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Disk Mounts and multi-instance Single Mount widgets."
+          },
           {
             "version": "3.0.4",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1283,16 +1522,16 @@
         },
         {
           "kind": "settings",
-          "value": "showFreeSpace, warnPercent",
-          "en": "Stores only its own settings (showFreeSpace, warnPercent).",
-          "es": "Guarda solo su propia configuración (showFreeSpace, warnPercent)."
+          "value": "pinnedMount, showFreeSpace, warnPercent",
+          "en": "Stores only its own settings (pinnedMount, showFreeSpace, warnPercent).",
+          "es": "Guarda solo su propia configuración (pinnedMount, showFreeSpace, warnPercent)."
         }
       ]
     },
     {
       "id": "hornero-elsewhen",
       "name": "Hornero Elsewhen",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "World timezone converter panel for distributed teams: scrub hours forward or back to compare meeting times and working-hour overlap across UTC, Americas, Europe and Asia. Pure-JS, no processes or network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1326,6 +1565,21 @@
             "type": "boolean",
             "default": true,
             "description": "Show cities currently outside working hours."
+          },
+          "timelineOffset": {
+            "type": "integer",
+            "default": 0,
+            "minimum": -720,
+            "maximum": 720,
+            "hidden": true,
+            "description": "Per-instance scrubbed hour offset in minutes."
+          },
+          "timelineTitle": {
+            "type": "string",
+            "default": "",
+            "maxLength": 48,
+            "hidden": true,
+            "description": "Optional per-instance label for a team overlap timeline."
           }
         },
         "providers": [
@@ -1334,12 +1588,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-elsewhen",
-      "sha256": "f5a864d7e19288bd75974b91d3d758bce548d768e3304f6a55ab62ffbcd4a4fc",
+      "sha256": "94bf83280367be99cd7a9621242e5e524654bb4587d5b5c8cfdcb0d40916091f",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "overlapTimeline",
+          "title": "Team Overlap Timeline",
+          "glyph": "arrows-left-right",
+          "width": 360,
+          "height": 280,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "Upgrade to PluginKit 8: add multi-instance overlapTimeline desktop widget."
+          },
           {
             "version": "1.0.1",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1359,16 +1628,16 @@
         },
         {
           "kind": "settings",
-          "value": "showOffHours, twentyFourHour, workEndHour, workStartHour",
-          "en": "Stores only its own settings (showOffHours, twentyFourHour, workEndHour, workStartHour).",
-          "es": "Guarda solo su propia configuración (showOffHours, twentyFourHour, workEndHour, workStartHour)."
+          "value": "showOffHours, timelineOffset, timelineTitle, twentyFourHour, workEndHour, workStartHour",
+          "en": "Stores only its own settings (showOffHours, timelineOffset, timelineTitle, twentyFourHour, workEndHour, workStartHour).",
+          "es": "Guarda solo su propia configuración (showOffHours, timelineOffset, timelineTitle, twentyFourHour, workEndHour, workStartHour)."
         }
       ]
     },
     {
       "id": "hornero-emoji",
       "name": "Hornero Emoji",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "description": "Emoji search in the launcher (>emoji) and an emoji picker card over the bundled Unicode 16.0 table. Local only: no history, no network, your skin tone and result count are settings.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1410,12 +1679,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-emoji",
-      "sha256": "b6d89a4c51cc9268ea311cac4f4dec98a040fa762bef3c81888af2a07fa3efd9",
+      "sha256": "d7acfb8125cc6e8f2d529491ac6cc8f2fd1be275ea2ab105564ed267f687423b",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "favoriteEmojis",
+          "title": "Favorite Emojis",
+          "glyph": "mood-smile",
+          "width": 280,
+          "height": 220,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "Upgrade to PluginKit 8: add responsive favoriteEmojis desktop widget."
+          },
           {
             "version": "1.0.2",
             "notes": "patch"
@@ -1448,7 +1732,7 @@
     {
       "id": "hornero-equalizer",
       "name": "Hornero Spectrum Visualizer",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "description": "Real-time PipeWire/Cava audio spectrum visualizer for the bar and its popover. Visual bars only (not a DSP equalizer); real audio EQ lives in Hornero Audio Settings (PipeWire/EasyEffects). Holds the analyser only while playing.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1505,12 +1789,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-equalizer",
-      "sha256": "fd7e708a0eaeae23ce11f51c61bb52045d56492d2be38b77d068a1032bd32c63",
+      "sha256": "0d34f360b1b5298db135cf3825d2febcc2b1733a8a813be593e8da53be774edc",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "desktopSpectrum",
+          "title": "Spectrum Visualizer",
+          "glyph": "chart-bar",
+          "width": 340,
+          "height": 160,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "Upgrade to PluginKit 8: add resizable desktopSpectrum desktop widget."
+          },
           {
             "version": "1.0.3",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1559,7 +1858,7 @@
     {
       "id": "hornero-forge-board",
       "name": "Hornero Forge Board",
-      "version": "1.0.7",
+      "version": "1.1.0",
       "description": "CI and pull-request status for the GitHub repositories you name, through the gh CLI session you already signed in. Read-only; stores and sees no token.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1610,12 +1909,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-forge-board",
-      "sha256": "b59f5620adb22d9efedde9f5b1b88f311c1c02cb46c30225ddcd7426f6ee72f1",
+      "sha256": "9273f386220a9b6e5f15b6b9b8e7a44c0bb2f655a6cbbed3d068985b1ee96724",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "ciRuns",
+          "title": "CI Runs",
+          "glyph": "rocket",
+          "width": 360,
+          "height": 260,
+          "instances": true
+        },
+        {
+          "id": "pullRequests",
+          "title": "Pull Requests",
+          "glyph": "hierarchy-2",
+          "width": 380,
+          "height": 280,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: ciRuns and pullRequests (multi-instance)."
+          },
           {
             "version": "1.0.7",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1718,7 +2040,7 @@
     {
       "id": "hornero-game-library",
       "name": "Hornero Game Library",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "description": "Local-only, read-only game library across Steam, Heroic, Lutris, and Epic Games Launcher local manifests with runtime hints, search, and safe launching. Zero polling, zero network, never reads credentials.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1765,13 +2087,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-game-library",
-      "sha256": "42005a43652157da44fbe141560b6505ea6837abf600b97a933ff54dfdc9175a",
-      "pluginKit": 4,
+      "sha256": "bcb535acc7aa1407165986e8b7335fde3e13d179f69d6d2cc96aad36ecaf17a7",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "quickLaunch",
+          "title": "Quick Launch",
+          "glyph": "device-gamepad-2",
+          "width": 440,
+          "height": 260,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with responsive Quick Launch game grid widget."
+          },
           {
             "version": "1.0.3",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -1826,7 +2162,7 @@
     {
       "id": "hornero-gaming-hud",
       "name": "Hornero Gaming Readiness",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Genuine gaming readiness in the bar and dashboard: GameMode, Gamescope, MangoHud, UPower controllers, SCX/power profile, kernel/EAC summary, and Gaming mode toggle. Zero injection, zero fake metrics, zero polling in Gaming mode.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -1872,13 +2208,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-gaming-hud",
-      "sha256": "f68923e7e5e2caea1910d5e7dfd2dbb8be2bd7a4326bcd798df39e9e68368cbd",
-      "pluginKit": 7,
+      "sha256": "971a3dee4a52e07a68fd225c3b6bcc7b7b35d8853dc49591c6e46d6cb483aa7e",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "readinessPanel",
+          "title": "Gaming Readiness",
+          "glyph": "device-gamepad",
+          "width": 340,
+          "height": 230,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "2.6.0"
         },
         "changelog": [
+          {
+            "version": "1.2.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Readiness Panel widget."
+          },
           {
             "version": "1.1.0",
             "notes": "Upgrade to PluginKit 7: add direct Saver / Balanced / Perf UiSegmentedControl power profile switcher via Power.setProfile() in popover and dashboard card."
@@ -1949,7 +2299,7 @@
     {
       "id": "hornero-git-board",
       "name": "Hornero Git Board",
-      "version": "1.0.7",
+      "version": "1.1.0",
       "description": "A read-only status board for the repositories you name: branch, ahead/behind, staged, changed, untracked and conflicted counts and the last commit. Local git only, no network, never writes.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2005,12 +2355,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-git-board",
-      "sha256": "28e38b04f828553eff4a01648419ff53b374b212420df6a4b66b4a9e3bb28b1d",
+      "sha256": "da96d4f760566c013630c59481729337a0d4c8cc26ad31e0fd82b98bb6159b7e",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "repoBoard",
+          "title": "Repository Board",
+          "glyph": "code",
+          "width": 380,
+          "height": 320,
+          "instances": true
+        },
+        {
+          "id": "repoStatusBadge",
+          "title": "Repo Status Badge",
+          "glyph": "circle-check",
+          "width": 260,
+          "height": 130,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: repoBoard and repoStatusBadge (multi-instance)."
+          },
           {
             "version": "1.0.7",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -2071,7 +2444,7 @@
     {
       "id": "hornero-github-stats",
       "name": "Hornero Dev Pulse",
-      "version": "1.0.9",
+      "version": "1.1.0",
       "description": "Dev Pulse: GitHub development activity through your existing gh sign-in - contributions, pull requests, reviews, an actionable inbox, and an optional side-by-side with Agent Deck AI usage. Local-first; unknown metrics stay unknown.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2128,13 +2501,43 @@
       },
       "trust": "official",
       "path": "plugins/hornero-github-stats",
-      "sha256": "29fdf786a2f20a32053ad07520ad130b167c81648fc271c4c13ce68621de06fb",
-      "pluginKit": 5,
+      "sha256": "871b32c3b7a3d224226e255a10275d1fdb5eb477ea9a191b8bab0c44943c6cc6",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "commitPulse",
+          "title": "Commit Pulse",
+          "glyph": "activity",
+          "width": 300,
+          "height": 170,
+          "instances": false
+        },
+        {
+          "id": "reviewQueue",
+          "title": "Review Queue",
+          "glyph": "checklist",
+          "width": 360,
+          "height": 260,
+          "instances": false
+        },
+        {
+          "id": "repoHighlights",
+          "title": "Repo Highlights",
+          "glyph": "folders",
+          "width": 320,
+          "height": 240,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Commit Pulse, Review Queue, and multi-instance Repo Highlights widgets."
+          },
           {
             "version": "1.0.9",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -2213,7 +2616,7 @@
     {
       "id": "hornero-metronome",
       "name": "Hornero Metronome",
-      "version": "3.0.5",
+      "version": "3.1.0",
       "description": "Compact bar metronome with a popover (BPM slider plus minus/plus), deadline-scheduled beats that skip missed beats after sleep, and optional first-beat accent. No processes, no network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2247,12 +2650,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-metronome",
-      "sha256": "e5f1393a9199806df8d5c802510675f022d4f6ece26ae7822df8720b86e15440",
+      "sha256": "e27defb0e872d957cb78160d45db300b8f98777d3359ad0d03f5db70579d8488",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "metronomePad",
+          "title": "Metronome Pad",
+          "glyph": "activity",
+          "width": 260,
+          "height": 210,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.1.0",
+            "notes": "Upgrade to PluginKit 8: add metronomePad desktop widget with Tap Tempo."
+          },
           {
             "version": "3.0.5",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -2307,7 +2725,7 @@
     {
       "id": "hornero-microphone",
       "name": "Hornero Microphone",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "description": "Compact bar indicator, details popover and dashboard card for microphone mute, input volume slider, and 1-click input device switching over the shared PluginKit Audio facade. Never records audio.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2335,13 +2753,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-microphone",
-      "sha256": "b08aa1e2637fd90baff6904393aa1312f9d0586976132b91c77531d482d8d20e",
-      "pluginKit": 7,
+      "sha256": "c04dd492ff12a36b1030de152625409b18225a63b57d136af96e74f7e0ed5762",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "micControl",
+          "title": "Microphone",
+          "glyph": "microphone",
+          "width": 300,
+          "height": 140,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "2.6.0"
         },
         "changelog": [
+          {
+            "version": "3.2.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Mic Control widget."
+          },
           {
             "version": "3.1.0",
             "notes": "Upgrade to PluginKit 7: add input volume UiSlider via Audio.setSourceVolume() and 1-click input device selector over Audio.sources and Audio.setInputDevice(), removing the shell settings redirect."
@@ -2406,7 +2838,7 @@
     {
       "id": "hornero-moon-phase",
       "name": "Hornero Moon Phase",
-      "version": "3.1.4",
+      "version": "3.2.0",
       "description": "Desktop widget and bar indicator for the approximate moon phase and illumination from a synodic approximation with northern/southern hemisphere orientation. Always labelled approximate.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2458,12 +2890,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-moon-phase",
-      "sha256": "db47b12da4d80d531836502683cee4d727f8829f77f97fc473c7898805c1c5ea",
+      "sha256": "89ee6fce0a3af1a14c2a56e905533d2bc21a3c8444aad2d14be092e66c641edc",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "moonDial",
+          "title": "Moon Dial",
+          "glyph": "moon",
+          "width": 280,
+          "height": 170,
+          "instances": false
+        },
+        {
+          "id": "lunarAlmanac",
+          "title": "Lunar Almanac",
+          "glyph": "moon-stars",
+          "width": 300,
+          "height": 180,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.79"
         },
         "changelog": [
+          {
+            "version": "3.2.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: moonDial and lunarAlmanac."
+          },
           {
             "version": "3.1.4",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -2540,7 +2995,7 @@
     {
       "id": "hornero-network-scope",
       "name": "Hornero Network Scope",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "description": "Network Scope: a desktop instrument over the shared network provider: download and upload oscilloscopes with stated scales, current rates, Wi-Fi signal and session totals. Real telemetry only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2579,12 +3034,43 @@
       },
       "trust": "official",
       "path": "plugins/hornero-network-scope",
-      "sha256": "67b02b0c970b467b7d1b617a2f07ad09e4b5a1044c8bff617be7b84dfc49d698",
+      "sha256": "3c6cb5db6c9b5de7279d1bc4a8d12ec7e12d8f59ba2e782ca7662ecb7f304e80",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "downUpScope",
+          "title": "Down & Up Scope",
+          "glyph": "activity",
+          "width": 420,
+          "height": 260,
+          "instances": false
+        },
+        {
+          "id": "throughputCompact",
+          "title": "Throughput",
+          "glyph": "arrows-diff",
+          "width": 280,
+          "height": 150,
+          "instances": false
+        },
+        {
+          "id": "linkSummary",
+          "title": "Link & Totals",
+          "glyph": "wifi",
+          "width": 300,
+          "height": 200,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.2.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: downUpScope, throughputCompact, and linkSummary."
+          },
           {
             "version": "1.1.2",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -2629,7 +3115,7 @@
     {
       "id": "hornero-now-playing",
       "name": "Hornero Now Playing",
-      "version": "3.1.1",
+      "version": "3.2.0",
       "description": "Compact bar indicator, details popover and dashboard card over the shared PluginKit Media (MPRIS) facade with album artwork, playback progress, capability-gated transport, and graceful no-player and idle-player states.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2669,12 +3155,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-now-playing",
-      "sha256": "c615d58e6e20ae5cdde029ea1dea652767ba2eabf151a24502a2d33091956796",
+      "sha256": "343208b5e3c0b6b6bab5dfaedbd79fbe9fa9185c501130bd41821c10b427b1d4",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "mediaCard",
+          "title": "Now Playing Card",
+          "glyph": "music",
+          "width": 320,
+          "height": 210,
+          "instances": false
+        },
+        {
+          "id": "miniTransport",
+          "title": "Mini Transport",
+          "glyph": "player-play",
+          "width": 300,
+          "height": 96,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.2.0",
+            "notes": "Upgrade to PluginKit 8: add mediaCard and miniTransport desktop widgets."
+          },
           {
             "version": "3.1.1",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -2735,7 +3244,7 @@
     {
       "id": "hornero-pomodoro",
       "name": "Hornero Pomodoro",
-      "version": "4.1.4",
+      "version": "4.2.0",
       "description": "Pomodoro: a bar focus timer with short and long breaks, deadline-correct timing across sleep and reload, and an optional hook that switches the shell to the Focus experience while you focus and puts your mode back afterwards.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2828,10 +3337,32 @@
       },
       "trust": "official",
       "path": "plugins/hornero-pomodoro",
-      "sha256": "d02508ccf3d83706ffa2869f8abcdd9a51cf155907d24716e7c679716b25ff8c",
-      "pluginKit": 4,
+      "sha256": "4e311a0e48b042d762cdde647db3490385c420426441481a94070441177b2ece",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "focusDial",
+          "title": "Focus Dial",
+          "glyph": "hourglass",
+          "width": 260,
+          "height": 240,
+          "instances": false
+        },
+        {
+          "id": "compactPill",
+          "title": "Pomodoro Pill",
+          "glyph": "clock",
+          "width": 220,
+          "height": 100,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "changelog": [
+          {
+            "version": "4.2.0",
+            "notes": "Upgrade to PluginKit 8: add focusDial and compactPill desktop widgets."
+          },
           {
             "version": "4.1.4",
             "notes": "Fix experience hook CLI command (horneroctl mode set) and replace Settings redirect with an inline Focus mode while running UiToggle."
@@ -2923,7 +3454,7 @@
     {
       "id": "hornero-port-watch",
       "name": "Hornero Port Watch",
-      "version": "1.0.5",
+      "version": "1.1.0",
       "description": "What is listening on this machine, and what is free: ports, protocol, how far each bind reaches and the owning process when the kernel lets you see it. Watch the ports your projects need. Read-only, local.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -2985,12 +3516,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-port-watch",
-      "sha256": "f72ab30ef095aea8517acac62406ab18916e78f24d449b30aadea115e72beeac",
+      "sha256": "4d0e00c0ee10e385af31347c94ece1f96b2e02b53813021f79e093c21389e391",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "portTable",
+          "title": "Port Table",
+          "glyph": "radar",
+          "width": 380,
+          "height": 300,
+          "instances": true
+        },
+        {
+          "id": "watchedPortsStrip",
+          "title": "Watched Ports",
+          "glyph": "plug-connected",
+          "width": 320,
+          "height": 120,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.1.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: portTable and watchedPortsStrip (multi-instance)."
+          },
           {
             "version": "1.0.5",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -3043,7 +3597,7 @@
     {
       "id": "hornero-quick-notes",
       "name": "Hornero Quick Notes",
-      "version": "3.0.4",
+      "version": "3.1.0",
       "description": "Dashboard card with one persistent note saved through PluginKit Settings. Debounced autosave, Ctrl+S, flush on unload, clear confirmation, no processes or network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3071,17 +3625,51 @@
             "type": "boolean",
             "default": true,
             "description": "Show the character/word count line (shown in 1.x)."
+          },
+          "noteTitle": {
+            "type": "string",
+            "default": "",
+            "maxLength": 80,
+            "hidden": true,
+            "description": "Per-instance sticky note title."
+          },
+          "noteTone": {
+            "type": "enum",
+            "default": "signal",
+            "options": [
+              "signal",
+              "cue",
+              "phosphor",
+              "neutral"
+            ],
+            "hidden": true,
+            "description": "Per-instance sticky note accent tone."
           }
         }
       },
       "trust": "official",
       "path": "plugins/hornero-quick-notes",
-      "sha256": "111bd4c99b5e20020fc4aaceb2ce78db34ad105b215bcc8e95a9c46f931d155b",
+      "sha256": "0287a3cdb9188e995f6dd42a3054d8041b5b0820df820918a3bcce27e0082a6f",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "stickyNote",
+          "title": "Sticky Note",
+          "glyph": "pencil",
+          "width": 260,
+          "height": 240,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.1.0",
+            "notes": "Upgrade to PluginKit 8: add resizable, multi-instance stickyNote desktop widget."
+          },
           {
             "version": "3.0.4",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -3123,16 +3711,16 @@
       "permissions": [
         {
           "kind": "settings",
-          "value": "autoSaveDelayMs, note, showCounts",
-          "en": "Stores only its own settings (autoSaveDelayMs, note, showCounts).",
-          "es": "Guarda solo su propia configuración (autoSaveDelayMs, note, showCounts)."
+          "value": "autoSaveDelayMs, note, noteTitle, noteTone, showCounts",
+          "en": "Stores only its own settings (autoSaveDelayMs, note, noteTitle, noteTone, showCounts).",
+          "es": "Guarda solo su propia configuración (autoSaveDelayMs, note, noteTitle, noteTone, showCounts)."
         }
       ]
     },
     {
       "id": "hornero-studio-audio",
       "name": "Hornero Studio Audio",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "description": "Bar indicator, popover, dashboard card, and quick-setting tile for Studio audio mode, Temporary Performance, and output volume/mute with direct 1-click controls synchronized across surfaces.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3164,13 +3752,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-audio",
-      "sha256": "0a4c884ab4fa02de48a9b70f0783d81e9e1578fa46eb9875c26ff74ec8ae7b47",
-      "pluginKit": 7,
+      "sha256": "620d8516030965a55596edd5714e6b312e14b2300f4df13422cd3189e511283b",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "studioMonitor",
+          "title": "Studio Monitor",
+          "glyph": "wave-sine",
+          "width": 340,
+          "height": 230,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "2.6.0"
         },
         "changelog": [
+          {
+            "version": "3.3.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Studio Monitor widget."
+          },
           {
             "version": "3.2.0",
             "notes": "Upgrade to PluginKit 7: replace read-only copy with direct UiSegmentedControl for Studio audio mode, Temporary Performance UiToggle, output UiSlider/mute, and cross-surface action-locked synchronization."
@@ -3273,7 +3875,7 @@
     {
       "id": "hornero-studio-jobs",
       "name": "Hornero Studio Jobs",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Render and export job monitor and controller for HorneroOS Studio: lists queued, running, finished and interrupted jobs with inline log inspection, cancellation, and two-step confirmed execution.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3314,12 +3916,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-studio-jobs",
-      "sha256": "040f89c22c7152e8148a860727ae58cae8b2e13019d6f9b55c1ae0d86e0f61ae",
+      "sha256": "74ce86ecd8c5c5ba1001db2c961e2e97cb69e25dd7950cc5d15a3d3ae1b8b200",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "jobsQueue",
+          "title": "Studio Jobs",
+          "glyph": "movie",
+          "width": 340,
+          "height": 240,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.2.72"
         },
         "changelog": [
+          {
+            "version": "2.3.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with scrollable Jobs Queue widget."
+          },
           {
             "version": "2.2.0",
             "notes": "Add per-job Log viewer, Cancel action for queued jobs, two-step armed Run -> Confirm run execution, and compact Refresh button."
@@ -3384,7 +4001,7 @@
     {
       "id": "hornero-system-insight",
       "name": "Hornero System Insight",
-      "version": "1.1.3",
+      "version": "1.2.0",
       "description": "System Insight: a desktop instrument over the shared system provider: a CPU oscilloscope from the shared Telemetry history, segmented meters, per-core load strips and temperatures. Real telemetry only.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3438,12 +4055,51 @@
       },
       "trust": "official",
       "path": "plugins/hornero-system-insight",
-      "sha256": "efe7223dedc5522830dd69abf15aba1dd2b23af6bb9695e6b31c963770e66338",
+      "sha256": "fd0f03491d2ec2b8079f9bb8840d4f335ab061fc11e95b94da256bb7ea7c2b89",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "cpuScope",
+          "title": "CPU Scope",
+          "glyph": "cpu",
+          "width": 380,
+          "height": 200,
+          "instances": false
+        },
+        {
+          "id": "memoryMeters",
+          "title": "Memory & Disk",
+          "glyph": "memory",
+          "width": 340,
+          "height": 220,
+          "instances": false
+        },
+        {
+          "id": "gpuThermal",
+          "title": "GPU & Thermals",
+          "glyph": "temperature",
+          "width": 320,
+          "height": 190,
+          "instances": false
+        },
+        {
+          "id": "coreMatrix",
+          "title": "Core Matrix",
+          "glyph": "cpu-2",
+          "width": 320,
+          "height": 160,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.2.0",
+            "notes": "PluginKit 8 multi-widget desktop pack: cpuScope, memoryMeters, gpuThermal, and coreMatrix."
+          },
           {
             "version": "1.1.3",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -3496,7 +4152,7 @@
     {
       "id": "hornero-tailscale",
       "name": "Hornero Tailscale",
-      "version": "1.1.4",
+      "version": "1.2.0",
       "description": "Tailscale VPN status pill and dashboard card: connection state, tailnet IP, active exit node, online peers and one-click connect/disconnect toggle.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3532,13 +4188,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-tailscale",
-      "sha256": "4b210169c517da3199915c7895d41941d23811491c580761dbb13b0f28528a45",
-      "pluginKit": 4,
+      "sha256": "a91732ad016160247dfb0ac92d6f5892b9e9193ac2ae0e16e6eb8f3c17dfde0a",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "tailnetStatus",
+          "title": "Tailnet Status",
+          "glyph": "shield-lock",
+          "width": 300,
+          "height": 170,
+          "instances": false
+        },
+        {
+          "id": "peerRoster",
+          "title": "Tailnet Peers",
+          "glyph": "devices",
+          "width": 320,
+          "height": 240,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "1.2.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Tailnet Status and Tailnet Peers widgets."
+          },
           {
             "version": "1.1.4",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -3587,7 +4265,7 @@
     {
       "id": "hornero-toolbox",
       "name": "Hornero Toolbox",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Eight everyday tools in one Signal card plus >toolbox launcher quick actions: calculator, unit converter, base converter, colour with WCAG contrast, date maths, JSON format/minify, text transforms and an optional daily-cached currency converter.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3684,18 +4362,133 @@
             "hidden": true,
             "maxLength": 4096,
             "description": "Locally cached daily ECB exchange rates (JSON)."
+          },
+          "calcExpression": {
+            "type": "string",
+            "default": "",
+            "maxLength": 256,
+            "hidden": true,
+            "description": "Per-instance calculator expression."
+          },
+          "currencyFrom": {
+            "type": "string",
+            "default": "USD",
+            "maxLength": 8,
+            "hidden": true,
+            "description": "Per-instance source currency code."
+          },
+          "currencyTo": {
+            "type": "string",
+            "default": "EUR",
+            "maxLength": 8,
+            "hidden": true,
+            "description": "Per-instance target currency code."
+          },
+          "currencyAmount": {
+            "type": "string",
+            "default": "100",
+            "maxLength": 32,
+            "hidden": true,
+            "description": "Per-instance currency conversion amount."
+          },
+          "fgHex": {
+            "type": "string",
+            "default": "#E8A33D",
+            "minLength": 4,
+            "maxLength": 7,
+            "hidden": true,
+            "description": "Per-instance foreground hex colour."
+          },
+          "bgHex": {
+            "type": "string",
+            "default": "#181A1F",
+            "minLength": 4,
+            "maxLength": 7,
+            "hidden": true,
+            "description": "Per-instance background hex colour."
+          },
+          "unitCategory": {
+            "type": "enum",
+            "default": "length",
+            "options": [
+              "length",
+              "mass",
+              "data",
+              "temperature"
+            ],
+            "hidden": true,
+            "description": "Per-instance unit conversion category."
+          },
+          "unitFrom": {
+            "type": "string",
+            "default": "mm",
+            "maxLength": 16,
+            "hidden": true,
+            "description": "Per-instance source unit."
+          },
+          "unitTo": {
+            "type": "string",
+            "default": "cm",
+            "maxLength": 16,
+            "hidden": true,
+            "description": "Per-instance target unit."
+          },
+          "unitValue": {
+            "type": "string",
+            "default": "1",
+            "maxLength": 32,
+            "hidden": true,
+            "description": "Per-instance unit input value."
           }
         }
       },
       "trust": "official",
       "path": "plugins/hornero-toolbox",
-      "sha256": "c144052ef6e48306a8b6ed45040af8fc7380b0eb868bf8604a3813c49bcec52b",
-      "pluginKit": 4,
+      "sha256": "71b67ba97df0abeb017bd20c818b0a7cb61861d1db1d3405e5f23a9f975d8678",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "calculator",
+          "title": "Calculator",
+          "glyph": "calculator",
+          "width": 260,
+          "height": 280,
+          "instances": true
+        },
+        {
+          "id": "currencyConverter",
+          "title": "Currency Converter",
+          "glyph": "arrows-exchange",
+          "width": 280,
+          "height": 240,
+          "instances": true
+        },
+        {
+          "id": "colourContrast",
+          "title": "Colour & Contrast",
+          "glyph": "contrast",
+          "width": 280,
+          "height": 250,
+          "instances": true
+        },
+        {
+          "id": "unitConverter",
+          "title": "Unit Converter",
+          "glyph": "scale",
+          "width": 280,
+          "height": 220,
+          "instances": true
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.0"
         },
         "changelog": [
+          {
+            "version": "1.2.0",
+            "notes": "Upgrade to PluginKit 8: add 4 multi-instance desktop widgets (calculator, currencyConverter, colourContrast, unitConverter)."
+          },
           {
             "version": "1.1.1",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -3747,16 +4540,16 @@
         },
         {
           "kind": "settings",
-          "value": "currencyCache, defaultCategory, defaultHex, defaultTextMode, defaultTool, indentSpaces, precision, showCounts, showKeypad, showUtcNote, uppercaseHex",
-          "en": "Stores only its own settings (currencyCache, defaultCategory, defaultHex, defaultTextMode, defaultTool, indentSpaces, precision, showCounts, showKeypad, showUtcNote, uppercaseHex).",
-          "es": "Guarda solo su propia configuración (currencyCache, defaultCategory, defaultHex, defaultTextMode, defaultTool, indentSpaces, precision, showCounts, showKeypad, showUtcNote, uppercaseHex)."
+          "value": "bgHex, calcExpression, currencyAmount, currencyCache, currencyFrom, currencyTo, defaultCategory, defaultHex, defaultTextMode, defaultTool, fgHex, indentSpaces, precision, showCounts, showKeypad, showUtcNote, unitCategory, unitFrom, unitTo, unitValue, uppercaseHex",
+          "en": "Stores only its own settings (bgHex, calcExpression, currencyAmount, currencyCache, currencyFrom, currencyTo, defaultCategory, defaultHex, defaultTextMode, defaultTool, fgHex, indentSpaces, precision, showCounts, showKeypad, showUtcNote, unitCategory, unitFrom, unitTo, unitValue, uppercaseHex).",
+          "es": "Guarda solo su propia configuración (bgHex, calcExpression, currencyAmount, currencyCache, currencyFrom, currencyTo, defaultCategory, defaultHex, defaultTextMode, defaultTool, fgHex, indentSpaces, precision, showCounts, showKeypad, showUtcNote, unitCategory, unitFrom, unitTo, unitValue, uppercaseHex)."
         }
       ]
     },
     {
       "id": "hornero-uptime",
       "name": "Hornero Uptime",
-      "version": "3.0.6",
+      "version": "3.1.0",
       "description": "Bar indicator plus popover and dashboard session detail (live uptime and derived boot time) over the shared PluginKit system provider. Zero subprocesses; unavailable state instead of a fabricated zero.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3784,12 +4577,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-uptime",
-      "sha256": "367ddffd69f36636e5aaa52d0aa17b93c1adf5e5bbd002d7e0126a868a21a099",
+      "sha256": "c79e47f089429eb2584af7bdcb58df5762f4efa3d6757fa1820191d1cded9b34",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "uptimeBadge",
+          "title": "Uptime Badge",
+          "glyph": "clock",
+          "width": 240,
+          "height": 116,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.3.10"
         },
         "changelog": [
+          {
+            "version": "3.1.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Uptime Badge widget."
+          },
           {
             "version": "3.0.6",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -3858,7 +4666,7 @@
     {
       "id": "hornero-volume",
       "name": "Hornero Volume",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "description": "Compact bar indicator, details popover and dashboard card for output volume and 1-click output device switching over the shared PluginKit Audio facade, with honest muted and no-output-device states.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -3886,13 +4694,27 @@
       },
       "trust": "official",
       "path": "plugins/hornero-volume",
-      "sha256": "8f8f3395bb2fd9e70a53a99d4c7a821001b88f958c989c8581ed09a1107cbe55",
-      "pluginKit": 7,
+      "sha256": "fcb8602193001c3b962c7224c1076f58c88a40593c290ad00709e5117027910c",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "volumeFader",
+          "title": "Volume Fader",
+          "glyph": "volume",
+          "width": 300,
+          "height": 140,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "2.6.0"
         },
         "changelog": [
+          {
+            "version": "3.2.0",
+            "notes": "Upgrade to PluginKit 8 desktop widget pack with Volume Fader widget."
+          },
           {
             "version": "3.1.0",
             "notes": "Upgrade to PluginKit 7: replace shell audio settings redirect with direct 1-click output device selector over Audio.sinks and Audio.setOutputDevice()."
@@ -3957,7 +4779,7 @@
     {
       "id": "hornero-weather",
       "name": "Hornero Weather",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "description": "Dashboard card and contextual bar indicator complementing native Weather with inline location entry, °C/°F unit toggle, refresh, configurable density, wind-threshold alert and forecast detail.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -4029,13 +4851,43 @@
       },
       "trust": "official",
       "path": "plugins/hornero-weather",
-      "sha256": "41a342d499d536a2c9ea906ac38a4391254131b52e24cf80e00f1b71f867d861",
-      "pluginKit": 7,
+      "sha256": "c738bb86c104cf8d2bd0929374e647fc3c45b32e9df2c9bfef1759aefb7ec39c",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "currentConditions",
+          "title": "Current Weather",
+          "glyph": "cloud",
+          "width": 260,
+          "height": 200,
+          "instances": false
+        },
+        {
+          "id": "forecastStrip",
+          "title": "Forecast Strip",
+          "glyph": "calendar",
+          "width": 340,
+          "height": 140,
+          "instances": false
+        },
+        {
+          "id": "daylightArc",
+          "title": "Daylight Arc",
+          "glyph": "sunset",
+          "width": 260,
+          "height": 180,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "2.6.0"
         },
         "changelog": [
+          {
+            "version": "3.3.0",
+            "notes": "Upgrade to PluginKit 8: add currentConditions, forecastStrip, and daylightArc desktop widgets."
+          },
           {
             "version": "3.2.0",
             "notes": "Upgrade to PluginKit 7: add inline location UiTextField + Apply, °C / °F UiSegmentedControl, and Refresh button in both Bar popover and Dashboard card."
@@ -4114,7 +4966,7 @@
     {
       "id": "hornero-world-clock",
       "name": "Hornero World Clock",
-      "version": "3.2.4",
+      "version": "3.3.0",
       "description": "Dashboard card with local, UTC and three selectable cities. Pure-JS rule-based offsets (fixed, EU, US and southern DST rules) labelled per row; no processes or network.",
       "author": "HorneroOS contributors",
       "license": "MIT",
@@ -4225,6 +5077,26 @@
             "type": "boolean",
             "default": false,
             "description": "Bar indicator: show seconds in the local and second-zone times."
+          },
+          "widgetCity": {
+            "type": "enum",
+            "default": "buenos-aires",
+            "options": [
+              "utc",
+              "buenos-aires",
+              "new-york",
+              "chicago",
+              "los-angeles",
+              "london",
+              "madrid",
+              "berlin",
+              "new-delhi",
+              "tokyo",
+              "sydney",
+              "auckland"
+            ],
+            "hidden": true,
+            "description": "Selected city for a pinned City Clock widget instance."
           }
         },
         "providers": [
@@ -4233,12 +5105,35 @@
       },
       "trust": "official",
       "path": "plugins/hornero-world-clock",
-      "sha256": "01aabf9779476974731c9ce78067f21a5486864660fc77af64079d12ff301d21",
+      "sha256": "9f78986517414b65e8b742bea3ec38b98e54232cc61adb3d8631c3160874173f",
+      "pluginKit": 8,
+      "desktopWidgets": [
+        {
+          "id": "cityClock",
+          "title": "City Clock",
+          "glyph": "clock",
+          "width": 240,
+          "height": 150,
+          "instances": true
+        },
+        {
+          "id": "worldBoard",
+          "title": "World Clock Board",
+          "glyph": "world",
+          "width": 320,
+          "height": 260,
+          "instances": false
+        }
+      ],
       "marketplace": {
         "compatibility": {
           "minShellVersion": "1.0.0"
         },
         "changelog": [
+          {
+            "version": "3.3.0",
+            "notes": "Upgrade to PluginKit 8: add multi-instance cityClock and worldBoard desktop widgets."
+          },
           {
             "version": "3.2.4",
             "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -4294,9 +5189,9 @@
         },
         {
           "kind": "settings",
-          "value": "barShowSeconds, barZone, city1, city2, city3, showLocal, showSeconds, showUtc, twentyFourHour",
-          "en": "Stores only its own settings (barShowSeconds, barZone, city1, city2, city3, showLocal, showSeconds, showUtc, twentyFourHour).",
-          "es": "Guarda solo su propia configuración (barShowSeconds, barZone, city1, city2, city3, showLocal, showSeconds, showUtc, twentyFourHour)."
+          "value": "barShowSeconds, barZone, city1, city2, city3, showLocal, showSeconds, showUtc, twentyFourHour, widgetCity",
+          "en": "Stores only its own settings (barShowSeconds, barZone, city1, city2, city3, showLocal, showSeconds, showUtc, twentyFourHour, widgetCity).",
+          "es": "Guarda solo su propia configuración (barShowSeconds, barZone, city1, city2, city3, showLocal, showSeconds, showUtc, twentyFourHour, widgetCity)."
         }
       ]
     }

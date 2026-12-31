@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "hornero-emoji",
   "name": "Hornero Emoji",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Emoji search in the launcher (>emoji) and an emoji picker card over the bundled Unicode 16.0 table. Local only: no history, no network, your skin tone and result count are settings.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -32,6 +32,10 @@
     },
     "changelog": [
       {
+        "version": "1.1.0",
+        "notes": "Upgrade to PluginKit 8: add responsive favoriteEmojis desktop widget."
+      },
+      {
         "version": "1.0.2",
         "notes": "patch"
       },
@@ -52,7 +56,8 @@
     "EmojiSearch.js",
     "README.md",
     "LICENSE",
-    "translations/es.json"
+    "translations/es.json",
+    "widgets/FavoriteEmojis.qml"
   ],
   "capabilities": {
     "processCommands": [
@@ -87,8 +92,28 @@
       }
     }
   },
+  "pluginKit": 8,
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "favoriteEmojis",
+        "title": "Favorite Emojis",
+        "entrypoint": "widgets/FavoriteEmojis.qml",
+        "description": "Clickable emoji quick-copy grid with search and responsive column layout.",
+        "glyph": "mood-smile",
+        "width": 280,
+        "height": 220,
+        "minWidth": 160,
+        "minHeight": 120,
+        "resizable": true,
+        "anchor": "bottom-right",
+        "instances": false,
+        "defaultEnabled": false
+      }
+    ]
+  },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtXj+IOTeeZjqFMwmJH1EQbMTXYZWNqKlgBMy2JN+mHufXi2XTGE3/D8RTU5dldBo0jPlD/cdSdmJmShRBBHTmA8="
+    "signature": "RWQnjLS/B6bXtXDSsBEWwyk9aI0qM+sARE2kb+w5B8wCT2+bpETeKwN5JbRXatovuPsMQYoodKFtKYsApbtzyWn4VK/DxZT5RQM="
   }
 }

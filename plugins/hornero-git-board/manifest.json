@@ -1,8 +1,9 @@
 {
   "schemaVersion": 3,
+  "pluginKit": 8,
   "id": "hornero-git-board",
   "name": "Hornero Git Board",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "A read-only status board for the repositories you name: branch, ahead/behind, staged, changed, untracked and conflicted counts and the last commit. Local git only, no network, never writes.",
   "author": "HorneroOS contributors",
   "license": "MIT",
@@ -24,6 +25,74 @@
       "anchor": "top-left"
     }
   },
+  "contributes": {
+    "desktopWidgets": [
+      {
+        "id": "repoBoard",
+        "title": "Repository Board",
+        "entrypoint": "widgets/RepoBoard.qml",
+        "description": "Scrollable git repository board with branch, drift, working-tree counts, and commit.",
+        "glyph": "code",
+        "width": 380,
+        "height": 320,
+        "minWidth": 240,
+        "minHeight": 150,
+        "resizable": true,
+        "anchor": "top-left",
+        "instances": true,
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 260,
+            "height": 220
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 380,
+            "height": 320
+          },
+          {
+            "id": "tall",
+            "label": "Tall",
+            "width": 380,
+            "height": 440
+          }
+        ]
+      },
+      {
+        "id": "repoStatusBadge",
+        "title": "Repo Status Badge",
+        "entrypoint": "widgets/RepoStatusBadge.qml",
+        "description": "Compact attention readout showing tidy vs. dirty or conflicted repositories.",
+        "glyph": "circle-check",
+        "width": 260,
+        "height": 130,
+        "minWidth": 180,
+        "minHeight": 96,
+        "resizable": true,
+        "anchor": "top-left",
+        "instances": true,
+        "defaultEnabled": false,
+        "variants": [
+          {
+            "id": "compact",
+            "label": "Compact",
+            "width": 190,
+            "height": 100
+          },
+          {
+            "id": "standard",
+            "label": "Standard",
+            "width": 260,
+            "height": 130
+          }
+        ]
+      }
+    ]
+  },
   "translations": {
     "sourceLocale": "en",
     "locales": [
@@ -36,6 +105,10 @@
       "minShellVersion": "1.0.0"
     },
     "changelog": [
+      {
+        "version": "1.1.0",
+        "notes": "PluginKit 8 multi-widget desktop pack: repoBoard and repoStatusBadge (multi-instance)."
+      },
       {
         "version": "1.0.7",
         "notes": "Signed with official HorneroOS Minisign catalog key."
@@ -72,6 +145,10 @@
   },
   "files": [
     "Main.qml",
+    "GitBoardStore.js",
+    "GitPoller.qml",
+    "widgets/RepoBoard.qml",
+    "widgets/RepoStatusBadge.qml",
     "README.md",
     "LICENSE",
     "translations/es.json"
@@ -125,6 +202,6 @@
   },
   "signing": {
     "publicKey": "RWQnjLS/B6bXtVFVz4yGFwtEFGveqkMwU1S+35JkYuNYafgoG0+IhwGe",
-    "signature": "RWQnjLS/B6bXtaGvq5LCFcvWmuRjUKwyWKbHhJ8LP7xWeDJAw+l66puGYyYVsTvtlMllck4grK9+da/1T5+3QBdbD/nT+NXBCQ8="
+    "signature": "RWQnjLS/B6bXtfG0YO54P938JKLgdYO68OLDB9acGtEots4c5R6rSxyleJBdmUU1xMnDihqL2ZUxOtS8SpuYnFBIgkTcAVtrnQc="
   }
 }

@@ -15,7 +15,7 @@ def read(name: str) -> str:
 
 class AgentDeckContractTests(unittest.TestCase):
     def test_agents_page_is_contributed_not_hardcoded(self):
-        self.assertEqual(MANIFEST["pluginKit"], 5)
+        self.assertGreaterEqual(MANIFEST["pluginKit"], 5)
         self.assertEqual(
             MANIFEST["contributes"]["dashboardTabs"],
             [{"id": "agents", "title": "Agents", "glyph": "robot"}],
